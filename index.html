@@ -15,6 +15,8 @@
   <!-- Estilos CSS -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Estilos del Pop-up Reconocimiento (Prefijo .popup-premio-*) -->
+  <link rel="stylesheet" href="css/popup-premio.css">
 </head>
 <body>
 
@@ -1167,7 +1169,58 @@
     </div>
   </footer>
 
+  <!-- ==========================================================================
+       MODAL POP-UP RECONOCIMIENTO GOOGLE WORKSPACE 2026 - 101 FINTECH
+       ========================================================================== -->
+  <div class="popup-premio-overlay" id="popupPremioModal" role="dialog" aria-modal="true" aria-labelledby="popupPremioTitle" aria-describedby="popupPremioDesc">
+    <div class="popup-premio-card">
+      
+      <!-- Botón de cierre (X) -->
+      <button type="button" class="popup-premio-close" id="popupPremioClose" aria-label="Cerrar modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- 1. Imagen del trofeo (PNG) -->
+      <div class="popup-premio-trophy-wrap">
+        <img src="assets/img/reconocimiento_google.png" alt="Trofeo Reconocimiento Partner del Año Google Workspace - 101 Fintech" class="popup-premio-trophy" width="240" height="240" loading="eager">
+      </div>
+
+      <!-- 2. Etiqueta superior -->
+      <p class="popup-premio-tag">RECONOCIMIENTO 2026</p>
+
+      <!-- 3. Título principal -->
+      <h2 class="popup-premio-title" id="popupPremioTitle">¡Somos Partner del Año<br class="popup-premio-br-desktop"> en Google Workspace!</h2>
+
+      <!-- 4. Párrafo descriptivo -->
+      <p class="popup-premio-description" id="popupPremioDesc">
+        Fuimos galardonados en <strong>Cloudverse&nbsp;2026</strong> por impulsar la transformación digital de nuestros clientes.
+      </p>
+
+      <!-- 5. Micro-etiqueta -->
+      <p class="popup-premio-grantor-tag">Otorgado por:</p>
+
+      <!-- 6. Fila de logos otorgantes (SVG) -->
+      <div class="popup-premio-grantors">
+        <img src="assets/svg/td-synnex-logo.svg" alt="TD SYNNEX" class="popup-premio-logo-tdsynnex" height="26">
+        <img src="assets/svg/google-cloud-logo.svg" alt="Google Cloud" class="popup-premio-logo-googlecloud" height="27">
+      </div>
+
+      <!-- 7. Línea divisoria -->
+      <hr class="popup-premio-divider">
+
+      <!-- 8. Bloque de cierre -->
+      <div class="popup-premio-footer">
+        <img src="assets/svg/logo_101fintech_dark.svg" alt="101 Fintech" class="popup-premio-logo-fintech" height="28">
+        <p class="popup-premio-footer-text">¡Gracias por ser parte de este logro!</p>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Scripts JavaScript -->
   <script src="js/main.js"></script>
+  <script src="js/popup-premio.js"></script>
 </body>
 </html>

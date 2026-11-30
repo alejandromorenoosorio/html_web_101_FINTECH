@@ -1,0 +1,404 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   POP-UP RECONOCIMIENTO GOOGLE WORKSPACE 2026 - 101 FINTECH
+   Prefijo: .popup-premio-*
+   Estilos completamente encapsulados para no colisionar con el sitio principal.
+   ========================================================================== */
+
+/* Fuente Montserrat (por si el sitio principal aún no la ha cargado) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* Bloqueo del scroll del body cuando el modal está activo */
+body.popup-premio-no-scroll {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+/* Reset encapsulado del box-sizing dentro del modal */
+.popup-premio-overlay,
+.popup-premio-overlay *,
+.popup-premio-overlay *::before,
+.popup-premio-overlay *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   1. OVERLAY (FONDO NEGRO SEMITRANSPARENTE CON BLUR Y Z-INDEX ALTO)
+   -------------------------------------------------------------------------- */
+.popup-premio-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.popup-premio-overlay.popup-premio-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. TARJETA DEL MODAL
+   -------------------------------------------------------------------------- */
+.popup-premio-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28), 0 8px 16px rgba(0, 0, 0, 0.15);
+  background-color: #f7f8fa;
+  background-image: url('../assets/img/background_reconocimiento.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 34px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #222222;
+  margin: auto;
+  flex-shrink: 0;
+  transform: scale(0.92) translateY(12px);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.popup-premio-overlay.popup-premio-visible .popup-premio-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.popup-premio-card::-webkit-scrollbar {
+  width: 6px;
+}
+.popup-premio-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+.popup-premio-card::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOTÓN DE CIERRE (X)
+   -------------------------------------------------------------------------- */
+.popup-premio-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  color: #222222;
+  transition: transform 0.2s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.popup-premio-close:hover {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.35);
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.popup-premio-close:focus-visible {
+  outline: 2px solid #213B78;
+  outline-offset: 2px;
+}
+
+.popup-premio-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   4. ELEMENTOS INTERNOS DE LA TARJETA (ORDEN VERTICAL)
+   -------------------------------------------------------------------------- */
+
+/* 1. Trofeo PNG */
+.popup-premio-trophy-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.popup-premio-trophy {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 2. Etiqueta superior */
+.popup-premio-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #444444;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+/* 3. Título principal */
+.popup-premio-title {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #1e1e1e;
+  margin: 0 0 10px 0;
+  text-wrap: balance;
+  max-width: 410px;
+}
+
+.popup-premio-br-desktop {
+  display: inline;
+}
+
+/* 4. Párrafo descriptivo */
+.popup-premio-description {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #333333;
+  margin: 0 0 16px 0;
+  max-width: 390px;
+}
+
+.popup-premio-description strong {
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+/* 5. Micro-etiqueta */
+.popup-premio-grantor-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: #444444;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+/* 6. Fila de logos otorgantes (SVG) */
+.popup-premio-grantors {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  margin: 0 0 4px 0;
+}
+
+.popup-premio-logo-tdsynnex {
+  height: 26px;
+  width: auto;
+  max-width: 145px;
+  display: block;
+  object-fit: contain;
+}
+
+.popup-premio-logo-googlecloud {
+  height: 27px;
+  width: auto;
+  max-width: 175px;
+  display: block;
+  object-fit: contain;
+}
+
+/* 7. Línea divisoria */
+.popup-premio-divider {
+  width: 75%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.15);
+  border: none;
+  margin: 18px auto 16px;
+}
+
+/* 8. Bloque de cierre */
+.popup-premio-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.popup-premio-logo-fintech {
+  height: 28px;
+  width: auto;
+  max-width: 150px;
+  display: block;
+  object-fit: contain;
+}
+
+.popup-premio-footer-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE DESIGN (Móvil < 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .popup-premio-overlay {
+    padding: 12px;
+  }
+
+  .popup-premio-card {
+    width: 92%;
+    max-width: 92%;
+    padding: 24px 20px 20px;
+    border-radius: 20px;
+  }
+
+  .popup-premio-close {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .popup-premio-close svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .popup-premio-trophy-wrap {
+    margin-bottom: 8px;
+  }
+
+  .popup-premio-trophy {
+    max-width: 175px;
+  }
+
+  .popup-premio-tag {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .popup-premio-title {
+    font-size: 21px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .popup-premio-description {
+    font-size: 13.5px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .popup-premio-grantor-tag {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .popup-premio-grantors {
+    gap: 18px;
+  }
+
+  .popup-premio-logo-tdsynnex {
+    height: 20px;
+  }
+
+  .popup-premio-logo-googlecloud {
+    height: 21px;
+  }
+
+  .popup-premio-divider {
+    width: 75%;
+    margin: 14px auto 12px;
+  }
+
+  .popup-premio-footer {
+    gap: 6px;
+  }
+
+  .popup-premio-logo-fintech {
+    height: 24px;
+  }
+
+  .popup-premio-footer-text {
+    font-size: 12.5px;
+  }
+}
+
+/* Pantallas con altura reducida (landscape en teléfonos o monitores pequeños) */
+@media (max-height: 640px) {
+  .popup-premio-card {
+    padding: 18px 16px 16px;
+  }
+
+  .popup-premio-trophy {
+    max-width: 130px;
+  }
+
+  .popup-premio-title {
+    font-size: 19px;
+  }
+
+  .popup-premio-description {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .popup-premio-divider {
+    margin: 10px auto 8px;
+  }
+}
