@@ -624,7 +624,292 @@ html {
 }
 
 /* --------------------------------------------------------------------------
-   6. OTRAS SECCIONES ANCLA (PLACEHOLDERS CON SCROLL-MARGIN)
+   6. SECCIÓN DESCARGA LA APP (#descarga-app)
+   -------------------------------------------------------------------------- */
+.seccion-descarga-app {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+  gap: 0;
+  scroll-margin-top: 110px;
+  font-family: var(--font-family);
+}
+
+/* Columna Izquierda: Fotografía a sangre */
+.descarga-app-media {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background-color: #E2E8F0;
+}
+
+.descarga-app-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* Recorta la franja blanca superior de la imagen fuente sin perder su encuadre */
+  transform: scale(1.12);
+  transform-origin: center 75%;
+}
+
+/* Columna Derecha: Fondo gris claro y contenido textual */
+.descarga-app-content-col {
+  background-color: #F4F5F7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 64px 80px 96px;
+  box-sizing: border-box;
+}
+
+.descarga-app-inner {
+  max-width: 450px;
+  width: 100%;
+}
+
+.descarga-app-epigrafe {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1E293B;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.descarga-app-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #14387F;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px 0;
+}
+
+.descarga-app-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: #334155;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+}
+
+.descarga-app-text-last {
+  margin-bottom: 36px;
+}
+
+/* Bloque de Descarga (Badges de Tiendas) */
+.descarga-app-stores-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 16px 0;
+  line-height: 1.3;
+}
+
+.descarga-app-badges {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.descarga-app-badge-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.22s ease;
+}
+
+.descarga-app-badge-link:hover {
+  transform: translateY(-2px);
+}
+
+.descarga-app-badge-link img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   7. SECCIÓN BENEFICIOS VISA (#beneficios-visa)
+   -------------------------------------------------------------------------- */
+.seccion-beneficios-visa {
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 88px 24px 72px;
+  scroll-margin-top: 110px;
+  font-family: var(--font-family);
+  box-sizing: border-box;
+}
+
+.beneficios-visa-card {
+  max-width: 1180px;
+  margin: 0 auto;
+  background-color: #0B2559;
+  border-radius: 28px;
+  padding: 64px 56px 52px;
+  color: #FFFFFF;
+  box-sizing: border-box;
+}
+
+/* Encabezado centrado dentro de la tarjeta azul */
+.beneficios-visa-header {
+  text-align: center;
+}
+
+.beneficios-visa-title {
+  font-size: 36px;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.2;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.015em;
+}
+
+.beneficios-visa-title .title-regular {
+  font-weight: 400;
+}
+
+.beneficios-visa-title .title-bold {
+  font-weight: 700;
+}
+
+.beneficios-visa-subtitle {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 52px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Cuadrícula de 4 columnas con separadores verticales */
+.beneficios-visa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.beneficio-visa-col {
+  padding: 0 26px;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  box-sizing: border-box;
+}
+
+.beneficio-visa-col:first-child {
+  padding: 0 26px 0 0;
+}
+
+.beneficio-visa-col:last-child {
+  padding: 0 0 0 26px;
+  border-right: none;
+}
+
+/* Cabecera de cada columna */
+.beneficio-visa-col-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.beneficio-visa-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.beneficio-visa-icon-circle img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+  /* Los SVG ya incluyen un aro blanco externo en su viewBox; la escala ajusta el trazo al círculo de 56px */
+  transform: scale(1.45);
+}
+
+.beneficio-visa-col-title {
+  color: #1CD4B0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.beneficio-visa-col-body p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+}
+
+.beneficio-visa-col-body p + p {
+  margin-top: 12px;
+}
+
+/* Llamado inferior al Portal de Asistencia Visa */
+.beneficios-visa-portal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 52px;
+}
+
+.beneficios-visa-portal-label {
+  font-size: 13.5px;
+  color: #FFFFFF;
+}
+
+.beneficios-visa-pill-link {
+  border: 1.5px solid #1CD4B0;
+  color: #1CD4B0;
+  border-radius: 50px;
+  padding: 9px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+
+.beneficios-visa-pill-link:hover {
+  background-color: #1CD4B0;
+  color: #0B2559;
+}
+
+/* Línea de contacto debajo de la tarjeta azul */
+.beneficios-visa-contact {
+  text-align: center;
+  margin: 36px auto 0;
+  font-size: 15px;
+  color: #0F172A;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.beneficios-visa-contact-link {
+  color: #00BFA5;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.beneficios-visa-contact-link:hover {
+  text-decoration: underline;
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   8. OTRAS SECCIONES ANCLA (PLACEHOLDERS CON SCROLL-MARGIN)
    -------------------------------------------------------------------------- */
 .tc-anchor-section {
   scroll-margin-top: calc(var(--header-height, 82px) + var(--subnav-height, 46px) + 20px);

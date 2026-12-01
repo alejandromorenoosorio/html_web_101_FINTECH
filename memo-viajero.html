@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Activa tu Tarjeta de Crédito 101 Fintech para viajar al exterior. Registra tu Memo Viajero en segundos y compra fuera del país sin bloqueos preventivos.">
+  <meta name="theme-color" content="#213B78">
+  <title>Memo Viajero | Tarjeta de Crédito 101 Fintech</title>
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/memo-viajero.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER / NAVBAR STICKY (Heredado exactamente de index.html, Productos activo)
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+
+      <!-- Logotipo 101 Fintech -->
+      <a href="index.html" class="brand-logo" aria-label="101 Fintech - Inicio">
+        <img src="assets/svg/logo_101fintech.svg" alt="101 Fintech Logo" width="178" height="41">
+      </a>
+
+      <!-- Menú de Navegación Principal -->
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <ul class="nav-list">
+
+          <!-- Inicio -->
+          <li class="nav-item">
+            <a href="index.html#inicio" class="nav-link">Inicio</a>
+          </li>
+
+          <!-- Dropdown: Productos (Activo) -->
+          <li class="nav-item has-dropdown">
+            <button class="nav-link dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
+              Productos <span class="dropdown-arrow">▾</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-products" role="menu">
+
+              <!-- Producto 1: Tarjeta 101 -->
+              <a href="tarjeta-credito.html" class="dropdown-product-item" role="menuitem">
+                <div class="product-icon">💳</div>
+                <div class="product-info">
+                  <h4>Tarjeta de Crédito 101</h4>
+                  <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
+                </div>
+              </a>
+
+              <!-- Producto 2: Crédito Digital -->
+              <a href="index.html#credito" class="dropdown-product-item" role="menuitem">
+                <div class="product-icon">⚡</div>
+                <div class="product-info">
+                  <h4>Crédito de Libre Inversión</h4>
+                  <p>Aprobación 100% digital en minutos con desembolso directo.</p>
+                </div>
+              </a>
+
+              <!-- Producto 3: Simulador Financiero -->
+              <a href="index.html#simulador" class="dropdown-product-item" role="menuitem">
+                <div class="product-icon">📊</div>
+                <div class="product-info">
+                  <h4>Simulador de Crédito</h4>
+                  <p>Calcula cuotas y tasas transparentes sin cobros ocultos.</p>
+                </div>
+              </a>
+
+              <!-- Producto 4: 101 Pay -->
+              <a href="index.html#pay" class="dropdown-product-item" role="menuitem">
+                <div class="product-icon">📱</div>
+                <div class="product-info">
+                  <h4>101 Pay & Billetera</h4>
+                  <p>Pagos QR inmediatos y transferencias bancarias a costo cero.</p>
+                </div>
+              </a>
+
+              <!-- Pie del dropdown -->
+              <div class="dropdown-footer">
+                <span>¿Buscas soluciones corporativas?</span>
+                <a href="index.html#empresas">Ver 101 Empresas →</a>
+              </div>
+            </div>
+          </li>
+
+          <!-- Nosotros -->
+          <li class="nav-item">
+            <a href="index.html#nosotros" class="nav-link">Nosotros</a>
+          </li>
+
+          <!-- Cultura Fintech -->
+          <li class="nav-item">
+            <a href="index.html#cultura" class="nav-link">Cultura Fintech</a>
+          </li>
+
+          <!-- Contáctenos -->
+          <li class="nav-item">
+            <a href="index.html#contacto" class="nav-link">Contáctenos</a>
+          </li>
+
+          <!-- Simula tu crédito -->
+          <li class="nav-item">
+            <a href="index.html#simulador" class="nav-link">Simula tu crédito</a>
+          </li>
+
+        </ul>
+
+        <!-- Acciones del Header -->
+        <div class="header-actions">
+
+          <!-- Botón CTA: Pide tu tarjeta 101 -->
+          <a href="tarjeta-credito.html" class="btn btn-primary btn-card-order">
+            <svg class="card-icon-svg" width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.75" y="0.75" width="15.5" height="14.5" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              <line x1="0.75" y1="5.2" x2="16.25" y2="5.2" stroke="currentColor" stroke-width="1.3"/>
+              <rect x="2.8" y="8.2" width="3.5" height="2.8" rx="0.6" fill="currentColor"/>
+              <path d="M18 5C19.2 6.3 19.2 9.7 18 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20.2 3C22 5.2 22 10.8 20.2 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Pide tu tarjeta 101</span>
+          </a>
+
+          <!-- Dropdown: Ingresar -->
+          <div class="dropdown-wrapper has-dropdown">
+            <button class="btn btn-outline btn-login dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
+              <img src="assets/svg/ico_user.svg" alt="Usuario" width="18" height="20">
+              <span>Ingresar</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-login" role="menu">
+              <a href="#portal-personas" class="login-item" role="menuitem">
+                <div class="login-item-icon">👤</div>
+                <div class="login-item-text">
+                  <h4>Portal Personas</h4>
+                  <p>Gestiona tu tarjeta y créditos</p>
+                </div>
+              </a>
+              <a href="#portal-empresas" class="login-item" role="menuitem">
+                <div class="login-item-icon">🏢</div>
+                <div class="login-item-text">
+                  <h4>Portal Empresas</h4>
+                  <p>Nómina y transferencias corporativas</p>
+                </div>
+              </a>
+              <div class="login-register-prompt">
+                ¿No eres cliente? <a href="solicitud-tarjeta.html">Regístrate</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector de Idioma -->
+          <div class="lang-selector has-dropdown" id="langSelector">
+            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" aria-expanded="false" type="button">
+              <img src="assets/img/svg/icon_bandera_col.svg" alt="Colombia" class="lang-flag current-flag" width="26" height="26">
+              <span class="current-lang-code">ES</span>
+              <span class="lang-arrow" aria-hidden="true">
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <div class="dropdown-menu lang-dropdown" role="menu">
+              <button class="lang-option active" data-lang="es" role="menuitem" type="button">
+                <img src="assets/img/svg/icon_bandera_col.svg" alt="Colombia" class="lang-opt-flag" width="24" height="24">
+                <span>Español</span>
+              </button>
+              <div class="lang-divider" aria-hidden="true"></div>
+              <button class="lang-option" data-lang="en" role="menuitem" type="button">
+                <img src="assets/img/svg/icon_bandera_usa.svg" alt="USA" class="lang-opt-flag" width="24" height="24">
+                <span>English</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </nav>
+
+      <!-- Botón de Menú Hamburguesa para Móvil -->
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==========================================================================
+         BANNER HERO SUPERIOR (.hero-memo)
+         ========================================================================== -->
+    <section class="hero-memo" aria-label="Activa tu tarjeta para viajar al exterior">
+      <div class="hero-memo-overlay" aria-hidden="true"></div>
+      <div class="hero-memo-container">
+        <div class="hero-memo-content">
+          <nav class="hero-memo-breadcrumb" aria-label="Miga de pan">
+            <a href="index.html">Inicio</a>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <a href="tarjeta-credito.html">Tarjeta de crédito</a>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page">Memo viajero</span>
+          </nav>
+
+          <h1 class="hero-memo-title">Activa tu tarjeta<br>para viajar al exterior</h1>
+          <p class="hero-memo-subtitle">
+            Registra tu destino en segundos y compra fuera del país con total tranquilidad y sin bloqueos.
+          </p>
+        </div>
+      </div>
+      <div class="hero-memo-bottom-bar" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN PRINCIPAL DE CONTENIDO Y FORMULARIO (.memo-form-section)
+         ========================================================================== -->
+    <section class="memo-form-section" aria-label="Registro de Memo Viajero">
+      <h2 class="memo-section-top-heading">Un servicio exclusivo para nuestros tarjetahabientes.</h2>
+
+      <div class="memo-main-grid">
+
+        <!-- COLUMNA IZQUIERDA: Información y Seguridad -->
+        <div class="memo-info-col">
+          <p class="memo-epigrafe">Memo viajero</p>
+          <h3 class="memo-info-title">Viaja tranquilo,<br>tu tarjeta va contigo.</h3>
+          <p class="memo-info-intro">
+            Registra tu itinerario antes de salir del país para que tus compras y avances en el exterior funcionen sin bloqueos preventivos ni interrupciones.
+          </p>
+
+          <!-- Lista de 3 beneficios -->
+          <ul class="memo-benefits-list">
+            <li class="memo-benefit-item">
+              <div class="memo-benefit-icon-circle">
+                <img src="assets/img/svg/tarjeta/ico_edad_centrales.svg" alt="Anticipación" width="32" height="32" loading="lazy">
+              </div>
+              <div class="memo-benefit-text">
+                <strong>Anticipación:</strong> Envía tu aviso al menos 24 horas antes de iniciar tu viaje.
+              </div>
+            </li>
+
+            <li class="memo-benefit-item">
+              <div class="memo-benefit-icon-circle">
+                <img src="assets/img/svg/tarjeta/ico_gestion_TC.svg" alt="Cobertura total" width="24" height="20" loading="lazy">
+              </div>
+              <div class="memo-benefit-text">
+                <strong>Cobertura total:</strong> Válido para compras en datáfonos, comercios digitales y retiros internacionales.
+              </div>
+            </li>
+
+            <li class="memo-benefit-item">
+              <div class="memo-benefit-icon-circle">
+                <img src="assets/svg/ico_whatsApp_blue.svg" alt="Flexibilidad WhatsApp" width="22" height="22" loading="lazy">
+              </div>
+              <div class="memo-benefit-text">
+                <strong>Flexibilidad:</strong> ¿Cambiaron tus fechas? Escríbenos por WhatsApp y actualizamos tu itinerario al instante.
+              </div>
+            </li>
+          </ul>
+
+          <!-- Caja de seguridad inferior -->
+          <div class="memo-security-box">
+            <div class="memo-security-icon-circle">
+              <img src="assets/img/svg/home/iconos_TC-04.svg" alt="Seguridad 101 Fintech" width="36" height="36" loading="lazy">
+            </div>
+            <div class="memo-security-text">
+              <span class="memo-security-title">Por tu seguridad</span>
+              <p>Nunca te solicitaremos los 16 dígitos de tu tarjeta de crédito, fecha de vencimiento ni código CVV.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: Tarjeta Oscura del Formulario -->
+        <div class="memo-form-card" id="memoFormCard">
+
+          <!-- Estado 1: Formulario Activo -->
+          <form class="memo-form" id="memoViajeroForm" novalidate>
+
+            <!-- Sub-bloque 1: Detalle del titular y contacto -->
+            <div class="memo-form-subblock">
+              <div class="memo-subblock-header">
+                <div class="memo-subblock-icon-circle">
+                  <img src="assets/svg/ico_user.svg" alt="Titular" width="18" height="20">
+                </div>
+                <h3 class="memo-subblock-title">Detalle del titular y contacto</h3>
+              </div>
+
+              <!-- Fila 1 (2 columnas) -->
+              <div class="memo-form-row-2">
+                <div class="memo-field">
+                  <label for="memoNombres">Nombres completos*</label>
+                  <input type="text" id="memoNombres" name="nombres" placeholder="María Camila" autocomplete="given-name" required>
+                </div>
+                <div class="memo-field">
+                  <label for="memoApellidos">Apellidos completos*</label>
+                  <input type="text" id="memoApellidos" name="apellidos" placeholder="Pérez Gómez" autocomplete="family-name" required>
+                </div>
+              </div>
+
+              <!-- Fila 2 (2 columnas) -->
+              <div class="memo-form-row-2">
+                <div class="memo-field">
+                  <label for="memoTipoDoc">Tipo de documento*</label>
+                  <select id="memoTipoDoc" name="tipoDocumento" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="C.C.">C.C.</option>
+                    <option value="C.E.">C.E.</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="memo-field">
+                  <label for="memoNumDoc">Número de documento*</label>
+                  <input type="text" id="memoNumDoc" name="numeroDocumento" placeholder="72.888.970" required>
+                </div>
+              </div>
+
+              <!-- Fila 3 (2 columnas) -->
+              <div class="memo-form-row-2">
+                <div class="memo-field">
+                  <label for="memoUltimos4">Últimos 4 dígitos de tu Tarjeta 101*</label>
+                  <input type="text" id="memoUltimos4" name="ultimos4" placeholder="4829" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required>
+                </div>
+                <div class="memo-field">
+                  <label for="memoCelular">Celular / WhatsApp*</label>
+                  <input type="tel" id="memoCelular" name="celular" placeholder="300 123 4567" autocomplete="tel" required>
+                </div>
+              </div>
+
+              <!-- Fila 4 (ancho completo) -->
+              <div class="memo-form-row-1">
+                <div class="memo-field">
+                  <label for="memoCorreo">Correo electrónico*</label>
+                  <input type="email" id="memoCorreo" name="correo" placeholder="nombre@correo.com" autocomplete="email" required>
+                  <span class="memo-field-help">Aquí recibirás la notificación de tu registro.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-bloque 2: Detalles del itinerario -->
+            <div class="memo-form-subblock memo-form-subblock-itinerario">
+              <div class="memo-subblock-header">
+                <div class="memo-subblock-icon-circle">
+                  <img src="assets/img/svg/tarjeta/ico_avion_itinerario.svg" alt="Itinerario" width="21" height="21">
+                </div>
+                <h3 class="memo-subblock-title">Detalles del itinerario</h3>
+              </div>
+
+              <!-- Fila 1 (2 columnas) -->
+              <div class="memo-form-row-2">
+                <div class="memo-field">
+                  <label for="memoDestinos">País o países de destino*</label>
+                  <input type="text" id="memoDestinos" name="destinos" placeholder="Estados Unidos, España, Panamá" required>
+                </div>
+                <div class="memo-field">
+                  <label>Fechas del viaje*</label>
+                  <div class="memo-dates-pair">
+                    <div class="memo-date-item">
+                      <span class="memo-date-sublabel">Salida</span>
+                      <input type="date" id="memoFechaSalida" name="fechaSalida" aria-label="Fecha de salida" required>
+                    </div>
+                    <div class="memo-date-item">
+                      <span class="memo-date-sublabel">Regreso</span>
+                      <input type="date" id="memoFechaRegreso" name="fechaRegreso" aria-label="Fecha de regreso" required>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fila 2 (ancho completo) -->
+              <div class="memo-form-row-1">
+                <div class="memo-field">
+                  <label for="memoNotas">Información adicional / Escalas (Opcional)</label>
+                  <textarea id="memoNotas" name="notas" rows="2" placeholder="Indica si tienes escalas internacionales, tarjetas adicionales o alguna observación de tu viaje."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mensaje de error de validación -->
+            <p class="memo-form-error" id="memoFormError" role="alert" aria-live="polite"></p>
+
+            <!-- Autorización y Botón de Envío -->
+            <div class="memo-form-consent">
+              <label class="memo-checkbox-label" for="memoConsent">
+                <input type="checkbox" id="memoConsent" name="consent" required>
+                <span>
+                  Autorizo el tratamiento de mis datos conforme con la <a href="#" class="memo-policy-link">política de tratamiento de datos</a> de 101 Fintech S.A.S.
+                </span>
+              </label>
+            </div>
+
+            <div class="memo-submit-wrap">
+              <button type="submit" class="memo-submit-btn">Registrar memo viajero</button>
+            </div>
+
+          </form>
+
+          <!-- Estado 2: Confirmación al enviar -->
+          <div class="memo-confirmation-view" id="memoConfirmationView" hidden>
+            <div class="memo-confirm-check-circle">
+              <img src="assets/img/svg/tarjeta/check_aprobada.svg" alt="Registro exitoso" width="38" height="38">
+            </div>
+            <h3 class="memo-confirm-title">¡Tu Memo Viajero ha sido registrado!</h3>
+            <p class="memo-confirm-desc">
+              Hemos recibido la programación de tu viaje. Tu Tarjeta de Crédito 101 Fintech estará habilitada para compras y avances internacionales durante el periodo seleccionado.
+            </p>
+
+            <div class="memo-confirm-summary">
+              <div class="memo-confirm-row">
+                <span class="memo-confirm-key">Titular</span>
+                <span class="memo-confirm-val" id="confirmTitular">-</span>
+              </div>
+              <div class="memo-confirm-row">
+                <span class="memo-confirm-key">Tarjeta terminada en</span>
+                <span class="memo-confirm-val" id="confirmTarjeta">-</span>
+              </div>
+              <div class="memo-confirm-row">
+                <span class="memo-confirm-key">Destino(s)</span>
+                <span class="memo-confirm-val" id="confirmDestino">-</span>
+              </div>
+              <div class="memo-confirm-row">
+                <span class="memo-confirm-key">Fechas del viaje</span>
+                <span class="memo-confirm-val" id="confirmFechas">-</span>
+              </div>
+            </div>
+
+            <button type="button" class="memo-reset-btn" id="memoResetBtn">Registrar otro viaje</button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER PRINCIPAL (Heredado exactamente de index.html)
+       ========================================================================== -->
+  <footer class="site-footer" id="footer" aria-label="Pie de página">
+    <div class="footer-container">
+
+      <!-- Bloque Superior (Grid de 5 columnas) -->
+      <div class="footer-top-grid">
+
+        <!-- Columna 1 — Marca -->
+        <div class="footer-col footer-col-brand">
+          <a href="index.html#inicio" class="footer-logo-link" aria-label="101 Fintech Inicio">
+            <img src="assets/img/svg/logo_101fintech_white.svg" alt="101 Fintech" class="footer-brand-logo" width="165" height="auto" loading="lazy">
+          </a>
+        </div>
+
+        <!-- Columna 2 — Contáctenos -->
+        <div class="footer-col footer-col-contact">
+          <h4 class="footer-col-title">Contáctenos</h4>
+          <ul class="footer-links-list">
+            <li><span class="footer-static-text">Atención al cliente</span></li>
+            <li><a href="tel:6045606111" class="footer-link">Tel. (604) 5606111</a></li>
+            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener" class="footer-link">Móvil +57 301 776 7542</a></li>
+            <li>
+              <span class="footer-schedule-text">
+                Horario: Lunes a Viernes:<br>
+                8.00 a.m. a 5.30 p.m.
+              </span>
+            </li>
+          </ul>
+
+          <!-- Sub-bloque "Síguenos" -->
+          <div class="footer-follow-block">
+            <h5 class="footer-follow-title">Síguenos</h5>
+            <div class="footer-social-row">
+              <a href="https://facebook.com" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener">
+                <img src="assets/img/svg/ico_facebook.svg" alt="Facebook" width="38" height="38" loading="lazy">
+              </a>
+              <a href="https://instagram.com" class="footer-social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+                <img src="assets/img/svg/ico_instagram.svg" alt="Instagram" width="38" height="38" loading="lazy">
+              </a>
+              <a href="https://whatsapp.com" class="footer-social-btn" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <img src="assets/img/svg/ico_whatsAppsvg.svg" alt="WhatsApp" width="38" height="38" loading="lazy">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna 3 — Empresa -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Empresa</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#nosotros" class="footer-link">¿Quiénes somos?</a></li>
+            <li><a href="index.html#faq" class="footer-link">Preguntas frecuentes</a></li>
+            <li><a href="index.html#comercios" class="footer-link">Comercios</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4 — Productos -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Productos</h4>
+          <ul class="footer-links-list">
+            <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
+            <li><a href="index.html#tramiapp" class="footer-link">TramiApp Global</a></li>
+            <li><a href="index.html#pasarela" class="footer-link">Pasarela de pago</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 5 — Transparencia -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Transparencia</h4>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link">Política de datos Tarjeta de crédito</a></li>
+            <li><a href="#" class="footer-link">Política de datos Pasarela de pagos</a></li>
+            <li><a href="#" class="footer-link">Consultas y reclamos de datos</a></li>
+            <li><a href="#" class="footer-link">Condiciones de uso</a></li>
+            <li><a href="#" class="footer-link">Aviso de privacidad</a></li>
+            <li><a href="#" class="footer-link">Tarifas</a></li>
+            <li>
+              <a href="#" class="footer-link footer-link-sarlaft">
+                Política SARLAFT<br>
+                <span class="footer-sarlaft-date">(Fecha de Publicación: 14/07/2026)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bloque Intermedio (Descarga de App — Centrado) -->
+      <div class="footer-app-block">
+        <h4 class="footer-app-title">Descarga la app</h4>
+        <div class="footer-app-badges">
+          <a href="#" class="footer-app-badge-link" aria-label="Descargar en Google Play">
+            <img src="assets/img/svg/lgo_google_play.svg" alt="Disponible en Google Play" class="footer-app-badge-img" height="44" loading="lazy">
+          </a>
+          <a href="#" class="footer-app-badge-link" aria-label="Descargar en App Store">
+            <img src="assets/img/svg/lgo_app_store.svg" alt="Consíguelo en el App Store" class="footer-app-badge-img" height="44" loading="lazy">
+          </a>
+        </div>
+      </div>
+
+      <!-- Línea Divisoria y Copyright -->
+      <hr class="footer-divider">
+      <div class="footer-bottom-bar">
+        <p class="footer-copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts JavaScript -->
+  <script src="js/main.js"></script>
+  <script>
+    // Lógica de validación y confirmación del formulario Memo Viajero
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('memoViajeroForm');
+      const confirmationView = document.getElementById('memoConfirmationView');
+      const errorBox = document.getElementById('memoFormError');
+      const resetBtn = document.getElementById('memoResetBtn');
+
+      const ultimos4Input = document.getElementById('memoUltimos4');
+      const fechaSalidaInput = document.getElementById('memoFechaSalida');
+      const fechaRegresoInput = document.getElementById('memoFechaRegreso');
+
+      if (!form) return;
+
+      // Restringir últimos 4 dígitos únicamente a números
+      ultimos4Input.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 4);
+      });
+
+      // Sincronizar fecha mínima de regreso con la fecha de salida
+      fechaSalidaInput.addEventListener('change', function () {
+        if (this.value) {
+          fechaRegresoInput.min = this.value;
+          if (fechaRegresoInput.value && fechaRegresoInput.value < this.value) {
+            fechaRegresoInput.value = this.value;
+          }
+        }
+      });
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '';
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBox.textContent = '';
+        errorBox.classList.remove('is-visible');
+
+        // Validar campos HTML5
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        // Validar exactamente 4 dígitos en tarjeta
+        if (!/^\d{4}$/.test(ultimos4Input.value.trim())) {
+          errorBox.textContent = 'Ingresa exactamente los últimos 4 dígitos numéricos de tu Tarjeta 101.';
+          errorBox.classList.add('is-visible');
+          ultimos4Input.focus();
+          return;
+        }
+
+        // Validar que fecha de regreso no sea anterior a fecha de salida
+        if (fechaRegresoInput.value < fechaSalidaInput.value) {
+          errorBox.textContent = 'La fecha de regreso no puede ser anterior a la fecha de salida.';
+          errorBox.classList.add('is-visible');
+          fechaRegresoInput.focus();
+          return;
+        }
+
+        // Poblar resumen de confirmación
+        const nombres = document.getElementById('memoNombres').value.trim();
+        const apellidos = document.getElementById('memoApellidos').value.trim();
+        const destinos = document.getElementById('memoDestinos').value.trim();
+
+        document.getElementById('confirmTitular').textContent = nombres + ' ' + apellidos;
+        document.getElementById('confirmTarjeta').textContent = '•••• ' + ultimos4Input.value.trim();
+        document.getElementById('confirmDestino').textContent = destinos;
+        document.getElementById('confirmFechas').textContent =
+          formatDisplayDate(fechaSalidaInput.value) + ' — ' + formatDisplayDate(fechaRegresoInput.value);
+
+        // Transición suave al estado de confirmación
+        form.classList.add('is-leaving');
+        setTimeout(function () {
+          form.hidden = true;
+          form.classList.remove('is-leaving');
+          confirmationView.hidden = false;
+          confirmationView.classList.add('is-visible');
+        }, 200);
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          form.reset();
+          fechaRegresoInput.removeAttribute('min');
+          errorBox.textContent = '';
+          errorBox.classList.remove('is-visible');
+          confirmationView.classList.remove('is-visible');
+          confirmationView.hidden = true;
+          form.hidden = false;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

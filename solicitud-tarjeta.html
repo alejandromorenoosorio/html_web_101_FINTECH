@@ -162,33 +162,22 @@
   </header>
 
   <!-- ==========================================================================
-       BANNER HERO COMPACTO (debajo del header y encima de #requisitos)
+       BANNER HERO FOTOGRÁFICO
        ========================================================================== -->
-  <section class="hero-compacto-solicitud" aria-label="Encabezado de Requisitos y Solicitud">
-    <div class="hero-compacto-container">
-      
-      <!-- Columna izquierda: Breadcrumb, Título H1 y Subtítulo -->
-      <div class="hero-compacto-content">
-        <nav class="hero-compacto-breadcrumb" aria-label="Miga de pan">
+  <section class="hero-banner-solicitud" aria-label="Encabezado de Requisitos y Solicitud">
+    <div class="hero-banner-overlay" aria-hidden="true"></div>
+    <div class="hero-banner-container">
+      <div class="hero-banner-content">
+        <nav class="hero-banner-breadcrumb" aria-label="Miga de pan">
           <a href="index.html">Inicio</a>
           <span class="breadcrumb-separator" aria-hidden="true">/</span>
           <a href="tarjeta-credito.html">Tarjeta de Crédito</a>
           <span class="breadcrumb-separator" aria-hidden="true">/</span>
-          <span class="breadcrumb-current">Requisitos y Solicitud</span>
+          <span class="breadcrumb-current" aria-current="page">Requisitos y Solicitud</span>
         </nav>
-
-        <h1 class="hero-compacto-title">Todo lo que necesitas para tener tu Tarjeta 101</h1>
-        <p class="hero-compacto-subtitle">Revisa los requisitos básicos y conoce el paso a paso 100% digital para solicitarla.</p>
+        <h1 class="hero-banner-title">Todo lo que necesitas<br>para tener tu Tarjeta 101</h1>
+        <p class="hero-banner-subtitle">El control total de tus compras, a tu ritmo y<br>sin costos ocultos.</p>
       </div>
-
-      <!-- Columna derecha: CTA Píldora Turquesa -->
-      <div class="hero-compacto-cta-col">
-        <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="btn-hero-solicitud-pill">
-          <span>Iniciar solicitud ahora</span>
-          <span class="btn-pill-arrow" aria-hidden="true">›</span>
-        </a>
-      </div>
-
     </div>
   </section>
 
@@ -196,100 +185,111 @@
        SECCIÓN 1: REQUISITOS MÍNIMOS (<section id="requisitos">)
        ========================================================================== -->
   <section class="solicitud-section" id="requisitos" aria-label="Requisitos mínimos para solicitar la tarjeta">
-    <div class="solicitud-split-container">
-      
-      <!-- Columna Izquierda: Información y Requisitos -->
-      <div class="solicitud-content-col">
-        
-        <!-- Encabezado de la sección -->
-        <header class="solicitud-header-block">
-          <p class="solicitud-epigrafe">Proceso de solicitud</p>
-          <h2 class="solicitud-title">Requisitos mínimos</h2>
-          <p class="solicitud-subtitle">
-            Lo que debes saber al solicitar <strong class="highlight-navy">tu Tarjeta de crédito 101 Fintech</strong>
-          </p>
-        </header>
+    <div class="solicitud-container">
 
-        <!-- Bloque de 2 requisitos básicos (2 columnas) -->
-        <div class="requisitos-basicos-row">
-          <div class="requisito-basico-item">
-            <img src="assets/img/svg/tarjeta/ico_edad.svg" alt="Mayor de edad" width="50" height="50" loading="lazy">
-            <span>Ser colombiano y mayor de edad.</span>
-          </div>
-          <div class="requisito-basico-item">
-            <img src="assets/img/svg/tarjeta/ico_edad_centrales.svg" alt="Centrales de riesgo" width="50" height="50" loading="lazy">
-            <span>No estar reportado en centrales de riesgo.</span>
-          </div>
-        </div>
+      <!-- Encabezado superior a ancho completo del contenedor -->
+      <header class="solicitud-header-block">
+        <p class="solicitud-epigrafe">Lo que debes saber al solicitar</p>
+        <h2 class="solicitud-title">tu Tarjeta de crédito 101 Fintech</h2>
+      </header>
 
-        <!-- Bloque Documentos -->
-        <h3 class="requisitos-doc-subtitle">Documentos</h3>
-        <div class="documentos-grid">
-          
-          <!-- Empleados -->
-          <div class="documento-card-item">
-            <img src="assets/img/svg/tarjeta/ico_documento_requisito.svg" alt="Documento requisito" width="44" height="44" loading="lazy">
-            <p><strong>Empleados:</strong> cédula y certificado laboral.</p>
+      <!-- Grid de 2 columnas: Información (izquierda) + Fotografía (derecha) -->
+      <div class="requisitos-grid">
+
+        <!-- Columna Izquierda: Requisitos, Documentos, Alertas y CTA -->
+        <div class="requisitos-info-col">
+
+          <!-- Bloque Requisitos mínimos -->
+          <h3 class="requisitos-group-title">Requisitos mínimos</h3>
+          <div class="requisitos-cards-row">
+            <div class="req-mini-card">
+              <img src="assets/img/svg/tarjeta/ico_edad.svg" alt="Mayor de edad" width="40" height="40" loading="lazy">
+              <span>Ser Colombiano y mayor de edad.</span>
+            </div>
+            <div class="req-mini-card">
+              <img src="assets/img/svg/tarjeta/ico_edad_centrales.svg" alt="Centrales de riesgo" width="40" height="40" loading="lazy">
+              <span>No estar reportado en centrales de riesgo.</span>
+            </div>
           </div>
 
-          <!-- Independientes -->
-          <div class="documento-card-item">
-            <img src="assets/img/svg/tarjeta/ico_documento_requisito.svg" alt="Documento requisito" width="44" height="44" loading="lazy">
-            <p><strong>Independientes:</strong> cédula y soporte de ingresos (Cámara de Comercio, extractos bancarios, declaración de renta, entre otros).</p>
+          <!-- Bloque Documentos -->
+          <h3 class="requisitos-group-title">Documentos</h3>
+          <div class="requisitos-cards-row">
+            <div class="req-mini-card req-doc-card">
+              <img src="assets/img/svg/tarjeta/ico_documento_requisito.svg" alt="Documento Empleados" width="38" height="38" loading="lazy">
+              <p><strong>Empleados:</strong><br>cédula y certificado laboral.</p>
+            </div>
+            <div class="req-mini-card req-doc-card">
+              <img src="assets/img/svg/tarjeta/ico_documento_requisito.svg" alt="Documento Independientes" width="38" height="38" loading="lazy">
+              <p><strong>Independientes:</strong><br>Cédula y soportes de ingresos vigentes.</p>
+            </div>
           </div>
 
-        </div>
+          <!-- Caja informativa oscura unificada -->
+          <div class="info-caja-dark">
+            <div class="info-dark-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="13" cy="13" r="11.5" stroke="#FFFFFF" stroke-width="1.6"/>
+                <line x1="13" y1="7.2" x2="13" y2="14.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="13" cy="18.4" r="1.4" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="info-caja-dark-content">
+              <p class="info-dark-lead">
+                El formulario solo permite adjuntar dos documentos. Envía los soportes adicionales por WhatsApp o al correo
+              </p>
+              <div class="info-dark-contacts">
+                <a href="https://wa.me/573017767542" target="_blank" rel="noopener" class="info-dark-link">
+                  <img src="assets/img/svg/tarjeta/wp_requisito.svg" alt="WhatsApp" width="14" height="14">
+                  <span>301 776 7542</span>
+                </a>
+                <a href="mailto:atencionalcliente@101fintech.com" class="info-dark-link">
+                  <img src="assets/img/svg/tarjeta/ico_mail_requisito.svg" alt="Correo" width="15" height="11">
+                  <span>atencionalcliente@101fintech.com</span>
+                </a>
+              </div>
+              <hr class="info-dark-divider">
+              <p class="info-dark-note">
+                Dependiendo del resultado de tu estudio de crédito, podríamos solicitarte información o documentos adicionales.
+              </p>
+            </div>
+          </div>
 
-        <!-- Cajas informativas -->
-        <!-- Caja 1: WhatsApp y Correo -->
-        <div class="info-caja-borde">
-          <img src="assets/img/svg/tarjeta/ico_attencion_turquoise.svg" alt="Atención" class="info-caja-icon" width="24" height="24" loading="lazy">
-          <p>
-            El formulario solo permite adjuntar dos documentos. Envía los soportes adicionales por 
-            <a href="https://wa.me/573017767542" target="_blank" rel="noopener" class="info-link">
-              <img src="assets/img/svg/tarjeta/wp_requisito.svg" alt="WhatsApp" width="15" height="15"> 301 776 7542
+          <!-- Tarjeta clara: Tu cupo crece contigo -->
+          <div class="cupo-crece-card">
+            <div class="cupo-crece-icon" aria-hidden="true">
+              <svg width="32" height="40" viewBox="0 0 31 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="15.4" cy="10.5" r="9.6" stroke="#1B3675" stroke-width="1.3"/>
+                <path d="M18.3 8.1C18.3 7.2 17.5 6.4 16.6 6.4H14.3C13.25 6.4 12.4 7.25 12.4 8.3C12.4 9.35 13.25 10.2 14.3 10.2H16.47C17.52 10.2 18.37 11.05 18.37 12.1C18.37 13.15 17.52 14 16.47 14H14.1C13.16 14 12.4 13.24 12.4 12.3" stroke="#1B3675" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="15.37" y1="4.4" x2="15.37" y2="16" stroke="#1B3675" stroke-width="1.3" stroke-linecap="round"/>
+                <polyline points="20.78 38 20.78 31.33 18.26 31.33 23.92 24.85 29.57 31.33 26.86 31.33 26.86 38" stroke="#1B3675" stroke-width="1.3" stroke-linejoin="round"/>
+                <polyline points="3.73 33.41 3.73 27.59 1.21 27.59 6.87 21.12 12.52 27.59 9.81 27.59 9.81 33.41" stroke="#1B3675" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="cupo-crece-content">
+              <h4 class="cupo-crece-title">Tu cupo crece contigo</h4>
+              <p class="cupo-crece-text">
+                Tu cupo inicial se calcula según tu capacidad de pago. A mayor uso y mejor comportamiento: mayor será tu cupo y menor tu tasa de interés. Aumento de cupo: podrás solicitarlo tras 6 meses de uso continuo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Botón CTA: Quiero mi tarjeta 101 -->
+          <div class="requisitos-cta-wrap">
+            <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="btn-solicitud-navy-cta">
+              <img src="assets/img/svg/tarjeta/icon_tc_white.svg" alt="" class="btn-card-icon" width="20" height="14">
+              <span>Quiero mi tarjeta 101</span>
             </a>
-            o al
-            <a href="mailto:atencionalcliente@101fintech.com" class="info-link">
-              <img src="assets/img/svg/tarjeta/ico_mail_requisito.svg" alt="Correo" width="15" height="15"> atencionalcliente@101fintech.com
-            </a>.
-          </p>
-        </div>
-
-        <!-- Caja 2: Estudio de crédito -->
-        <div class="info-caja-borde">
-          <img src="assets/img/svg/tarjeta/ico_attencion_turquoise.svg" alt="Atención" class="info-caja-icon" width="24" height="24" loading="lazy">
-          <p>
-            Dependiendo del resultado de tu estudio de crédito, podríamos solicitarte información o documentos adicionales.
-          </p>
-        </div>
-
-        <!-- Tarjeta destacada azul marino: Tu cupo crece contigo -->
-        <div class="cupo-crece-card">
-          <img src="assets/img/svg/tarjeta/ico_info_cupo_crece.svg" alt="Tu cupo crece contigo" class="cupo-crece-icon" width="32" height="40" loading="lazy">
-          <div class="cupo-crece-content">
-            <h4 class="cupo-crece-title">Tu cupo crece contigo</h4>
-            <p class="cupo-crece-text">
-              Tu cupo inicial se calcula según tu capacidad de pago. A mayor uso y mejor comportamiento, mayor será tu cupo y menor tu tasa de interés. Aumento de cupo: podrás solicitarlo tras 6 meses de uso continuo.
-            </p>
           </div>
+
         </div>
 
-        <!-- Botón CTA: Quiero mi tarjeta 101 -->
-        <div>
-          <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="btn-solicitud-navy-cta">
-            <img src="assets/img/svg/tarjeta/icon_tc_white.svg" alt="" class="btn-card-icon" width="22" height="15">
-            <span>Quiero mi tarjeta 101</span>
-          </a>
+        <!-- Columna Derecha: Fotografía redondeada -->
+        <div class="requisitos-media-col">
+          <img src="assets/img/tarjeta/mujer_celular_requisitos.jpg" alt="Mujer con smartphone solicitando tarjeta de crédito 101 Fintech" loading="lazy">
         </div>
 
       </div>
-
-      <!-- Columna Derecha: Fotografía de la mujer con silueta de tarjeta pegada al borde -->
-      <div class="solicitud-media-col">
-        <img src="assets/img/tarjeta/requisitos_mujer_celular.jpg" alt="Mujer con smartphone solicitando tarjeta de crédito 101 Fintech" loading="lazy">
-      </div>
-
     </div>
   </section>
 
@@ -297,144 +297,185 @@
        SECCIÓN 2: SOLICITUD EN 5 PASOS (<section id="pasos">)
        ========================================================================== -->
   <section class="solicitud-section solicitud-section-alt" id="pasos" aria-label="Paso a paso de solicitud de la tarjeta de crédito">
-    <div class="solicitud-split-container">
-      
-      <!-- Columna Izquierda: Acordeón interactivo de 5 pasos -->
-      <div class="solicitud-content-col">
-        
-        <!-- Encabezado de la sección -->
-        <header class="solicitud-header-block">
-          <p class="solicitud-epigrafe">Proceso de solicitud</p>
-          <h2 class="solicitud-title">Tarjeta de crédito 101 Fintech</h2>
-          <p class="solicitud-subtitle">
-            Solicita tu tarjeta de crédito de forma rápida en solo <strong class="highlight-navy">5 pasos.</strong>
-          </p>
-        </header>
+    <div class="solicitud-container">
 
-        <!-- Acordeón interactivo de 5 pasos -->
-        <div class="pasos-accordion" id="pasosAccordion">
-          
-          <!-- PASO 1 (Abierto por defecto) -->
-          <article class="paso-item active" data-step="1">
-            <button class="paso-header" type="button" aria-expanded="true" aria-controls="paso-content-1">
-              <div class="paso-title-wrap">
-                <span class="paso-number">1</span>
-                <h3 class="paso-title">Paso 1: Diligenciamiento del formulario</h3>
-              </div>
-              <span class="paso-chevron" aria-hidden="true">›</span>
-            </button>
-            <div class="paso-content" id="paso-content-1">
-              <div class="paso1-qr-block">
-                <img src="assets/img/tarjeta/codigo_qr.svg" alt="Código QR Solicitud Tarjeta 101" class="paso1-qr-img" width="72" height="72" loading="lazy">
-                <p class="paso1-qr-text">¡Adquirirla es muy fácil! Solo debes diligenciar el formulario de solicitud ingresando aquí:</p>
-              </div>
-              <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="paso1-pill-btn">
-                www.101fintech.com/SolicitudTarjeta.aspx
-              </a>
-            </div>
-          </article>
+      <!-- Encabezado superior a ancho completo del contenedor -->
+      <header class="solicitud-header-block solicitud-header-pasos">
+        <p class="solicitud-epigrafe">Proceso de solicitud</p>
+        <h2 class="solicitud-title">Tarjeta de crédito 101 Fintech</h2>
+        <p class="solicitud-subtitle">
+          Solicita tu tarjeta de crédito de forma rápida en solo <strong class="highlight-navy">5 pasos.</strong>
+        </p>
+      </header>
 
-          <!-- PASO 2 -->
-          <article class="paso-item" data-step="2">
-            <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-2">
-              <div class="paso-title-wrap">
-                <span class="paso-number">2</span>
-                <h3 class="paso-title">Paso 2: Resultado de la solicitud</h3>
-              </div>
-              <span class="paso-chevron" aria-hidden="true">›</span>
-            </button>
-            <div class="paso-content" id="paso-content-2">
-              <p class="paso2-intro">Recibirás la respuesta de tu solicitud por correo electrónico.</p>
-              
-              <!-- Caja Aprobada -->
-              <div class="paso2-box">
-                <img src="assets/img/svg/tarjeta/check_aprobada.svg" alt="Solicitud aprobada" width="26" height="26" loading="lazy">
-                <span><strong>Aprobada:</strong> Valida tu identidad y firma el pagaré digital por WhatsApp.</span>
-              </div>
+      <!-- Grid de 2 columnas: Fotografía (izquierda) + Acordeón de 5 pasos (derecha) -->
+      <div class="pasos-grid">
 
-              <!-- Caja Rechazada -->
-              <div class="paso2-box">
-                <img src="assets/img/svg/tarjeta/ico_rechazada.svg" alt="Solicitud rechazada" width="26" height="26" loading="lazy">
-                <span><strong>Rechazada:</strong> Podrás volver a presentarte en 6 meses.</span>
-              </div>
-            </div>
-          </article>
+        <!-- Columna Izquierda: Fotografía del hombre con laptop -->
+        <div class="pasos-media-col">
+          <img src="assets/img/tarjeta/hombre_solicitud_tarjeta.jpg" alt="Hombre con laptop completando la solicitud de la tarjeta de crédito" loading="lazy">
+        </div>
 
-          <!-- PASO 3 -->
-          <article class="paso-item" data-step="3">
-            <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-3">
-              <div class="paso-title-wrap">
-                <span class="paso-number">3</span>
-                <h3 class="paso-title">Paso 3: Solicitud de expedición de la tarjeta</h3>
-              </div>
-              <span class="paso-chevron" aria-hidden="true">›</span>
-            </button>
-            <div class="paso-content" id="paso-content-3">
-              <div class="paso3-top-row">
-                <img src="assets/img/svg/tarjeta/ico_firma_documento.svg" alt="Firma y validación digital" width="36" height="44" loading="lazy">
-                <p>Tras completar la validación y la firma, te enviaremos un correo para que ingreses a la Sucursal Virtual y solicites la expedición del plástico.</p>
-              </div>
-              <div class="paso3-box-importante">
-                <img src="assets/img/svg/tarjeta/ico_attencion.svg" alt="Importante" width="26" height="26" loading="lazy">
-                <span><strong>Importante:</strong> Recuerda registrar tu dirección de forma completa y detallada para garantizar una entrega exitosa.</span>
-              </div>
-            </div>
-          </article>
+        <!-- Columna Derecha: Acordeón interactivo de 5 pasos -->
+        <div class="pasos-accordion-col">
 
-          <!-- PASO 4 -->
-          <article class="paso-item" data-step="4">
-            <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-4">
-              <div class="paso-title-wrap">
-                <span class="paso-number">4</span>
-                <h3 class="paso-title">Paso 4: Impresión y envío</h3>
-              </div>
-              <span class="paso-chevron" aria-hidden="true">›</span>
-            </button>
-            <div class="paso-content" id="paso-content-4">
-              <div class="paso4-row">
-                <img src="assets/img/svg/tarjeta/ico_envio_TC.svg" alt="Impresión y entrega a domicilio" width="40" height="48" loading="lazy">
-                <p>Finalizada la solicitud, procederemos con la impresión y el envío de tu tarjeta. El tiempo estimado de entrega es de 8 a 10 días hábiles, dependiendo de tu ciudad.</p>
-              </div>
-            </div>
-          </article>
+          <div class="pasos-accordion" id="pasosAccordion">
 
-          <!-- PASO 5 -->
-          <article class="paso-item" data-step="5">
-            <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-5">
-              <div class="paso-title-wrap">
-                <span class="paso-number">5</span>
-                <h3 class="paso-title">Paso 5: Activación de la tarjeta</h3>
+            <!-- PASO 1 (Abierto por defecto) -->
+            <article class="paso-item active" data-step="1">
+              <button class="paso-header" type="button" aria-expanded="true" aria-controls="paso-content-1">
+                <div class="paso-title-wrap">
+                  <span class="paso-number">1</span>
+                  <div class="paso-title-text">
+                    <span class="paso-label">Paso 1:</span>
+                    <h3 class="paso-title">Diligenciamiento del formulario</h3>
+                  </div>
+                </div>
+                <span class="paso-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="paso-content" id="paso-content-1">
+                <div class="paso1-qr-block">
+                  <img src="assets/img/tarjeta/codigo_qr.svg" alt="Código QR Solicitud Tarjeta 101" class="paso1-qr-img" width="64" height="64" loading="lazy">
+                  <div class="paso1-qr-copy">
+                    <p class="paso1-qr-lead">¡Adquirirla es muy fácil!</p>
+                    <p class="paso1-qr-text">Solo debes diligenciar el formulario de solicitud ingresando aquí:</p>
+                  </div>
+                </div>
+                <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="paso1-pill-btn">
+                  www.101fintech.com/SolicitudTarjeta.aspx
+                </a>
               </div>
-              <span class="paso-chevron" aria-hidden="true">›</span>
-            </button>
-            <div class="paso-content" id="paso-content-5">
-              <div class="paso5-row">
-                <img src="assets/img/svg/tarjeta/ico_gestion_TC.svg" alt="Activación y beneficios de la tarjeta" width="42" height="32" loading="lazy">
-                <div class="paso5-text-wrap">
-                  <p>Cuando recibas tu tarjeta, infórmanos para realizar la activación y la asignación de tu clave.</p>
-                  <p><strong>¡Listo!</strong> Ya puedes comenzar a disfrutar de todos los beneficios de tu Tarjeta de Crédito 101 Fintech.</p>
+            </article>
+
+            <!-- PASO 2 -->
+            <article class="paso-item" data-step="2">
+              <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-2">
+                <div class="paso-title-wrap">
+                  <span class="paso-number">2</span>
+                  <div class="paso-title-text">
+                    <span class="paso-label">Paso 2:</span>
+                    <h3 class="paso-title">Resultado de la solicitud</h3>
+                  </div>
+                </div>
+                <span class="paso-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="paso-content" id="paso-content-2">
+                <p class="paso2-intro">Recibirás la respuesta de tu solicitud por correo electrónico.</p>
+
+                <!-- Caja Aprobada -->
+                <div class="paso2-box">
+                  <img src="assets/img/svg/tarjeta/check_aprobada.svg" alt="Solicitud aprobada" width="24" height="24" loading="lazy">
+                  <span><strong>Aprobada:</strong> Valida tu identidad y firma el pagaré digital por WhatsApp.</span>
+                </div>
+
+                <!-- Caja Rechazada -->
+                <div class="paso2-box">
+                  <img src="assets/img/svg/tarjeta/ico_rechazada.svg" alt="Solicitud rechazada" width="24" height="24" loading="lazy">
+                  <span><strong>Rechazada:</strong> Podrás volver a presentarte en 6 meses.</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <!-- PASO 3 -->
+            <article class="paso-item" data-step="3">
+              <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-3">
+                <div class="paso-title-wrap">
+                  <span class="paso-number">3</span>
+                  <div class="paso-title-text">
+                    <span class="paso-label">Paso 3:</span>
+                    <h3 class="paso-title">Solicitud de expedición de la tarjeta</h3>
+                  </div>
+                </div>
+                <span class="paso-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="paso-content" id="paso-content-3">
+                <div class="paso3-top-row">
+                  <img src="assets/img/svg/tarjeta/ico_firma_documento.svg" alt="Firma y validación digital" width="34" height="42" loading="lazy">
+                  <p>Tras completar la validación y la firma, te enviaremos un correo para que ingreses a la Sucursal Virtual y solicites la expedición del plástico.</p>
+                </div>
+                <div class="paso3-box-importante">
+                  <img src="assets/img/svg/tarjeta/ico_attencion.svg" alt="Importante" width="24" height="24" loading="lazy">
+                  <span><strong>Importante:</strong> Recuerda registrar tu dirección de forma completa y detallada para garantizar una entrega exitosa.</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- PASO 4 -->
+            <article class="paso-item" data-step="4">
+              <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-4">
+                <div class="paso-title-wrap">
+                  <span class="paso-number">4</span>
+                  <div class="paso-title-text">
+                    <span class="paso-label">Paso 4:</span>
+                    <h3 class="paso-title">Impresión y envío</h3>
+                  </div>
+                </div>
+                <span class="paso-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="paso-content" id="paso-content-4">
+                <div class="paso4-row">
+                  <img src="assets/img/svg/tarjeta/ico_envio_TC.svg" alt="Impresión y entrega a domicilio" width="38" height="46" loading="lazy">
+                  <p>Finalizada la solicitud, procederemos con la impresión y el envío de tu tarjeta. El tiempo estimado de entrega es de 8 a 10 días hábiles, dependiendo de tu ciudad.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- PASO 5 -->
+            <article class="paso-item" data-step="5">
+              <button class="paso-header" type="button" aria-expanded="false" aria-controls="paso-content-5">
+                <div class="paso-title-wrap">
+                  <span class="paso-number">5</span>
+                  <div class="paso-title-text">
+                    <span class="paso-label">Paso 5:</span>
+                    <h3 class="paso-title">Activación de la tarjeta</h3>
+                  </div>
+                </div>
+                <span class="paso-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="paso-content" id="paso-content-5">
+                <div class="paso5-row">
+                  <img src="assets/img/svg/tarjeta/ico_gestion_TC.svg" alt="Activación y beneficios de la tarjeta" width="40" height="30" loading="lazy">
+                  <div class="paso5-text-wrap">
+                    <p>Cuando recibas tu tarjeta, infórmanos para realizar la activación y la asignación de tu clave.</p>
+                    <p><strong>¡Listo!</strong> Ya puedes comenzar a disfrutar de todos los beneficios de tu Tarjeta de Crédito 101 Fintech.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Botón CTA debajo del acordeón -->
+          <div class="pasos-cta-wrap">
+            <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="btn-solicitud-navy-cta">
+              <img src="assets/img/svg/tarjeta/icon_tc_white.svg" alt="" class="btn-card-icon" width="20" height="14">
+              <span>Quiero mi tarjeta 101</span>
+            </a>
+          </div>
 
         </div>
 
-        <!-- Botón CTA debajo del acordeón -->
-        <div class="pasos-cta-wrap">
-          <a href="https://www.101fintech.com/SolicitudTarjeta.aspx" target="_blank" rel="noopener" class="btn-solicitud-navy-cta">
-            <img src="assets/img/svg/tarjeta/icon_tc_white.svg" alt="" class="btn-card-icon" width="22" height="15">
-            <span>Quiero mi tarjeta 101</span>
-          </a>
-        </div>
-
       </div>
-
-      <!-- Columna Derecha: Fotografía del hombre con laptop pegada al borde -->
-      <div class="solicitud-media-col">
-        <img src="assets/img/tarjeta/pasos_hombre_laptop.jpg" alt="Hombre con laptop completando la solicitud de la tarjeta de crédito" loading="lazy">
-      </div>
-
     </div>
   </section>
 
@@ -571,9 +612,11 @@
             }
           });
           
-          // Si estaba cerrado, lo abrimos; si estaba abierto, lo mantenemos abierto
-          item.classList.add('active');
-          header.setAttribute('aria-expanded', 'true');
+          // Si estaba cerrado, lo abrimos; si estaba abierto, lo cerramos
+          if (!isCurrentlyActive) {
+            item.classList.add('active');
+            header.setAttribute('aria-expanded', 'true');
+          }
         });
       });
     });

@@ -1,25 +1,26 @@
 /* ==========================================================================
    101 FINTECH - SOLICITUD DE TARJETA (PÁGINA DEDICADA)
    Hoja de estilos dedicada enlazada después de css/styles.css
-   Referencia visual: mockup de requisitos mínimos y proceso de 5 pasos
+   Referencia visual: assets/img/referencias/referencia_solicitud_tarjeta.jpg
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. VARIABLES Y COMPORTAMIENTO GENERAL DE LA PÁGINA
    -------------------------------------------------------------------------- */
 :root {
-  --color-sol-navy: #14387F;
-  --color-sol-navy-dark: #0B193C;
-  --color-sol-navy-cta: #1B3675;
-  --color-sol-turquoise: #1CD4B0;
-  --color-sol-green-active: #43A047;
-  --color-sol-gray-text: #475569;
-  --color-sol-gray-dark: #1E293B;
-  --color-sol-border-light: #CBD5E1;
-  --color-sol-border-pill: #94A3B8;
-  --color-sol-border-box: #475569;
-  --color-sol-step-inactive-bg: #E2E8F0;
+  --color-sol-navy: #1B3675;
+  --color-sol-navy-hover: #142A5C;
+  --color-sol-turquoise: #14D8C2;
+  --color-sol-dark-card: #0D0E12;
+  --color-sol-gray-card: #F2F4F7;
+  --color-sol-section-alt: #F5F6F8;
+  --color-sol-step-inactive-bg: #EAECEF;
+  --color-sol-step-inactive-circle: #D1D5DB;
   --color-sol-step-inactive-num: #64748B;
+  --color-sol-text-dark: #1E293B;
+  --color-sol-text-muted: #475569;
+  --color-sol-border-pill: #64748B;
+  --color-sol-border-box: #CBD5E1;
 }
 
 html {
@@ -29,356 +30,329 @@ html {
 /* Offset para anclas evitando que el navbar fijo tape los encabezados */
 #requisitos,
 #pasos {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 96px;
 }
 
-/* --------------------------------------------------------------------------
-   2. BANNER HERO COMPACTO (debajo del header y encima de #requisitos)
-   -------------------------------------------------------------------------- */
-.hero-compacto-solicitud {
+.solicitud-container {
   width: 100%;
-  padding: 54px 24px;
-  background: radial-gradient(circle at 92% 20%, rgba(28, 212, 176, 0.14) 0%, rgba(28, 212, 176, 0) 50%),
-              linear-gradient(135deg, #0B193C 0%, #14387F 100%);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
-.hero-compacto-container {
+/* --------------------------------------------------------------------------
+   2. BANNER HERO FOTOGRÁFICO
+   -------------------------------------------------------------------------- */
+.hero-banner-solicitud {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  background-color: #0E1218;
+  background-image: url('../assets/img/tarjeta/img_banner_requisitos.jpg');
+  background-size: cover;
+  background-position: right 16%;
+  background-repeat: no-repeat;
+  border-bottom: 4px solid #1CD4B0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 10, 14, 0.84) 0%,
+    rgba(8, 10, 14, 0.68) 38%,
+    rgba(8, 10, 14, 0.28) 68%,
+    rgba(8, 10, 14, 0.08) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-banner-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
+  padding: 56px 24px;
+  box-sizing: border-box;
 }
 
-.hero-compacto-content {
-  flex: 1;
-  max-width: 720px;
+.hero-banner-content {
+  max-width: 580px;
 }
 
-/* Breadcrumb */
-.hero-compacto-breadcrumb {
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 14px;
+.hero-banner-breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 14px;
 }
 
-.hero-compacto-breadcrumb a {
-  color: rgba(255, 255, 255, 0.78);
+.hero-banner-breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.hero-compacto-breadcrumb a:hover {
+.hero-banner-breadcrumb a:hover {
   color: #FFFFFF;
 }
 
-.hero-compacto-breadcrumb .breadcrumb-separator {
-  color: rgba(255, 255, 255, 0.4);
+.hero-banner-breadcrumb .breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.hero-compacto-breadcrumb .breadcrumb-current {
-  color: var(--color-sol-turquoise);
+.hero-banner-breadcrumb .breadcrumb-current {
+  color: #1CD4B0;
   font-weight: 600;
 }
 
-/* Título H1 */
-.hero-compacto-title {
-  font-size: 36px;
+.hero-banner-title {
+  font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 700;
   color: #FFFFFF;
-  line-height: 1.18;
-  margin: 0 0 10px 0;
-  letter-spacing: -0.015em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
 }
 
-/* Subtítulo */
-.hero-compacto-subtitle {
-  font-size: 15.5px;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 600px;
+.hero-banner-subtitle {
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.48;
   margin: 0;
-  line-height: 1.5;
-}
-
-/* Columna derecha: Botón CTA píldora turquesa */
-.hero-compacto-cta-col {
-  flex-shrink: 0;
-}
-
-.btn-hero-solicitud-pill {
-  background-color: var(--color-sol-turquoise);
-  color: #0B0F19;
-  border-radius: 50px;
-  padding: 14px 28px;
-  font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 4px 18px rgba(28, 212, 176, 0.25);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-}
-
-.btn-hero-solicitud-pill:hover {
-  background-color: #2be8c2;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(28, 212, 176, 0.38);
-}
-
-.btn-hero-solicitud-pill .btn-pill-arrow {
-  font-size: 17px;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.btn-hero-solicitud-pill:hover .btn-pill-arrow {
-  transform: translateX(3px);
 }
 
 /* --------------------------------------------------------------------------
-   3. ESTRUCTURA ASIMÉTRICA DE 2 COLUMNAS (SECCIONES GENERALES)
+   3. SECCIONES GENERALES Y ENCABEZADOS
    -------------------------------------------------------------------------- */
 .solicitud-section {
   background-color: #FFFFFF;
-  padding: 88px 0;
+  padding: 72px 0 84px;
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
   box-sizing: border-box;
 }
 
-/* Alternancia sutil de fondo o línea entre secciones */
 .solicitud-section-alt {
-  background-color: #FAFCFE;
-  border-top: 1px solid #EEF2F6;
+  background-color: var(--color-sol-section-alt);
+  padding: 76px 0 88px;
 }
 
-.solicitud-split-container {
-  display: grid;
-  grid-template-columns: 1fr 0.95fr;
-  gap: 56px;
-  align-items: center;
-  /* La columna izquierda respeta el margen de 1180px centrado */
-  padding-left: max(24px, calc((100% - 1180px) / 2 + 24px));
-  padding-right: 0; /* La columna derecha llega al borde exacto de la pantalla */
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.solicitud-content-col {
-  width: 100%;
-  max-width: 580px;
-  box-sizing: border-box;
-}
-
-/* Fotografía derecha con esquinas redondeadas 90px hacia la izquierda */
-.solicitud-media-col {
-  width: 100%;
-  height: 100%;
-  min-height: 530px;
-  border-radius: 90px 0 0 90px;
-  overflow: hidden;
-  display: flex;
-  background-color: #0E1626;
-  box-shadow: -10px 18px 40px rgba(11, 25, 60, 0.08);
-}
-
-.solicitud-media-col img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 90px 0 0 90px;
-  display: block;
-}
-
-/* --------------------------------------------------------------------------
-   4. ENCABEZADOS DE SECCIÓN
-   -------------------------------------------------------------------------- */
 .solicitud-header-block {
   text-align: left;
-  margin-bottom: 24px;
+  margin-bottom: 36px;
+}
+
+.solicitud-header-pasos {
+  margin-bottom: 40px;
 }
 
 .solicitud-epigrafe {
   font-size: 16px;
-  color: var(--color-sol-gray-text);
-  font-weight: 500;
-  margin: 0;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  color: var(--color-sol-text-muted);
+  margin: 0 0 4px 0;
+  line-height: 1.35;
 }
 
 .solicitud-title {
-  font-size: 40px;
+  font-size: clamp(28px, 3vw, 39px);
   font-weight: 700;
   color: var(--color-sol-navy);
-  margin: 6px 0 10px;
+  margin: 0;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .solicitud-subtitle {
   font-size: 16px;
-  color: #334155;
-  margin: 0;
-  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-sol-text-dark);
+  margin: 10px 0 0 0;
+  line-height: 1.45;
 }
 
 .solicitud-subtitle .highlight-navy {
-  color: var(--color-sol-navy);
+  color: var(--color-sol-text-dark);
   font-weight: 700;
 }
 
 /* --------------------------------------------------------------------------
-   5. SECCIÓN 1: REQUISITOS MÍNIMOS (#requisitos)
+   4. SECCIÓN 1: REQUISITOS MÍNIMOS (#requisitos)
    -------------------------------------------------------------------------- */
-/* 2 Requisitos básicos en 2 columnas */
-.requisitos-basicos-row {
+.requisitos-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin: 22px 0 28px;
-}
-
-.requisito-basico-item {
-  display: flex;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 52px;
   align-items: center;
-  gap: 13px;
 }
 
-.requisito-basico-item img {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  display: block;
-}
-
-.requisito-basico-item span {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--color-sol-gray-dark);
-  line-height: 1.38;
-}
-
-/* Bloque Documentos */
-.requisitos-doc-subtitle {
-  font-size: 18.5px;
-  font-weight: 700;
-  color: var(--color-sol-navy);
-  margin: 28px 0 14px;
-  letter-spacing: -0.01em;
-}
-
-.documentos-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.documento-card-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-}
-
-.documento-card-item img {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  display: block;
-  margin-top: 2px;
-}
-
-.documento-card-item p {
-  font-size: 14px;
-  color: #334155;
-  line-height: 1.45;
-  margin: 0;
-}
-
-.documento-card-item strong {
-  color: var(--color-sol-navy);
-  font-weight: 700;
-}
-
-/* Cajas informativas con borde gris suave y círculo turquesa */
-.info-caja-borde {
-  border: 1px solid var(--color-sol-border-light);
-  border-radius: 14px;
-  padding: 14px 18px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  background-color: #FFFFFF;
+.requisitos-info-col {
+  width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
-.info-caja-borde .info-caja-icon {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  display: block;
-  margin-top: 2px;
+.requisitos-group-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.01em;
 }
 
-.info-caja-borde p {
-  font-size: 13.5px;
-  color: var(--color-sol-gray-text);
-  line-height: 1.5;
+/* Tarjetas grises compactas de 2 columnas (Requisitos mínimos & Documentos) */
+.requisitos-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.req-mini-card {
+  background-color: var(--color-sol-gray-card);
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.req-mini-card img {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.req-mini-card span,
+.req-mini-card p {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.38;
   margin: 0;
 }
 
-.info-caja-borde .info-link {
-  color: var(--color-sol-navy);
-  font-weight: 600;
-  text-decoration: underline;
+.req-doc-card {
+  align-items: flex-start;
+}
+
+.req-doc-card img {
+  width: 36px;
+  height: 36px;
+  margin-top: 1px;
+}
+
+.req-doc-card strong {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+/* Caja informativa oscura unificada */
+.info-caja-dark {
+  background-color: var(--color-sol-dark-card);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.info-dark-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  line-height: 0;
+}
+
+.info-caja-dark-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-dark-lead {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.48;
+  margin: 0 0 8px 0;
+}
+
+.info-dark-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.info-dark-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  font-size: 13.5px;
+  gap: 6px;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
   transition: opacity 0.2s ease;
 }
 
-.info-caja-borde .info-link:hover {
-  opacity: 0.8;
+.info-dark-link:hover {
+  opacity: 0.82;
+  text-decoration: underline;
 }
 
-.info-caja-borde .info-link img {
-  width: 14px;
-  height: 14px;
-  display: inline-block;
-  vertical-align: middle;
+.info-dark-link img {
+  display: block;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
 }
 
-/* Tarjeta destacada azul marino (Tu cupo crece contigo) */
+.info-dark-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin: 12px 0;
+}
+
+.info-dark-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Tarjeta clara: Tu cupo crece contigo */
 .cupo-crece-card {
-  background: var(--color-sol-navy-cta);
-  color: #FFFFFF;
-  border-radius: 18px;
-  padding: 22px 26px;
-  margin: 20px 0 28px;
+  background-color: var(--color-sol-gray-card);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  box-shadow: 0 10px 28px rgba(27, 54, 117, 0.2);
+  gap: 14px;
   box-sizing: border-box;
 }
 
 .cupo-crece-icon {
-  width: 30px;
-  height: 38px;
   flex-shrink: 0;
-  display: block;
-  margin-top: 3px;
+  margin-top: 2px;
+  line-height: 0;
 }
 
 .cupo-crece-content {
@@ -386,67 +360,125 @@ html {
 }
 
 .cupo-crece-title {
+  font-size: 15px;
   font-weight: 700;
-  font-size: 17px;
-  color: #FFFFFF;
+  color: var(--color-sol-navy);
   margin: 0 0 6px 0;
   letter-spacing: -0.01em;
 }
 
 .cupo-crece-text {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.94);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--color-sol-text-muted);
+  line-height: 1.5;
   margin: 0;
 }
 
 /* Botón CTA azul marino con icono de tarjeta */
 .btn-solicitud-navy-cta {
-  background: var(--color-sol-navy-cta);
+  background-color: var(--color-sol-navy);
   color: #FFFFFF;
-  border-radius: 10px;
-  padding: 13px 26px;
-  font-weight: 700;
-  font-size: 14.5px;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 13px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-  box-shadow: 0 4px 14px rgba(27, 54, 117, 0.18);
   border: none;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(27, 54, 117, 0.2);
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .btn-solicitud-navy-cta:hover {
-  background-color: #142a5c;
+  background-color: var(--color-sol-navy-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(27, 54, 117, 0.28);
+  box-shadow: 0 8px 20px rgba(27, 54, 117, 0.28);
 }
 
 .btn-solicitud-navy-cta .btn-card-icon {
-  width: 20px;
-  height: 14px;
-  display: inline-block;
-  vertical-align: middle;
+  width: 19px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Columna Derecha: Fotografía redondeada (squircle) */
+.requisitos-media-col {
+  width: 100%;
+  aspect-ratio: 1 / 0.94;
+  border-radius: 76px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+}
+
+.requisitos-media-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   6. SECCIÓN 2: SOLICITUD EN 5 PASOS (#pasos)
+   5. SECCIÓN 2: SOLICITUD EN 5 PASOS (#pasos)
    -------------------------------------------------------------------------- */
+.pasos-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.92fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Columna Izquierda: Fotografía redondeada del hombre con laptop */
+.pasos-media-col {
+  width: 100%;
+  aspect-ratio: 433 / 381;
+  border-radius: 78px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+}
+
+.pasos-media-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  /* Escala suave para recortar por completo las esquinas blancas pre-horneadas de la imagen fuente */
+  transform: scale(1.09);
+}
+
+/* Columna Derecha: Acordeón de 5 pasos en tarjetas */
+.pasos-accordion-col {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .pasos-accordion {
   width: 100%;
-  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   box-sizing: border-box;
 }
 
 .paso-item {
-  border-bottom: 1px solid #E2E8F0;
-  transition: all 0.25s ease;
+  background-color: var(--color-sol-step-inactive-bg);
+  border-radius: 12px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
 }
 
-.paso-item:first-child {
-  border-top: 1px solid #E2E8F0;
+.paso-item.active {
+  background-color: #FFFFFF;
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
 }
 
 /* Botón encabezado del paso */
@@ -455,27 +487,28 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
   background: none;
   border: none;
-  padding: 16px 2px;
+  padding: 15px 20px;
   cursor: pointer;
   text-align: left;
   font-family: inherit;
   box-sizing: border-box;
-  transition: background-color 0.2s ease;
 }
 
-.paso-header:hover .paso-title {
-  color: #0c265b;
+.paso-item.active .paso-header {
+  padding: 18px 22px 12px;
 }
 
 .paso-title-wrap {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
-/* Círculo numerado: 40x40 */
+/* Círculo numerado */
 .paso-number {
   width: 40px;
   height: 40px;
@@ -484,50 +517,67 @@ html {
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16.5px;
+  font-size: 16px;
   flex-shrink: 0;
-  background-color: var(--color-sol-step-inactive-bg);
+  background-color: var(--color-sol-step-inactive-circle);
   color: var(--color-sol-step-inactive-num);
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Estado activo: verde (#43A047) con número blanco */
+/* Estado activo: círculo turquesa vibrante con número blanco */
 .paso-item.active .paso-number {
-  background-color: var(--color-sol-green-active);
+  background-color: var(--color-sol-turquoise);
   color: #FFFFFF;
 }
 
-.paso-title {
-  font-size: 17px;
+.paso-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.paso-label {
+  font-size: 13px;
   font-weight: 700;
-  color: var(--color-sol-navy);
+  color: var(--color-sol-text-dark);
+  line-height: 1.25;
+}
+
+.paso-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
   margin: 0;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
   transition: color 0.2s ease;
 }
 
-/* Chevron rotatorio suave */
-.paso-chevron {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-sol-navy);
-  display: inline-block;
-  line-height: 1;
-  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: rotate(0deg);
-  padding-right: 6px;
+.paso-item.active .paso-title {
+  color: var(--color-sol-text-dark);
 }
 
-/* Rotación del chevron en estado activo (gira 90deg hacia abajo) */
+/* Chevron rotatorio */
+.paso-chevron {
+  color: var(--color-sol-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+  transform: rotate(0deg);
+}
+
 .paso-item.active .paso-chevron {
   transform: rotate(90deg);
+  color: var(--color-sol-navy);
 }
 
 /* Contenido del paso (colapsable) */
 .paso-content {
   display: none;
-  padding: 4px 10px 24px 56px;
-  animation: fadeInPaso 0.3s ease;
+  padding: 4px 22px 20px 78px;
+  animation: fadeInPaso 0.26s ease;
   box-sizing: border-box;
 }
 
@@ -538,7 +588,7 @@ html {
 @keyframes fadeInPaso {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
   to {
     opacity: 1;
@@ -550,68 +600,88 @@ html {
 .paso1-qr-block {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
 }
 
 .paso1-qr-img {
-  width: 70px;
-  height: 70px;
-  border-radius: 6px;
+  width: 62px;
+  height: 62px;
+  border-radius: 4px;
   flex-shrink: 0;
   display: block;
 }
 
+.paso1-qr-copy {
+  flex: 1;
+}
+
+.paso1-qr-lead {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 3px 0;
+  line-height: 1.35;
+}
+
 .paso1-qr-text {
-  font-size: 14.5px;
-  color: #334155;
-  line-height: 1.48;
+  font-size: 12.5px;
+  color: var(--color-sol-text-muted);
+  line-height: 1.4;
   margin: 0;
 }
 
 .paso1-pill-btn {
   border: 1px solid var(--color-sol-border-pill);
   border-radius: 50px;
-  padding: 9px 22px;
-  color: var(--color-sol-navy);
-  font-weight: 600;
-  font-size: 13.5px;
+  padding: 8px 18px;
+  color: #0F172A;
+  font-weight: 700;
+  font-size: 12px;
   text-decoration: none;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  text-align: center;
   margin-top: 14px;
+  box-sizing: border-box;
   transition: all 0.2s ease;
 }
 
 .paso1-pill-btn:hover {
   background-color: #F1F5F9;
   border-color: var(--color-sol-navy);
-  color: #0c265b;
+  color: var(--color-sol-navy);
 }
 
 /* Paso 2: Cajas Aprobada / Rechazada */
 .paso2-intro {
-  font-size: 14.5px;
-  color: var(--color-sol-gray-text);
-  margin: 0 0 14px 0;
-  line-height: 1.48;
+  font-size: 13px;
+  color: var(--color-sol-text-muted);
+  margin: 0 0 12px 0;
+  line-height: 1.45;
 }
 
 .paso2-box {
   border: 1px solid var(--color-sol-border-box);
-  border-radius: 16px;
-  padding: 14px 18px;
+  border-radius: 12px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 10px;
-  font-size: 13.8px;
+  font-size: 12.8px;
   color: #334155;
-  line-height: 1.42;
+  line-height: 1.4;
+  background-color: #F8FAFC;
   box-sizing: border-box;
 }
 
+.paso2-box:last-child {
+  margin-bottom: 0;
+}
+
 .paso2-box img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   display: block;
 }
@@ -625,41 +695,42 @@ html {
 .paso3-top-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
 .paso3-top-row img {
-  width: 34px;
-  height: 42px;
+  width: 30px;
+  height: 38px;
   flex-shrink: 0;
   display: block;
   margin-top: 2px;
 }
 
 .paso3-top-row p {
-  font-size: 14px;
+  font-size: 13px;
   color: #334155;
-  line-height: 1.48;
+  line-height: 1.45;
   margin: 0;
 }
 
 .paso3-box-importante {
   border: 1px solid var(--color-sol-border-box);
-  border-radius: 16px;
-  padding: 14px 18px;
+  border-radius: 12px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 13.8px;
+  gap: 12px;
+  font-size: 12.8px;
   color: #334155;
-  line-height: 1.42;
+  line-height: 1.4;
+  background-color: #F8FAFC;
   box-sizing: border-box;
 }
 
 .paso3-box-importante img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   display: block;
 }
@@ -673,19 +744,19 @@ html {
 .paso4-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
 }
 
 .paso4-row img {
-  width: 38px;
-  height: 46px;
+  width: 34px;
+  height: 42px;
   flex-shrink: 0;
   display: block;
   margin-top: 2px;
 }
 
 .paso4-row p {
-  font-size: 14px;
+  font-size: 13px;
   color: #334155;
   line-height: 1.48;
   margin: 0;
@@ -695,22 +766,22 @@ html {
 .paso5-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
 }
 
 .paso5-row img {
-  width: 40px;
-  height: 30px;
+  width: 36px;
+  height: 28px;
   flex-shrink: 0;
   display: block;
   margin-top: 4px;
 }
 
 .paso5-text-wrap p {
-  font-size: 14px;
+  font-size: 13px;
   color: #334155;
   line-height: 1.48;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
 }
 
 .paso5-text-wrap p:last-child {
@@ -724,35 +795,98 @@ html {
 
 /* Botón CTA debajo del acordeón */
 .pasos-cta-wrap {
-  margin-top: 32px;
+  margin-top: 26px;
 }
 
 /* --------------------------------------------------------------------------
-   7. AJUSTES RESPONSIVOS DE ESCRITORIO
+   6. DISEÑO RESPONSIVO
    -------------------------------------------------------------------------- */
-@media (max-width: 1200px) {
-  .solicitud-split-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+@media (max-width: 1024px) {
+  .requisitos-grid,
+  .pasos-grid {
+    gap: 36px;
+  }
+
+  .requisitos-media-col,
+  .pasos-media-col {
+    border-radius: 56px;
   }
 }
 
-@media (max-width: 992px) {
-  .solicitud-split-container {
+@media (max-width: 900px) {
+  .hero-banner-solicitud {
+    min-height: 300px;
+    background-position: 65% center;
+  }
+
+  .hero-banner-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 10, 14, 0.88) 0%,
+      rgba(8, 10, 14, 0.72) 55%,
+      rgba(8, 10, 14, 0.35) 100%
+    );
+  }
+
+  .solicitud-section,
+  .solicitud-section-alt {
+    padding: 56px 0 64px;
+  }
+
+  .requisitos-grid,
+  .pasos-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .requisitos-media-col,
+  .pasos-media-col {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    margin: 0 auto;
+    border-radius: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-banner-solicitud {
+    min-height: 260px;
+  }
+
+  .hero-banner-container {
+    padding: 44px 20px;
+  }
+
+  .solicitud-container {
+    padding: 0 20px;
+  }
+
+  .requisitos-cards-row {
     grid-template-columns: 1fr;
-    padding-left: 24px;
-    padding-right: 24px;
-    gap: 48px;
+    gap: 10px;
   }
-  .solicitud-media-col {
-    min-height: 400px;
-    border-radius: 40px;
+
+  .paso-header {
+    padding: 14px 16px;
   }
-  .solicitud-media-col img {
-    border-radius: 40px;
+
+  .paso-item.active .paso-header {
+    padding: 16px 16px 10px;
   }
-  .hero-compacto-container {
-    flex-direction: column;
-    align-items: flex-start;
+
+  .paso-content {
+    padding: 4px 16px 18px 16px;
+  }
+
+  .paso1-pill-btn {
+    font-size: 11px;
+    padding: 8px 12px;
+    word-break: break-all;
+  }
+
+  .requisitos-media-col,
+  .pasos-media-col {
+    border-radius: 32px;
   }
 }
