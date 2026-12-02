@@ -97,6 +97,7 @@ html {
   max-height: 880px;
   background-color: var(--color-tc-dark-bg);
   background-image: radial-gradient(circle at 68% 50%, #1F2024 0%, #0D0E10 48%, #000000 100%);
+  border-bottom: 4px solid #1CD4B0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1072,4 +1073,44 @@ html {
 
 .tc-app-badge-btn:hover img {
   transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   9. SECCIÓN PREGUNTAS FRECUENTES (#faq-tarjeta)
+   Reutiliza .faq-* de css/styles.css con ajustes puntuales del encabezado
+   -------------------------------------------------------------------------- */
+#faq-tarjeta {
+  background-color: #1A1A1A;
+  scroll-margin-top: calc(var(--header-height, 82px) + var(--subnav-height, 46px));
+}
+
+#faq-tarjeta .faq-eyebrow {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+#faq-tarjeta .faq-title-regular {
+  font-weight: 400;
+}
+
+#faq-tarjeta .faq-title-bold {
+  font-weight: 700;
+}
+
+#faq-tarjeta .faq-toggle-icon {
+  background-color: var(--color-tc-turquoise, #1CD4B0);
+}
+
+/* --------------------------------------------------------------------------
+   10. SECCIÓN CONTÁCTANOS (#contacto-tarjeta)
+   Reutiliza .contacto-* de css/styles.css con ajuste mínimo del subtítulo
+   -------------------------------------------------------------------------- */
+#contacto-tarjeta {
+  scroll-margin-top: calc(var(--header-height, 82px) + var(--subnav-height, 46px));
+}
+
+#contacto-tarjeta .contacto-subtitle {
+  color: #334155;
 }
