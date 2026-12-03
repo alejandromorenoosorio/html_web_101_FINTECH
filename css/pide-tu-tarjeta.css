@@ -1,0 +1,864 @@
+/* ==========================================================================
+   101 FINTECH - PIDE TU TARJETA (FORMULARIO DEDICADO)
+   Tipografía: Montserrat (pesos 400, 500, 600, 700)
+   Alineado visualmente a:
+   - assets/img/referencias/referencia_form_pide_tu_tarjeta.jpg
+   - assets/img/referencias/referencia_inputs_segun_ocupacion.jpg
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #000000;
+  color: #FFFFFF;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. NAVBAR MINIMALISTA SUPERIOR
+   -------------------------------------------------------------------------- */
+.navbar-minimal {
+  background-color: #FFFFFF;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid #14D8C2;
+  padding: 0 24px;
+}
+
+.navbar-brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+#navbar-brand-logo {
+  height: 36px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   2. FONDO GENERAL Y ENCABEZADO DEL FORMULARIO
+   -------------------------------------------------------------------------- */
+.pide-tarjeta-main {
+  background: radial-gradient(circle at 50% 35%, #111316 0%, #060708 48%, #000000 78%);
+  color: #FFFFFF;
+  min-height: calc(100vh - 76px);
+  padding: 46px 24px 88px;
+}
+
+.form-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+}
+
+.breadcrumb-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #14D8C2;
+}
+
+.breadcrumb-separator {
+  color: #FFFFFF;
+}
+
+.breadcrumb-current {
+  color: #14D8C2;
+  font-weight: 500;
+}
+
+.page-title {
+  color: #14D8C2;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 400;
+  margin-bottom: 34px;
+}
+
+/* --------------------------------------------------------------------------
+   3. ESTRUCTURA DE GRILLA Y CAMPOS DEL FORMULARIO
+   -------------------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #FFFFFF;
+  margin-bottom: 7px;
+  display: block;
+}
+
+.required-mark {
+  color: #14D8C2;
+  margin-left: 1px;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  height: 44px;
+  background-color: rgba(18, 19, 22, 0.45);
+  border: 1px solid #595B60;
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input:hover,
+.field-select:hover,
+.field-textarea:hover {
+  border-color: #787B82;
+}
+
+.field-input::placeholder {
+  color: #9A9C9F;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: #14D8C2;
+  background-color: rgba(20, 22, 26, 0.75);
+}
+
+/* Wrapper personalizado para selects en modo oscuro */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #9A9C9F;
+  border-bottom: 1.5px solid #9A9C9F;
+  transform: translateY(-50%) rotate(-45deg);
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+
+.select-wrapper:focus-within::after {
+  border-color: #14D8C2;
+}
+
+.field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field-select.is-placeholder {
+  color: #9A9C9F;
+}
+
+.field-select option {
+  background-color: #111316;
+  color: #FFFFFF;
+}
+
+.field-select option[value=""] {
+  color: #9A9C9F;
+}
+
+/* Estado deshabilitado para Municipio */
+.field-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.select-wrapper.is-disabled::after {
+  opacity: 0.55;
+}
+
+/* Estado de error de validación */
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid,
+.custom-file-box.is-invalid {
+  border-color: #F87171 !important;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+.field-error-msg {
+  display: none;
+  color: #F87171;
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.field-error-msg.visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   4. BLOQUE CONDICIONAL DE CARGA DE DOCUMENTOS
+   -------------------------------------------------------------------------- */
+.documents-block {
+  margin-top: 24px;
+}
+
+.guide-text {
+  color: #14D8C2;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+
+.file-upload-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.file-input-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-drop-box {
+  width: 100%;
+  height: 46px;
+  background-color: rgba(18, 19, 22, 0.45);
+  border: 1px solid #595B60;
+  border-radius: 8px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.file-drop-box:hover {
+  border-color: #787B82;
+}
+
+.file-drop-box:focus-visible {
+  outline: none;
+  border-color: #14D8C2;
+}
+
+.file-upload-wrapper.is-loaded .file-drop-box {
+  border-color: #595B60;
+}
+
+.file-clip-icon {
+  width: 15px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.file-display-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-display-text.is-placeholder {
+  color: #9A9C9F;
+  font-weight: 400;
+}
+
+.file-display-text.is-filename {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.file-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background-color 0.2s ease;
+}
+
+.file-remove-btn img {
+  width: 14px;
+  height: 14px;
+}
+
+.file-remove-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.file-status {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.file-status-empty {
+  color: #9A9C9F;
+}
+
+.file-status-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #14D8C2;
+  font-weight: 400;
+}
+
+.file-status-success img {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.file-status-error {
+  color: #F87171;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. CAMPO DE COMENTARIOS
+   -------------------------------------------------------------------------- */
+.comments-block {
+  margin-top: 22px;
+}
+
+.field-textarea {
+  width: 100%;
+  background-color: rgba(18, 19, 22, 0.45);
+  border: 1px solid #595B60;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 92px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-textarea::placeholder {
+  color: #9A9C9F;
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. BLOQUE LEGAL CON CHECKBOXES INDEPENDIENTES
+   -------------------------------------------------------------------------- */
+.legal-block {
+  margin-top: 26px;
+}
+
+.legal-guide-text {
+  color: #14D8C2;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+
+.legal-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.legal-checkbox-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: transparent;
+  border: 1.5px solid #D1D5DB;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.legal-checkbox-input:focus-visible {
+  outline: 2px solid #14D8C2;
+  outline-offset: 2px;
+}
+
+.legal-checkbox-input:checked {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.legal-checkbox-input:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4.5px;
+  height: 9px;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  transform: rotate(45deg);
+}
+
+.legal-item.is-invalid input[type="checkbox"] {
+  border-color: #F87171;
+}
+
+.legal-checkbox-text {
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #FFFFFF;
+}
+
+.legal-doc-link {
+  color: #FFFFFF;
+  text-decoration: underline;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.legal-doc-link:hover {
+  color: #14D8C2;
+}
+
+/* --------------------------------------------------------------------------
+   7. ALERTA GENERAL Y BOTÓN DE ENVÍO
+   -------------------------------------------------------------------------- */
+.form-global-alert {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid #F87171;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #FECACA;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-global-alert[hidden] {
+  display: none;
+}
+
+.form-global-alert-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(67%) sepia(61%) saturate(2157%) hue-rotate(312deg) brightness(99%) contrast(96%);
+}
+
+.submit-row {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.btn-submit {
+  background-color: #14D8C2;
+  color: #050608;
+  border: none;
+  border-radius: 50px;
+  width: 100%;
+  height: 44px;
+  padding: 0 24px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #11C0AD;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 216, 194, 0.32);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+.btn-submit:focus-visible {
+  outline: 2px solid #14D8C2;
+  outline-offset: 3px;
+}
+
+.btn-submit-chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid #050608;
+  border-bottom: 1.8px solid #050608;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-submit:hover .btn-submit-chevron {
+  transform: translateX(3px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   8. MODAL DE CONSULTA PREVIA DE DOCUMENTOS LEGALES
+   -------------------------------------------------------------------------- */
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.legal-modal-dialog {
+  width: 100%;
+  max-width: 660px;
+  max-height: 85vh;
+  background-color: #0E1013;
+  border: 1px solid #3A3D42;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.legal-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #26292E;
+}
+
+.legal-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #14D8C2;
+  line-height: 1.3;
+}
+
+.legal-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #3A3D42;
+  background-color: #14161A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.legal-modal-close:hover {
+  border-color: #14D8C2;
+  background-color: #1C1F24;
+}
+
+.legal-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  color: #D4D7DC;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.legal-modal-body h3 {
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+
+.legal-modal-body h3:first-child {
+  margin-top: 0;
+}
+
+.legal-modal-body p {
+  margin-bottom: 12px;
+}
+
+.legal-modal-body ul {
+  margin: 8px 0 14px 20px;
+}
+
+.legal-modal-body li {
+  margin-bottom: 6px;
+}
+
+.legal-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #26292E;
+  background-color: #090A0C;
+}
+
+.btn-modal-close {
+  background-color: transparent;
+  color: #D4D7DC;
+  border: 1px solid #595B60;
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-modal-close:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.btn-modal-accept {
+  background-color: #14D8C2;
+  color: #050608;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 26px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-modal-accept:hover {
+  background-color: #11C0AD;
+}
+
+/* --------------------------------------------------------------------------
+   9. VISTA DE CONFIRMACIÓN DE ENVÍO EXITOSO
+   -------------------------------------------------------------------------- */
+.confirmation-card {
+  background-color: #0E1013;
+  border: 1px solid #3A3D42;
+  border-radius: 14px;
+  padding: 44px 36px;
+  text-align: center;
+}
+
+.confirmation-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: rgba(20, 216, 194, 0.1);
+  border: 1px solid rgba(20, 216, 194, 0.35);
+  margin-bottom: 20px;
+}
+
+.confirmation-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #14D8C2;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.confirmation-subtitle {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #D4D7DC;
+  max-width: 540px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+.confirmation-summary {
+  background-color: #090A0C;
+  border: 1px solid #3A3D42;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 30px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+
+.summary-item-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9A9C9F;
+  margin-bottom: 3px;
+}
+
+.summary-item-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #FFFFFF;
+  word-break: break-word;
+}
+
+.confirmation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.confirmation-actions .btn-submit {
+  width: auto;
+  min-width: auto;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.btn-secondary-outline {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #595B60;
+  border-radius: 50px;
+  height: 46px;
+  padding: 0 28px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary-outline:hover {
+  border-color: #14D8C2;
+  color: #14D8C2;
+}
