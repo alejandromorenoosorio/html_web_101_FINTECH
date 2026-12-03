@@ -288,8 +288,8 @@ function initOccupationConditionalFields() {
   ocupacionSelect.addEventListener('change', () => {
     const ocupacion = ocupacionSelect.value;
 
-    // Mostrar/ocultar "Ocupación o actividad económica*" únicamente para Independiente u Otro
-    const requiresActividad = ocupacion === 'Independiente' || ocupacion === 'Otro';
+    // Mostrar/ocultar "Ocupación o actividad económica*" únicamente para Independiente
+    const requiresActividad = ocupacion === 'Independiente';
     if (requiresActividad) {
       actividadField.classList.remove('is-hidden');
       actividadSelect.required = true;
@@ -320,9 +320,6 @@ function initOccupationConditionalFields() {
     if (ocupacion === 'Empleado') {
       nextLabelText = 'Adjunta tu certificado laboral';
       nextSupportType = 'laboral';
-    } else if (ocupacion === 'Pensionado') {
-      nextLabelText = 'Adjunta tu desprendible de pensión';
-      nextSupportType = 'pension';
     }
 
     // Si cambia el tipo de soporte exigido, limpiamos el segundo archivo previo
