@@ -1,0 +1,508 @@
+/* ==========================================================================
+   WIDGETS FLOTANTES & MODAL APP - 101 FINTECH
+   ========================================================================== */
+
+/* Evita el scroll del fondo cuando la modal está abierta */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   1. BOTÓN PERMANENTE: PAGA TU TARJETA
+   ========================================================================== */
+.btn-lateral-pago {
+  position: fixed;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  background-color: #00d3a9;
+  color: #081721;
+  text-decoration: none;
+
+  padding: 16px 10px;
+  border-radius: 12px 0 0 12px;
+
+  transition: all 0.25s ease-in-out;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Evita que los elementos hijos absorban el clic e impidan la navegación */
+.btn-lateral-pago .icon-pago,
+.btn-lateral-pago .texto-pago {
+  pointer-events: none;
+}
+
+.btn-lateral-pago:hover {
+  background-color: #00b894;
+  padding-right: 14px;
+  box-shadow: -4px 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-lateral-pago .icon-pago {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+}
+
+.btn-lateral-pago .texto-pago {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   2. BOTÓN CONDICIONAL: PIDE AQUÍ TU TARJETA
+   ========================================================================== */
+.btn-lateral-solicitar {
+  position: fixed;
+  right: 0;
+  top: calc(45% + 120px);
+  z-index: 9998;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background-color: #1a56db;
+  color: #ffffff;
+  text-decoration: none;
+
+  padding: 18px 10px;
+  border-radius: 12px 0 0 12px;
+
+  transform: translateX(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s ease,
+              background-color 0.2s ease,
+              padding-right 0.2s ease,
+              box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-lateral-solicitar.is-visible {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-lateral-solicitar:hover {
+  background-color: #1444b0;
+  padding-right: 14px;
+  box-shadow: -6px 8px 24px rgba(100, 116, 139, 0.42);
+}
+
+.btn-lateral-solicitar .icon-tarjeta {
+  width: 60px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.btn-lateral-solicitar .texto-tarjeta {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   3. MODAL POP-UP: ESTRUCTURA DESKTOP (PIXEL PERFECT)
+   ========================================================================== */
+
+/* Fondo oscuro / desenfoque */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  background-color: rgba(6, 12, 19, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.4s ease,
+              visibility 0.4s ease,
+              background-color 0.4s ease,
+              backdrop-filter 0.4s ease,
+              -webkit-backdrop-filter 0.4s ease;
+}
+
+.modal-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  background-color: rgba(12, 13, 14, 0.88);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Marco exterior blanco/gris perimetral */
+.modal-outer-frame {
+  position: relative;
+  width: 920px;
+  max-width: 920px;
+  background-color: #ededed;
+  padding: 16px;
+  border-radius: 36px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+
+  transform: scale(0.94) translateY(12px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.is-active .modal-outer-frame {
+  transform: scale(1) translateY(0);
+}
+
+/* Tarjeta interior con imagen de fondo exportada */
+.modal-inner-card {
+  position: relative;
+  width: 100%;
+  min-height: 460px;
+  border-radius: 24px;
+  overflow: hidden;
+
+  background-color: #070a0e;
+  background-image: url('../assets/img/back_modal_app.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  display: flex;
+  align-items: center;
+  padding: 0 48px 0 24px;
+}
+
+/* Botón cerrar X */
+.modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  pointer-events: auto;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+/* El icono externo deja pasar el clic directo al botón */
+.modal-close-btn img {
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: #00f0c4;
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   MODAL: COLUMNA IZQUIERDA (CELULAR + SOMBRA)
+   ========================================================================== */
+.modal-col-media {
+  flex: 0 0 380px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+  z-index: 2;
+}
+
+.modal-phone-img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+/* ==========================================================================
+   MODAL: COLUMNA DERECHA (TEXTOS & BADGES)
+   ========================================================================== */
+.modal-col-info {
+  flex: 1;
+  padding-left: 14px;
+  z-index: 2;
+}
+
+.modal-tagline {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+  margin-bottom: 6px;
+}
+
+.modal-heading {
+  font-size: 38px;
+  font-weight: 700;
+  color: #00f0c4;
+  line-height: 1.12;
+  margin-bottom: 30px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.modal-description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #ffffff;
+  max-width: 390px;
+  margin-bottom: 35px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-cta-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.modal-store-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-link {
+  display: inline-flex;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.store-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.badge-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN: TABLETS Y PANTALLAS MEDIANAS (<= 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .modal-outer-frame {
+    width: 92%;
+    max-width: 720px;
+    padding: 14px;
+    border-radius: 28px;
+  }
+
+  .modal-inner-card {
+    min-height: auto;
+    padding: 0 36px 0 10px;
+  }
+
+  .modal-col-media {
+    flex: 0 0 320px;
+    min-height: auto;
+    justify-content: flex-start;
+    margin-bottom: -15px;
+  }
+
+  .modal-phone-img {
+    max-width: 330px;
+    transform: translateX(-15px);
+  }
+
+  .modal-heading {
+    font-size: 28px;
+    white-space: normal;
+    margin-bottom: 16px;
+  }
+
+  .modal-description {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN: MÓVILES (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 16px;
+    align-items: center;
+  }
+
+  .modal-outer-frame {
+    width: 100%;
+    max-width: 440px;
+    padding: 10px;
+    border-radius: 24px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-inner-card {
+    flex-direction: column;
+    padding: 40px 20px 0 20px;
+    border-radius: 18px;
+    text-align: center;
+    background-position: top center;
+  }
+
+  .modal-close-btn {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .modal-col-info {
+    order: 1;
+    padding-left: 0;
+    align-self: center;
+    width: 100%;
+  }
+
+  .modal-tagline {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .modal-heading {
+    font-size: 26px;
+    line-height: 1.2;
+    white-space: normal;
+    margin-bottom: 14px;
+  }
+
+  .modal-description {
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: 100%;
+    margin: 0 auto 20px auto;
+  }
+
+  .modal-actions {
+    align-items: center;
+  }
+
+  .modal-cta-title {
+    font-size: 15px;
+  }
+
+  .modal-store-badges {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .badge-img {
+    height: 36px;
+  }
+
+  .modal-col-media {
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: auto;
+    margin-bottom: -15px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .modal-phone-img {
+    max-width: 250px;
+    height: auto;
+    padding-bottom: 20px;
+    transform: translateX(-24px);
+  }
+
+  .btn-lateral-pago {
+    padding: 12px 8px;
+    border-radius: 10px 0 0 10px;
+  }
+
+  .btn-lateral-pago .texto-pago {
+    font-size: 11px;
+  }
+
+  .btn-lateral-pago .icon-pago {
+    width: 16px;
+    height: 16px;
+  }
+
+  .btn-lateral-solicitar {
+    padding: 12px 8px;
+    border-radius: 10px 0 0 10px;
+  }
+
+  .btn-lateral-solicitar .icon-tarjeta {
+    width: 42px;
+  }
+
+  .btn-lateral-solicitar .texto-tarjeta {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN: MÓVILES PEQUEÑOS (<= 380px)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .modal-heading {
+    font-size: 22px;
+  }
+
+  .modal-description {
+    font-size: 13px;
+  }
+
+  .modal-phone-img {
+    max-width: 200px;
+  }
+
+  .badge-img {
+    height: 32px;
+  }
+}

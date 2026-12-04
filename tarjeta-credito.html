@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/tarjeta-credito.css">
+  <link rel="stylesheet" href="./css/floating-widgets.css">
 </head>
 <body>
 
@@ -847,6 +848,54 @@
     </div>
   </footer>
 
+  <!-- 1. BOTÓN PERMANENTE: PAGA TU TARJETA -->
+  <a href="https://sucursal.101fintech.com/" class="btn-lateral-pago" target="_blank"
+     rel="noopener noreferrer" aria-label="Paga tu Tarjeta">
+      <img src="./assets/img/svg/icon_pagar-01.svg" alt="" class="icon-pago" aria-hidden="true">
+      <span class="texto-pago">Paga tu Tarjeta</span>
+  </a>
+
+  <!-- 2. BOTÓN SCROLL: PIDE AQUÍ TU TARJETA -->
+  <a href="pide-tu-tarjeta.html" id="btnSolicitarTarjeta" class="btn-lateral-solicitar"
+     aria-label="Pide aquí tu Tarjeta">
+      <img src="./assets/img/svg/icon_pagar-tc.svg" alt="" class="icon-tarjeta" aria-hidden="true">
+      <span class="texto-tarjeta">
+          Pide aquí<br>tu Tarjeta
+      </span>
+  </a>
+
+  <!-- 3. MODAL DESCARGA APP -->
+  <div id="modalApp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-outer-frame">
+          <div class="modal-inner-card">
+              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
+                  <img src="./assets/img/svg/icon_close.svg" alt="" aria-hidden="true">
+              </button>
+              <div class="modal-col-media">
+                  <img src="./assets/img/movil_descarga_app_con_sombra_02.png" alt="101 Fintech App" class="modal-phone-img">
+              </div>
+              <div class="modal-col-info">
+                  <span class="modal-tagline">App oficial disponible para iOS y Android.</span>
+                  <h2 id="modalTitle" class="modal-heading">Tu plata a un toque</h2>
+                  <p class="modal-description">
+                      Acceso rápido, seguro y con la tranquilidad de tener tu dinero siempre disponible.
+                  </p>
+                  <div class="modal-actions">
+                      <p class="modal-cta-title">Descárgala ahora</p>
+                      <div class="modal-store-badges">
+                          <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="store-link">
+                              <img src="./assets/img/btn_google_play.png" alt="Disponible en Google Play" class="badge-img">
+                          </a>
+                          <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer" class="store-link">
+                              <img src="./assets/img/btn_app_store.png" alt="Descárgalo en el App Store" class="badge-img">
+                          </a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+
   <!-- Scripts JavaScript -->
   <script src="js/main.js"></script>
   <script>
@@ -883,5 +932,7 @@
       onScroll();
     });
   </script>
+  <script src="./js/control_btn_pide_tarjeta.js" defer></script>
+  <script src="./js/pop_up_app.js" defer></script>
 </body>
 </html>
