@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Mundo / co-creación de realidades -->
+  <circle cx="24" cy="24" r="13.5" stroke="#14387F" stroke-width="2.4"/>
+  <ellipse cx="24" cy="24" rx="6" ry="13.5" stroke="#14387F" stroke-width="2.2"/>
+  <path d="M11 24h26" stroke="#14387F" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M13 17.5h22M13 30.5h22" stroke="#14387F" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Órbita / impulso turquesa -->
+  <path d="M8.5 31.5c-2-5.5 1-13 9-18.5 7.5-5 16.5-5.5 21.5-1.5" stroke="#1CD4B0" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="38.5" cy="11.5" r="2.6" fill="#1CD4B0"/>
+</svg>

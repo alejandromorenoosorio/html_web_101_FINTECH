@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <path d="M24 8c-6.6 0-12 5.2-12 11.6 0 4.2 2.2 7.8 5.6 9.9.9.6 1.4 1.6 1.4 2.7V34h10v-1.8c0-1.1.5-2.1 1.4-2.7 3.4-2.1 5.6-5.7 5.6-9.9C36 13.2 30.6 8 24 8z" stroke="#14387F" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M20 38h8M21.5 42h5" stroke="#14387F" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Destello e idea en turquesa -->
+  <path d="M24 14.5v5M21.5 17h5" stroke="#1CD4B0" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M24 23v6M20.5 23.5L24 26l3.5-2.5" stroke="#1CD4B0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

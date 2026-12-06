@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Nodos interconectados / arquitectura tecnológica -->
+  <path d="M24 8l13 7.5v15L24 38l-13-7.5v-15L24 8z" stroke="#14387F" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M24 16l6.5 4v8L24 32l-6.5-4v-8L24 16z" stroke="#1CD4B0" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="24" cy="8" r="2.5" fill="#1CD4B0"/>
+  <circle cx="37" cy="15.5" r="2.5" fill="#14387F"/>
+  <circle cx="37" cy="30.5" r="2.5" fill="#1CD4B0"/>
+  <circle cx="24" cy="38" r="2.5" fill="#14387F"/>
+  <circle cx="11" cy="30.5" r="2.5" fill="#1CD4B0"/>
+  <circle cx="11" cy="15.5" r="2.5" fill="#14387F"/>
+  <circle cx="24" cy="24" r="2.2" fill="#1CD4B0"/>
+</svg>
