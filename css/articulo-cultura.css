@@ -1,0 +1,392 @@
+/* ==========================================================================
+   101 FINTECH - VISTA DE ARTÍCULO CULTURA FINTECH (css/articulo-cultura.css)
+   Estilos compartidos para los 4 artículos editoriales
+   ========================================================================== */
+
+/* Ajustes para iconos SVG externos en header y scroll-top */
+.btn-scroll-top img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.lang-arrow img {
+  display: block;
+}
+
+/* ==========================================================================
+   CONTENEDOR EDITORIAL PRINCIPAL
+   ========================================================================== */
+.article-section {
+  background-color: #FFFFFF;
+}
+
+.article-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ==========================================================================
+   BREADCRUMB DISCRETO SUPERIOR
+   ========================================================================== */
+.article-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 660px;
+  margin: 0 auto 28px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748B;
+}
+
+.article-breadcrumb a {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.article-breadcrumb a:hover {
+  color: #14387F;
+}
+
+.article-breadcrumb-sep {
+  color: #94A3B8;
+}
+
+.article-breadcrumb-current {
+  color: #1CD4B0;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   ENCABEZADO DEL ARTÍCULO
+   ========================================================================== */
+.article-header {
+  margin-bottom: 40px;
+}
+
+.article-title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: #1A1B1E;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  max-width: 680px;
+  margin: 0 auto 20px;
+}
+
+.article-lead-group {
+  max-width: 660px;
+  margin: 0 auto 18px;
+}
+
+.article-lead {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  text-align: left;
+}
+
+.article-lead:last-child {
+  margin-bottom: 0;
+}
+
+.article-meta {
+  max-width: 660px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1A1B1E;
+}
+
+.article-meta-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.article-hero-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-bottom: 4px solid #1CD4B0;
+  margin-bottom: 40px;
+  display: block;
+  background-color: #E2E8F0;
+}
+
+/* ==========================================================================
+   CUERPO DEL ARTÍCULO
+   ========================================================================== */
+.article-body {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.article-body h2,
+.article-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1B1E;
+  margin: 28px 0 12px;
+  line-height: 1.35;
+}
+
+.article-body p {
+  font-size: 14px;
+  font-weight: 400;
+  color: #334155;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+.article-body strong {
+  color: #1A1B1E;
+  font-weight: 700;
+}
+
+/* Listas con viñetas */
+ul.article-list {
+  margin: 14px 0 20px 18px;
+  padding: 0;
+  list-style-type: disc;
+}
+
+ul.article-list li {
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+ul.article-list li::marker {
+  color: #1A1B1E;
+  font-size: 1.05em;
+}
+
+ul.article-list li:last-child {
+  margin-bottom: 0;
+}
+
+ul.article-list li p {
+  margin: 6px 0 0;
+}
+
+/* Listas numeradas con insignia circular negra */
+ol.article-numbered-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 24px;
+  counter-reset: article-step;
+}
+
+ol.article-numbered-list li {
+  counter-increment: article-step;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+ol.article-numbered-list li:last-child {
+  margin-bottom: 0;
+}
+
+ol.article-numbered-list li::before {
+  content: counter(article-step) ".";
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: #1A1B1E;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* Tablas comparativas */
+.article-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 24px 0 28px;
+}
+
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 13px;
+}
+
+.article-table thead tr {
+  background-color: #E2E8F0;
+  color: #1A1B1E;
+  font-weight: 700;
+  text-align: left;
+}
+
+.article-table tbody tr {
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.article-table tbody tr:nth-child(even) {
+  background-color: #F8FAFC;
+}
+
+.article-table th,
+.article-table td {
+  padding: 14px 16px;
+  vertical-align: top;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.article-table th {
+  color: #1A1B1E;
+  font-weight: 700;
+}
+
+.article-table tbody td:first-child {
+  font-weight: 700;
+  color: #1A1B1E;
+  width: 22%;
+}
+
+/* Caja destacada de consejo (Truco de oro) */
+.article-tip-box {
+  background-color: #F6F7F9;
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin: 26px 0 28px;
+}
+
+.article-tip-box h2,
+.article-tip-box h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.article-tip-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Separador turquesa corto y cierre destacado */
+.article-closing-block {
+  margin-top: 32px;
+  padding-top: 22px;
+  position: relative;
+}
+
+.article-closing-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 128px;
+  height: 2px;
+  background-color: #1CD4B0;
+}
+
+.article-closing-block h2,
+.article-closing-block h3 {
+  margin-top: 0;
+}
+
+.article-closing-strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1A1B1E;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.article-closing-strong:last-child {
+  margin-bottom: 0;
+}
+
+/* Enlace inferior de regreso a Cultura Fintech */
+.article-back-nav {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.article-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #14387F;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.article-back-link:hover,
+.article-back-link:focus-visible {
+  color: #1CD4B0;
+  transform: translateX(-3px);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+  .article-container {
+    padding: 32px 20px 64px;
+  }
+
+  .article-title {
+    font-size: 26px;
+  }
+
+  .article-hero-image {
+    height: 240px;
+    margin-bottom: 28px;
+  }
+
+  .article-table th,
+  .article-table td {
+    padding: 12px 12px;
+  }
+
+  .article-tip-box {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .article-title {
+    font-size: 22px;
+  }
+
+  .article-table {
+    font-size: 12.5px;
+  }
+
+  .article-table tbody td:first-child {
+    width: auto;
+    min-width: 110px;
+  }
+}

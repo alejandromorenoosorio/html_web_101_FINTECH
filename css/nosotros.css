@@ -133,7 +133,7 @@
    ========================================================================== */
 .team-metrics-section {
   background-color: #F4F6F9;
-  padding: 76px 24px;
+  padding: 76px 24px 96px;
 }
 
 .team-metrics-container {
@@ -157,7 +157,7 @@
   display: flex;
   justify-content: center;
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
   flex-wrap: wrap;
 }
 
@@ -186,7 +186,17 @@
   font-weight: 500;
 }
 
-/* Párrafo introductorio del equipo */
+/* Título y párrafo introductorio del equipo */
+.team-intro-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #14387F;
+  text-align: center;
+  margin: 0 auto 12px;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+
 .team-intro {
   text-align: center;
   font-size: 14px;
@@ -290,11 +300,11 @@
 
 /* Panel de detalle del ejecutivo activo */
 .team-detail-panel {
-  max-width: 780px;
-  margin: 0 auto;
+  max-width: 900px;
+  margin: 0 auto 48px;
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 40px;
+  grid-template-columns: 350px 1fr;
+  gap: 48px;
   align-items: center;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
@@ -305,44 +315,48 @@
 }
 
 .team-detail-photo {
-  width: 260px;
-  height: 280px;
+  width: 350px;
+  height: 370px;
   object-fit: cover;
   object-position: center 15%;
-  border-radius: 18px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
   display: block;
 }
 
+.team-detail-content {
+  font-size: 16px;
+}
+
 .team-detail-name {
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 700;
   color: #1A1B1E;
-  margin: 0 0 2px;
-  line-height: 1.25;
+  margin: 0 0 6px;
+  line-height: 1.2;
 }
 
 .team-detail-role {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #14387F;
-  margin: 0 0 16px;
+  margin: 0 0 20px;
 }
 
 .team-detail-bio {
-  font-size: 14px;
+  font-size: 15.5px;
   color: #475569;
-  line-height: 1.6;
-  margin: 0 0 20px;
+  line-height: 1.65;
+  margin: 0 0 26px;
 }
 
 .team-detail-quote-wrap {
   border-top: 2px solid #1CD4B0;
-  padding-top: 14px;
+  padding-top: 20px;
 }
 
 .team-detail-quote {
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 700;
   color: #1A1B1E;
   line-height: 1.35;
@@ -528,6 +542,24 @@
     gap: 20px 16px;
   }
 
+  .team-detail-panel {
+    grid-template-columns: 300px 1fr;
+    gap: 36px;
+  }
+
+  .team-detail-photo {
+    width: 300px;
+    height: 320px;
+  }
+
+  .team-detail-name {
+    font-size: 28px;
+  }
+
+  .team-detail-quote {
+    font-size: 20px;
+  }
+
   .dna-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
@@ -577,7 +609,11 @@
   }
 
   .team-metrics-section {
-    padding: 56px 20px;
+    padding: 56px 20px 76px;
+  }
+
+  .team-intro-title {
+    font-size: 23px;
   }
 
   .metrics-row {
@@ -597,12 +633,24 @@
 
   .team-detail-panel {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
     text-align: center;
+    margin-bottom: 28px;
   }
 
   .team-detail-photo {
+    width: 280px;
+    height: 300px;
+    max-width: 100%;
     margin: 0 auto;
+  }
+
+  .team-detail-name {
+    font-size: 26px;
+  }
+
+  .team-detail-quote {
+    font-size: 19px;
   }
 
   .dna-section {
@@ -671,8 +719,8 @@
   }
 
   .team-detail-photo {
-    width: 220px;
-    height: 240px;
+    width: 250px;
+    height: 270px;
   }
 }
 
