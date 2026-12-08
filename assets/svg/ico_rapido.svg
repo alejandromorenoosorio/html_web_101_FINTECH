@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83.58 86.16">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2.27px;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M72.88,57.27c-5.58,13.54-18.91,23.08-34.47,23.08C17.82,80.35,1.13,63.67,1.13,43.08S17.82,5.81,38.4,5.81s37.27,16.69,37.27,37.27"/>
+  <polyline class="cls-1" points="38.4 23.19 38.4 43.08 54.98 56.15"/>
+  <line class="cls-1" x1="38.4" x2="38.4" y2="11.62"/>
+  <line class="cls-1" x1="38.4" y1="74.54" x2="38.4" y2="86.16"/>
+  <polyline class="cls-1" points="82.74 35.77 75.67 43.57 68.61 35.77"/>
+</svg>
