@@ -1,0 +1,754 @@
+/* ==========================================================================
+   101 FINTECH - TRAMIAPP GLOBAL (PÁGINA DEDICADA)
+   Hoja de estilos dedicada cargada después de css/styles.css
+   ========================================================================== */
+
+:root {
+  --tramiapp-navy: #1B2A6B;
+  --tramiapp-teal: #1CD4B0;
+  --tramiapp-teal-hover: #14B89A;
+  --tramiapp-ink-dark: #081721;
+  --tramiapp-subnav-bg: #16181C;
+  --tramiapp-subnav-border: rgba(255, 255, 255, 0.08);
+  --tramiapp-subnav-text: #E2E8F0;
+  --subnav-height: 46px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estado activo para el ítem actual dentro del dropdown de Productos */
+.dropdown-product-item.active {
+  background-color: rgba(28, 212, 176, 0.12);
+}
+
+.dropdown-product-item.active .product-icon {
+  background-color: var(--color-primary);
+  color: var(--color-accent);
+}
+
+.dropdown-product-item.active .product-info h4 {
+  color: var(--tramiapp-navy);
+}
+
+/* ==========================================================================
+   1. SUBMENÚ HORIZONTAL DE PRODUCTO (.tramiapp-subnav)
+   ========================================================================== */
+.tramiapp-subnav {
+  position: sticky;
+  top: var(--header-height, 82px);
+  width: 100%;
+  min-height: var(--subnav-height, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #16181C;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 24px;
+  z-index: 490;
+}
+
+.tramiapp-subnav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tramiapp-subnav-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #E2E8F0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.tramiapp-subnav-link:hover,
+.tramiapp-subnav-link:focus-visible {
+  color: #1CD4B0;
+}
+
+.tramiapp-subnav-chevron {
+  width: 10px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tramiapp-subnav-link:hover .tramiapp-subnav-chevron {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. SECCIÓN 1 — HERO "TRAMIAPP GLOBAL" (.tramiapp-hero)
+   Proporciones y línea inferior turquesa homologadas con tarjeta-credito.html y pasarela-de-pago.html
+   ========================================================================== */
+.tramiapp-hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-height, 82px) - var(--subnav-height, 46px));
+  min-height: 640px;
+  max-height: 880px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 4px solid #1CD4B0;
+  overflow: hidden;
+  background-color: #080A0E;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 14, 0.96) 0%,
+      rgba(8, 10, 14, 0.88) 38%,
+      rgba(8, 10, 14, 0.42) 62%,
+      rgba(8, 10, 14, 0.18) 100%
+    ),
+    url('../assets/img/hero_tramiapp.jpg');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+.tramiapp-hero-container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 64px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.tramiapp-hero-content {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tramiapp-hero-heading {
+  margin: 0;
+  line-height: 0;
+}
+
+.tramiapp-hero-logo {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 22px;
+  display: block;
+}
+
+.tramiapp-hero-desc {
+  font-size: 16px;
+  font-weight: 400;
+  color: #F1F5F9;
+  line-height: 1.45;
+  max-width: 340px;
+  margin: 0 0 32px;
+}
+
+.tramiapp-methods-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1CD4B0;
+  margin: 0 0 18px;
+  line-height: 1.3;
+}
+
+/* Fila de 3 Medios de Pago */
+.tramiapp-methods-grid {
+  display: inline-flex;
+  align-items: flex-start;
+  margin-bottom: 34px;
+}
+
+.tramiapp-method-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.tramiapp-method-item:first-child {
+  padding-left: 0;
+}
+
+.tramiapp-method-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.tramiapp-method-icon {
+  height: 36px;
+  width: auto;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.tramiapp-method-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Botón CTA Principal */
+.btn-hero-tramiapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #1CD4B0;
+  color: #081721;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-hero-tramiapp:hover,
+.btn-hero-tramiapp:focus-visible {
+  background-color: #14B89A;
+  color: #081721;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(28, 212, 176, 0.3);
+}
+
+.btn-hero-tramiapp-chevron {
+  width: 10px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-hero-tramiapp:hover .btn-hero-tramiapp-chevron {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   3. SECCIÓN 2 — FRANJA DESTACADA "TU RECAUDO, DONDE ESTÉS."
+   ========================================================================== */
+.tramiapp-destacado {
+  background-color: #FFFFFF;
+  padding: 72px 24px 76px;
+  text-align: center;
+}
+
+.tramiapp-destacado-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.tramiapp-destacado h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1B2A6B;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.tramiapp-destacado p {
+  font-size: 24px;
+  font-weight: 400;
+  color: #1B2A6B;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. SECCIÓN 3 — VENTA PRESENCIAL: DATÁFONOS INTELIGENTES (SPLIT 50/50)
+   ========================================================================== */
+.tramiapp-split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 540px;
+  width: 100%;
+  scroll-margin-top: 80px;
+}
+
+.split-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #E2E8F0;
+}
+
+.split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split-content {
+  background-color: #F2F3F5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 72px 64px 88px;
+}
+
+.split-content-inner {
+  max-width: 440px;
+}
+
+.split-content h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1B2A6B;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.split-desc {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #1E293B;
+  line-height: 1.55;
+  margin: 0 0 24px;
+}
+
+.split-desc strong {
+  font-weight: 700;
+}
+
+.split-subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #26B5C9;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.split-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.split-benefits-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #1E293B;
+  line-height: 1.45;
+}
+
+.split-benefit-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.btn-tramiapp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #1CD4B0;
+  color: #081721;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-tramiapp-cta:hover,
+.btn-tramiapp-cta:focus-visible {
+  background-color: #14B89A;
+  color: #081721;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(28, 212, 176, 0.3);
+}
+
+.btn-tramiapp-cta-chevron {
+  width: 10px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-tramiapp-cta:hover .btn-tramiapp-cta-chevron {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   5. SECCIÓN 4 — VENTAS ONLINE: BOTÓN DE PAGOS (SPLIT 50/50)
+   ========================================================================== */
+.tramiapp-online-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 620px;
+  width: 100%;
+  scroll-margin-top: 80px;
+}
+
+.online-content {
+  background-color: #0B0D11;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 72px 72px 116px 48px;
+}
+
+.online-content-inner {
+  width: 100%;
+  max-width: 440px;
+}
+
+.online-content h2 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #26B5C9;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.online-desc {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #F1F5F9;
+  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 390px;
+}
+
+.online-subtitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #26B5C9;
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+
+.online-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.online-benefits-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #F1F5F9;
+  line-height: 1.45;
+}
+
+.online-benefit-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Medios de pago y Franquicias */
+.online-payments-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.online-pay-col h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #26B5C9;
+  line-height: 1.3;
+  margin: 0 0 14px;
+  white-space: nowrap;
+}
+
+.online-logos-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.online-franchises-row {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.online-logo-pse,
+.online-logo-qr {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.online-logo-visa {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.online-logo-franchise {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.online-pay-divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+/* Columna Derecha Fotográfica */
+.online-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0B0D11;
+}
+
+.online-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  display: block;
+}
+
+/* ==========================================================================
+   6. BARRA AZUL MARINO SUPERPUESTA + LÍNEA DE CONTACTO (.tramiapp-brand-strip)
+   ========================================================================== */
+.tramiapp-brand-strip {
+  display: flow-root;
+  background-color: #FFFFFF;
+  padding: 0 24px 68px;
+  position: relative;
+}
+
+.tramiapp-brand-banner {
+  max-width: 1060px;
+  margin: -56px auto 34px;
+  position: relative;
+  z-index: 5;
+  background-color: #16337A;
+  border-radius: 16px;
+  padding: 30px 40px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex-wrap: wrap;
+}
+
+.banner-tramiapp-logo {
+  height: 58px;
+  width: auto;
+  display: block;
+}
+
+.banner-tramiapp-slogan {
+  font-size: 26px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.tramiapp-cta-line {
+  text-align: center;
+  font-size: 14.5px;
+  color: #1E293B;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.link-teal {
+  color: #26B5C9;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link-teal:hover,
+.link-teal:focus-visible {
+  color: #1CD4B0;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. ADAPTACIÓN RESPONSIVE
+   ========================================================================== */
+@media (max-width: 992px) {
+  .tramiapp-hero {
+    height: auto;
+    min-height: 540px;
+    max-height: none;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(8, 10, 14, 0.78) 0%,
+        rgba(8, 10, 14, 0.78) 100%
+      ),
+      url('../assets/img/hero_tramiapp.jpg');
+    background-position: center center;
+  }
+
+  .tramiapp-split-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .split-media {
+    height: 360px;
+  }
+
+  .split-content {
+    padding: 48px 24px;
+    align-items: center;
+  }
+
+  .split-content-inner {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .tramiapp-online-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .online-content {
+    align-items: center;
+    padding: 56px 24px 84px;
+  }
+
+  .online-media {
+    height: 340px;
+  }
+
+  .online-media img {
+    object-position: 75% top;
+  }
+}
+
+@media (max-width: 600px) {
+  .tramiapp-subnav {
+    padding: 10px 16px;
+  }
+
+  .tramiapp-subnav-list {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tramiapp-hero {
+    min-height: 480px;
+  }
+
+  .tramiapp-hero-container {
+    padding: 48px 20px;
+  }
+
+  .tramiapp-hero-logo {
+    max-width: 210px;
+  }
+
+  .tramiapp-method-item {
+    padding: 0 14px;
+  }
+
+  .tramiapp-method-item:first-child {
+    padding-left: 0;
+  }
+
+  .tramiapp-method-item:last-child {
+    padding-right: 0;
+  }
+
+  .tramiapp-destacado {
+    padding: 56px 20px 60px;
+  }
+
+  .tramiapp-destacado h2 {
+    font-size: 24px;
+  }
+
+  .tramiapp-destacado p {
+    font-size: 18px;
+  }
+
+  .tramiapp-destacado p br {
+    display: none;
+  }
+
+  .split-media {
+    height: 280px;
+  }
+
+  .split-content h2 {
+    font-size: 24px;
+  }
+
+  .online-content h2 {
+    font-size: 24px;
+  }
+
+  .online-payments-split {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .online-pay-divider {
+    display: none;
+  }
+
+  .tramiapp-brand-strip {
+    padding: 0 16px 52px;
+  }
+
+  .tramiapp-brand-banner {
+    margin: -36px auto 28px;
+    padding: 24px 20px;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .banner-tramiapp-logo {
+    height: 46px;
+  }
+
+  .banner-tramiapp-slogan {
+    font-size: 20px;
+  }
+}

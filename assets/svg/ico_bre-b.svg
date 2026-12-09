@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76.52 60.8">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 1.5px;
+      }
+    </style>
+  </defs>
+  <g>
+    <line class="cls-1" x1="64" y1="18.55" x2="64" y2="27.31"/>
+    <rect class="cls-1" x="54.02" y="19.63" width="6.14" height="6.14"/>
+    <rect class="cls-1" x="68" y="19.63" width="7.46" height="7.46"/>
+    <line class="cls-1" x1="71.09" y1="23.36" x2="72.38" y2="23.36"/>
+    <rect class="cls-1" x="69.32" y="34.54" width="6.14" height="6.14" transform="translate(144.78 75.23) rotate(180)"/>
+    <polyline class="cls-1" points="65.26 41.76 65.26 30.98 76.52 30.98"/>
+    <line class="cls-1" x1="53.02" y1="29.5" x2="57.64" y2="29.5"/>
+    <line class="cls-1" x1="59.78" y1="29.5" x2="62.03" y2="29.5"/>
+    <rect class="cls-1" x="54.09" y="33.23" width="7.39" height="7.46" transform="translate(115.57 73.91) rotate(180)"/>
+    <line class="cls-1" x1="58.39" y1="36.95" x2="57.1" y2="36.95"/>
+  </g>
+  <g>
+    <path class="cls-1" d="M7.06,45.47c-3.9-3.9-6.31-9.26-6.31-15.22s2.41-11.31,6.31-15.22"/>
+    <path class="cls-1" d="M17.4,25.4c-1.22,1.22-2.01,2.95-2.01,4.85s.78,3.63,2.03,4.85"/>
+    <path class="cls-1" d="M12.34,40.19c-2.55-2.55-4.14-6.06-4.14-9.94s1.58-7.39,4.14-9.94"/>
+  </g>
+  <rect class="cls-1" x="32.25" y="10.27" width="7.98" height="7.98" rx="3.99" ry="3.99"/>
+  <path class="cls-1" d="M49.74,14.25c0-7.43-6.08-13.5-13.5-13.5s-13.5,6.08-13.5,13.5c0,5.58,3.43,10.4,8.29,12.45v26.97l5.21,5.98,5.21-5.98v-5.89l-3.78-4.35,3.78-4.26v-12.47c4.86-2.05,8.29-6.87,8.29-12.45Z"/>
+</svg>
