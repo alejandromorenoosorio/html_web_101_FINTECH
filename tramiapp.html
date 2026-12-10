@@ -45,11 +45,13 @@
             <button class="nav-link dropdown-trigger active" aria-expanded="false" aria-haspopup="true" type="button">
               Productos <span class="dropdown-arrow">▾</span>
             </button>
-            <div class="dropdown-menu dropdown-menu-products" role="menu">
+            <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
 
               <!-- Producto 1: Tarjeta 101 -->
-              <a href="tarjeta-credito.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">💳</div>
+              <a href="./tarjeta-credito.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Tarjeta de Crédito 101</h4>
                   <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
@@ -57,29 +59,35 @@
               </a>
 
               <!-- Producto 2: Pasarela de Pago -->
-              <a href="pasarela-de-pago.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">⚡</div>
+              <a href="./pasarela-de-pago.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Pasarela de Pago</h4>
                   <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
-              <!-- Producto 3: Simulador Financiero -->
-              <a href="index.html#simulador" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">📊</div>
-                <div class="product-info">
-                  <h4>Simulador de Crédito</h4>
-                  <p>Calcula cuotas y tasas transparentes sin cobros ocultos.</p>
+              <!-- Producto 3: TramiApp Global (Activo) -->
+              <a href="./tramiapp.html" class="dropdown-product-item dropdown-item-card active" role="menuitem" aria-current="page">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
-              </a>
-
-              <!-- Producto 4: TramiApp Global (Activo) -->
-              <a href="tramiapp.html" class="dropdown-product-item active" role="menuitem" aria-current="page">
-                <div class="product-icon">📱</div>
                 <div class="product-info">
                   <h4>TramiApp Global</h4>
                   <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                </div>
+              </a>
+
+              <!-- Producto 4: Simulador Financiero -->
+              <a href="./index.html#simulador" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
+                <div class="product-info">
+                  <h4>Simulador de Tarjeta</h4>
+                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -100,9 +108,9 @@
             <a href="#contacto" class="nav-link">Contáctenos</a>
           </li>
 
-          <!-- Simula tu crédito -->
+          <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="index.html#simulador" class="nav-link">Simula tu crédito</a>
+            <a href="index.html#simulador" class="nav-link">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -392,7 +400,260 @@
       </p>
     </section>
 
-    <!-- Siguientes secciones de TramiApp -->
+    <!-- ==========================================================================
+         SECCIÓN 5 — BRE-B: ESTÁNDAR DE PAGOS INMEDIATOS (.tramiapp-breb)
+         ========================================================================== -->
+    <section class="tramiapp-breb" id="bre-b" aria-label="Bre-B: Estándar de pagos inmediatos">
+      <div class="breb-container">
+
+        <!-- Encabezado Centrado -->
+        <header class="breb-header">
+          <h2 class="breb-title">
+            <img src="./assets/svg/lgo_bre-b.svg" alt="Bre-B" class="breb-logo" width="204" height="59" loading="lazy">
+          </h2>
+          <p class="breb-subtitle">Estándar de pagos inmediatos</p>
+          <p class="breb-desc">
+            Conecta a tu negocio con el ecosistema financiero nacional a través de transferencias instantáneas, seguras y sin fricciones.
+          </p>
+        </header>
+
+        <!-- Grilla de 4 Tarjetas Blancas -->
+        <div class="breb-cards-grid">
+
+          <!-- Tarjeta 1 -->
+          <article class="breb-card">
+            <img src="./assets/svg/ico_interoperabilidad.svg" alt="" width="42" height="42" class="breb-card-icon" aria-hidden="true" loading="lazy">
+            <div class="breb-card-body">
+              <h3>Interoperabilidad Total</h3>
+              <p>Un único código QR permite recibir pagos desde cualquier banco o billetera digital.</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2 -->
+          <article class="breb-card">
+            <img src="./assets/svg/ico_inclusion.svg" alt="" width="42" height="42" class="breb-card-icon" aria-hidden="true" loading="lazy">
+            <div class="breb-card-body">
+              <h3>Inclusión Financiera</h3>
+              <p>Facilita el pago de impuestos y servicios a los ciudadanos.</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3 -->
+          <article class="breb-card">
+            <img src="./assets/svg/ico_liquidez.svg" alt="" width="42" height="42" class="breb-card-icon" aria-hidden="true" loading="lazy">
+            <div class="breb-card-body">
+              <h3>Liquidez Inmediata</h3>
+              <p>Los fondos y la conciliación se reflejan en tiempo real.</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 4 -->
+          <article class="breb-card">
+            <img src="./assets/svg/ico_integracion.svg" alt="" width="42" height="42" class="breb-card-icon" aria-hidden="true" loading="lazy">
+            <div class="breb-card-body">
+              <h3>Integración Transversal</h3>
+              <p>Solución habilitada para operar de forma nativa en Datáfonos, TramiApp y Kioscos.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Botón CTA Inferior Centrado -->
+        <div class="breb-cta-wrapper">
+          <a href="#contacto" class="btn-tramiapp-cta">
+            <span>Activa Bre-B</span>
+            <img src="./assets/img/svg/icon_chevron_right.svg" alt="" width="10" height="10" class="btn-tramiapp-cta-chevron" aria-hidden="true">
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 6 — PREGUNTAS FRECUENTES (.tramiapp-faq, #faq)
+         ========================================================================== -->
+    <section class="tramiapp-faq" id="faq" aria-labelledby="faqHeading">
+      <div class="faq-container">
+
+        <!-- Columna Izquierda: Encabezado -->
+        <div class="faq-header">
+          <span class="faq-eyebrow">Preguntas frecuentes</span>
+          <h2 class="faq-heading" id="faqHeading">
+            Resuelve<br>tus <strong>dudas<br>sobre Bre-B.</strong>
+          </h2>
+        </div>
+
+        <!-- Columna Derecha: Acordeón de 7 Preguntas -->
+        <div class="faq-accordion">
+
+          <!-- Pregunta 1 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer1" id="faqTrigger1">
+              <span class="faq-question">
+                <span class="faq-num">1.</span>
+                <span>¿Qué es TramiApp Global y qué métodos de pago soporta?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer1" role="region" aria-labelledby="faqTrigger1">
+              <p>Es la solución integral que convierte tu negocio en un corresponsal digital. Te permite recaudar de forma ágil y segura mediante código QR Bre-B, tarjetas débito y crédito, y efectivo desde una sola plataforma.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 2 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer2" id="faqTrigger2">
+              <span class="faq-question">
+                <span class="faq-num">2.</span>
+                <span>¿Qué ventajas ofrecen los datáfonos inteligentes para la venta presencial?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer2" role="region" aria-labelledby="faqTrigger2">
+              <p>Combinan la usabilidad de un smartphone con la seguridad de un datáfono certificado bajo estándares PCI-DSS. Son portátiles para cobrar en puntos físicos o a domicilio y aceptan todas las tarjetas débito y crédito.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 3 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer3" id="faqTrigger3">
+              <span class="faq-question">
+                <span class="faq-num">3.</span>
+                <span>¿Cómo funciona el botón de pagos para ventas online?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer3" role="region" aria-labelledby="faqTrigger3">
+              <p>Se integra de manera rápida y segura en tu sitio web para que tus clientes paguen en línea al instante. Recibes abonos diarios directamente en tu cuenta y continúas con la misma comisión actual de tu banco.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 4 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer4" id="faqTrigger4">
+              <span class="faq-question">
+                <span class="faq-num">4.</span>
+                <span>¿Qué plataformas y franquicias soporta el botón de pagos web?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer4" role="region" aria-labelledby="faqTrigger4">
+              <p>Soporta pagos a través de PSE y código QR, además de las principales franquicias internacionales: Visa, Mastercard, American Express y Diners Club.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 5 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer5" id="faqTrigger5">
+              <span class="faq-question">
+                <span class="faq-num">5.</span>
+                <span>¿Qué es el estándar Bre-B?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer5" role="region" aria-labelledby="faqTrigger5">
+              <p>Es el sistema de pagos inmediatos impulsado por el Banco de la República que permite recibir transferencias instantáneas 24/7 desde cualquier banco o billetera digital usando un único código QR, con fondos y conciliación en tiempo real.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 6 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer6" id="faqTrigger6">
+              <span class="faq-question">
+                <span class="faq-num">6.</span>
+                <span>¿Cuáles son los canales y horarios de atención al cliente de 101 Fintech?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer6" role="region" aria-labelledby="faqTrigger6">
+              <p>Contamos con atención cercana a través de nuestros canales digitales, WhatsApp, correo electrónico y líneas de soporte ubicadas en la sección de Contáctanos, disponibles para acompañarte en la activación y operación diaria de tu negocio.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 7 -->
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer7" id="faqTrigger7">
+              <span class="faq-question">
+                <span class="faq-num">7.</span>
+                <span>¿Cómo puedo activar Bre-B y los medios de pago en mi negocio?</span>
+              </span>
+              <span class="faq-icon-btn" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faqAnswer7" role="region" aria-labelledby="faqTrigger7">
+              <p>Solo debes comunicarte con nosotros a través de la sección de Contáctanos. Un asesor te guiará paso a paso para vincular tu comercio y habilitar Bre-B, datáfonos inteligentes o el botón de pagos sin trámites complejos.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 7 — CONTÁCTANOS (#contacto)
+         ========================================================================== -->
+    <section class="contacto-section" id="contacto" aria-labelledby="contactoTitle">
+      <div class="contacto-container">
+
+        <!-- Bloque Encabezado (Centrado) -->
+        <div class="contacto-header">
+          <span class="contacto-eyebrow">¿Listo para llevar tu recaudo al siguiente nivel?</span>
+          <h2 class="contacto-title" id="contactoTitle">Contáctanos</h2>
+          <p class="contacto-subtitle">Nuestro equipo está disponible para ayudarte a activar TramiApp Global, datáfonos inteligentes y Bre-B en tu comercio.</p>
+        </div>
+
+        <!-- Fila de 4 Canales de Contacto (Grid con divisores verticales) -->
+        <div class="contacto-grid">
+
+          <!-- Columna 1: Escríbenos -->
+          <div class="contacto-card">
+            <img src="./assets/img/svg/ico_escribenos.svg" alt="Escríbenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
+            <h3 class="contacto-card-title">Escríbenos</h3>
+            <p class="contacto-card-text">Envíanos un correo a:</p>
+            <a href="mailto:atencionalcliente@101fintech.com" class="contacto-card-link">atencionalcliente@101fintech.com</a>
+          </div>
+
+          <!-- Columna 2: Chatea -->
+          <div class="contacto-card">
+            <img src="./assets/img/svg/ico_chatea.svg" alt="Chatea" class="contacto-card-icon" width="44" height="44" loading="lazy">
+            <h3 class="contacto-card-title">Chatea</h3>
+            <p class="contacto-card-text">Escríbenos por WhatsApp:</p>
+            <a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="contacto-card-link">+57 301 776 7542</a>
+          </div>
+
+          <!-- Columna 3: Llámanos -->
+          <div class="contacto-card">
+            <img src="./assets/img/svg/ico_llamanos.svg" alt="Llámanos" class="contacto-card-icon" width="44" height="44" loading="lazy">
+            <h3 class="contacto-card-title">Llámanos</h3>
+            <p class="contacto-card-text">Nuestras líneas de atención:</p>
+            <div class="contacto-card-phone-group">
+              <a href="tel:+573017767542" class="contacto-card-link">+57 301 776 75 42</a>
+              <span class="contacto-card-sep">/</span>
+              <a href="tel:6045606111" class="contacto-card-link">(604) 560 6111</a>
+            </div>
+          </div>
+
+          <!-- Columna 4: Síguenos -->
+          <div class="contacto-card">
+            <img src="./assets/img/svg/ico_siguenos.svg" alt="Síguenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
+            <h3 class="contacto-card-title">Síguenos</h3>
+            <p class="contacto-card-text">Conéctate en nuestras redes:</p>
+            <div class="contacto-social-row">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="Facebook">
+                <img src="./assets/img/svg/ico_facebook_blue.svg" alt="Facebook" width="24" height="24" loading="lazy">
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="Instagram">
+                <img src="./assets/img/svg/ico_instagram_blue.svg" alt="Instagram" width="24" height="24" loading="lazy">
+              </a>
+              <a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="WhatsApp">
+                <img src="./assets/img/svg/ico_whatsApp_blue.svg" alt="WhatsApp" width="24" height="24" loading="lazy">
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
@@ -468,7 +729,7 @@
           <h4 class="footer-col-title">Empresa</h4>
           <ul class="footer-links-list">
             <li><a href="nosotros.html" class="footer-link">¿Quiénes somos?</a></li>
-            <li><a href="index.html#faq" class="footer-link">Preguntas frecuentes</a></li>
+            <li><a href="#faq" class="footer-link">Preguntas frecuentes</a></li>
             <li><a href="index.html#comercios" class="footer-link">Comercios</a></li>
           </ul>
         </div>
@@ -576,6 +837,7 @@
 
   <!-- Scripts JavaScript -->
   <script src="js/main.js"></script>
+  <script src="./js/tramiapp.js" defer></script>
   <script src="./js/control_btn_pide_tarjeta.js" defer></script>
   <script src="./js/pop_up_app.js" defer></script>
 </body>

@@ -45,11 +45,13 @@
             <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
               Productos <span class="dropdown-arrow">▾</span>
             </button>
-            <div class="dropdown-menu dropdown-menu-products" role="menu">
+            <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
 
               <!-- Producto 1: Tarjeta 101 -->
-              <a href="tarjeta-credito.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">💳</div>
+              <a href="./tarjeta-credito.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Tarjeta de Crédito 101</h4>
                   <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
@@ -57,29 +59,35 @@
               </a>
 
               <!-- Producto 2: Pasarela de Pago -->
-              <a href="pasarela-de-pago.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">⚡</div>
+              <a href="./pasarela-de-pago.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Pasarela de Pago</h4>
                   <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
-              <!-- Producto 3: Simulador Financiero -->
-              <a href="index.html#simulador" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">📊</div>
-                <div class="product-info">
-                  <h4>Simulador de Crédito</h4>
-                  <p>Calcula cuotas y tasas transparentes sin cobros ocultos.</p>
+              <!-- Producto 3: TramiApp Global -->
+              <a href="./tramiapp.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
-              </a>
-
-              <!-- Producto 4: TramiApp Global -->
-              <a href="tramiapp.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">📱</div>
                 <div class="product-info">
                   <h4>TramiApp Global</h4>
                   <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                </div>
+              </a>
+
+              <!-- Producto 4: Simulador Financiero -->
+              <a href="./index.html#simulador" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
+                <div class="product-info">
+                  <h4>Simulador de Tarjeta</h4>
+                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -100,9 +108,9 @@
             <a href="#contacto" class="nav-link">Contáctenos</a>
           </li>
 
-          <!-- Simula tu crédito -->
+          <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="index.html#simulador" class="nav-link">Simula tu crédito</a>
+            <a href="index.html#simulador" class="nav-link">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -416,7 +424,7 @@
           <ul class="footer-links-list">
             <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
             <li><a href="tramiapp.html" class="footer-link">TramiApp Global</a></li>
-            <li><a href="index.html#pasarela" class="footer-link">Pasarela de pago</a></li>
+            <li><a href="pasarela-de-pago.html" class="footer-link">Pasarela de pago</a></li>
           </ul>
         </div>
 

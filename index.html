@@ -46,11 +46,13 @@
             <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
               Productos <span class="dropdown-arrow">▾</span>
             </button>
-            <div class="dropdown-menu dropdown-menu-products" role="menu">
-              
+            <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
+
               <!-- Producto 1: Tarjeta 101 -->
-              <a href="tarjeta-credito.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">💳</div>
+              <a href="./tarjeta-credito.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Tarjeta de Crédito 101</h4>
                   <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
@@ -58,29 +60,35 @@
               </a>
 
               <!-- Producto 2: Pasarela de Pago -->
-              <a href="pasarela-de-pago.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">⚡</div>
+              <a href="./pasarela-de-pago.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
                 <div class="product-info">
                   <h4>Pasarela de Pago</h4>
                   <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
-              <!-- Producto 3: Simulador Financiero -->
-              <a href="#simulador" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">📊</div>
-                <div class="product-info">
-                  <h4>Simulador de Crédito</h4>
-                  <p>Calcula cuotas y tasas transparentes sin cobros ocultos.</p>
+              <!-- Producto 3: TramiApp Global -->
+              <a href="./tramiapp.html" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
-              </a>
-
-              <!-- Producto 4: TramiApp Global -->
-              <a href="tramiapp.html" class="dropdown-product-item" role="menuitem">
-                <div class="product-icon">📱</div>
                 <div class="product-info">
                   <h4>TramiApp Global</h4>
                   <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                </div>
+              </a>
+
+              <!-- Producto 4: Simulador Financiero -->
+              <a href="#simulador" class="dropdown-product-item dropdown-item-card" role="menuitem">
+                <div class="dropdown-icon-box">
+                  <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
+                </div>
+                <div class="product-info">
+                  <h4>Simulador de Tarjeta</h4>
+                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -101,9 +109,9 @@
             <a href="#contacto" class="nav-link">Contáctenos</a>
           </li>
 
-          <!-- Simula tu crédito -->
+          <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="#simulador" class="nav-link">Simula tu crédito</a>
+            <a href="#simulador" class="nav-link">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -218,8 +226,8 @@
             </div>
           </article>
 
-          <!-- SLIDE 2: Crédito 100% Digital -->
-          <article class="carousel-slide slide-2" aria-label="2 de 5: Crédito 100% Digital">
+          <!-- SLIDE 2 (Oculto temporalmente): Crédito 100% Digital
+          <article class="carousel-slide slide-2" aria-label="Crédito 100% Digital">
             <div class="slide-bg"></div>
             <div class="slide-pattern" aria-hidden="true"></div>
             <div class="container hero-content-wrapper">
@@ -239,9 +247,10 @@
               </div>
             </div>
           </article>
+          -->
 
-          <!-- SLIDE 3: Tasas Transparentes -->
-          <article class="carousel-slide slide-3" aria-label="3 de 5: Simulación y Tasas Justas">
+          <!-- SLIDE 3 (Oculto temporalmente): Simula tu cuota en segundos
+          <article class="carousel-slide slide-3" aria-label="Simulación y Tasas Justas">
             <div class="slide-bg"></div>
             <div class="slide-pattern" aria-hidden="true"></div>
             <div class="container hero-content-wrapper">
@@ -261,9 +270,10 @@
               </div>
             </div>
           </article>
+          -->
 
           <!-- SLIDE 4: Tu dinero seguro -->
-          <article class="carousel-slide slide-4" aria-label="4 de 5: Tu dinero seguro en la app">
+          <article class="carousel-slide slide-4" aria-label="2 de 5: Tu dinero seguro en la app">
             <div class="slide-bg"></div>
             <div class="slide-pattern" aria-hidden="true"></div>
             <div class="container hero-content-wrapper">
@@ -284,8 +294,8 @@
             </div>
           </article>
 
-          <!-- SLIDE 5: Cultura Fintech -->
-          <article class="carousel-slide slide-5" aria-label="5 de 5: Cultura Fintech para ti">
+          <!-- SLIDE 5 (Oculto temporalmente): Cultura Fintech
+          <article class="carousel-slide slide-5" aria-label="Cultura Fintech para ti">
             <div class="slide-bg"></div>
             <div class="slide-pattern" aria-hidden="true"></div>
             <div class="container hero-content-wrapper">
@@ -305,9 +315,10 @@
               </div>
             </div>
           </article>
+          -->
 
           <!-- SLIDE 6: TramiApp Global -->
-          <article class="carousel-slide slide-6 slide-tramiapp" aria-label="6 de 7: TramiApp Global">
+          <article class="carousel-slide slide-6 slide-tramiapp" aria-label="3 de 5: TramiApp Global">
             <div class="slide-bg"></div>
             <div class="container hero-content-wrapper">
               <div class="hero-content hero-content-tramiapp">
@@ -327,7 +338,7 @@
           </article>
 
           <!-- SLIDE 7: Pasarela de Pago -->
-          <article class="carousel-slide slide-7 slide-pasarela" aria-label="7 de 7: Pasarela de Pago">
+          <article class="carousel-slide slide-7 slide-pasarela" aria-label="4 de 5: Pasarela de Pago">
             <div class="slide-bg"></div>
             <div class="container hero-content-wrapper">
               <div class="hero-content hero-content-pasarela">
@@ -346,46 +357,74 @@
             </div>
           </article>
 
+          <!-- SLIDE 8: Reconocimiento 2026 — Partner del Año en Google Workspace -->
+          <article class="carousel-slide slide-8 hero-slide-reconocimiento" aria-label="5 de 5: Reconocimiento 2026 - Partner del Año en Google Workspace">
+            <div class="slide-bg"></div>
+            <div class="hero-reconocimiento-container">
+
+              <!-- Columna Izquierda: Contenido Editorial -->
+              <div class="hero-reconocimiento-content">
+                <span class="reconocimiento-eyebrow">RECONOCIMIENTO 2026</span>
+                <h2 class="reconocimiento-title">¡Somos Partner del Año<br>en Google Workspace!</h2>
+                <p class="reconocimiento-desc">
+                  Fuimos galardonados en <strong>Cloudverse 2026</strong> por impulsar la transformación digital de nuestros clientes.
+                </p>
+
+                <span class="reconocimiento-otorgado-label">Otorgado por:</span>
+                <div class="reconocimiento-logos">
+                  <img src="./assets/img/svg/logo-td-synnex.svg" alt="TD SYNNEX" class="logo-synnex" height="28">
+                  <span class="reconocimiento-logo-divider" aria-hidden="true"></span>
+                  <img src="./assets/img/svg/logo-google-cloud.svg" alt="Google Cloud" class="logo-google-cloud" height="26">
+                </div>
+
+                <div class="reconocimiento-teal-line" aria-hidden="true"></div>
+                <p class="reconocimiento-thanks">¡Gracias por ser parte de este logro!</p>
+              </div>
+
+              <!-- Columna Derecha: Trofeo -->
+              <div class="hero-reconocimiento-media">
+                <img src="./assets/img/reconocimiento_google.png" alt="Trofeo Partner del Año en Google Workspace 2026" class="reconocimiento-trophy-img">
+              </div>
+
+            </div>
+          </article>
+
         </div>
 
-        <!-- CONTROLES DEL CARRUSEL (Cápsula centrada exactamente como en la imagen) -->
+        <!-- CONTROLES DEL CARRUSEL (Contenedor píldora translúcido inferior) -->
         <div class="carousel-controls-wrapper">
-          
-          <!-- Flecha Anterior -->
-          <button class="carousel-arrow carousel-arrow-prev" id="prevSlide" aria-label="Banner anterior">
-            <img src="assets/svg/arrow_prev.svg" alt="Anterior" width="42" height="42">
+
+          <!-- Izquierda: Botón Anterior -->
+          <button type="button" class="carousel-arrow carousel-arrow-prev" id="prevSlide" aria-label="Banner anterior">
+            <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="14" height="14" aria-hidden="true">
           </button>
 
-          <!-- Cápsula con Botón Pausa/Play y Puntos Indicadores -->
-          <div class="carousel-pill-capsule">
-            
+          <!-- Centro: Botón Pausa/Play + Píldora interna de indicadores -->
+          <div class="carousel-center-group">
+
             <!-- Botón Pausa / Reanudar -->
-            <button class="btn-pause-toggle" id="pausePlayBtn" aria-label="Pausar reproducción automática">
-              <img src="assets/svg/Elipse%2079.svg" alt="Pausar" class="icon-pause" width="38" height="38">
-              <svg class="icon-play" viewBox="0 0 45 45" width="38" height="38">
-                <circle cx="22.5" cy="22.5" r="21.5" stroke="#ffffff" stroke-width="1.22" fill="none"/>
-                <polygon points="18,14 31,22.5 18,31" fill="#ffffff"/>
-              </svg>
+            <button type="button" class="btn-pause-toggle" id="pausePlayBtn" aria-label="Pausar reproducción automática">
+              <span class="icon-pause" aria-hidden="true">
+                <span></span>
+                <span></span>
+              </span>
+              <span class="icon-play" aria-hidden="true"></span>
             </button>
 
-            <div class="pill-divider" aria-hidden="true"></div>
-
-            <!-- Indicadores de Diapositiva -->
+            <!-- Contenedor Píldora Interno de Indicadores (Dots) -->
             <div class="carousel-dots" role="tablist" aria-label="Diapositivas del banner">
-              <button class="dot active" data-index="0" role="tab" aria-selected="true" aria-label="Ir a diapositiva 1"></button>
-              <button class="dot" data-index="1" role="tab" aria-selected="false" aria-label="Ir a diapositiva 2"></button>
-              <button class="dot" data-index="2" role="tab" aria-selected="false" aria-label="Ir a diapositiva 3"></button>
-              <button class="dot" data-index="3" role="tab" aria-selected="false" aria-label="Ir a diapositiva 4"></button>
-              <button class="dot" data-index="4" role="tab" aria-selected="false" aria-label="Ir a diapositiva 5"></button>
-              <button class="dot" data-index="5" role="tab" aria-selected="false" aria-label="Ir a diapositiva 6"></button>
-              <button class="dot" data-index="6" role="tab" aria-selected="false" aria-label="Ir a diapositiva 7"></button>
+              <button type="button" class="dot active" data-index="0" role="tab" aria-selected="true" aria-label="Ir a diapositiva 1"></button>
+              <button type="button" class="dot" data-index="1" role="tab" aria-selected="false" aria-label="Ir a diapositiva 2"></button>
+              <button type="button" class="dot" data-index="2" role="tab" aria-selected="false" aria-label="Ir a diapositiva 3"></button>
+              <button type="button" class="dot" data-index="3" role="tab" aria-selected="false" aria-label="Ir a diapositiva 4"></button>
+              <button type="button" class="dot" data-index="4" role="tab" aria-selected="false" aria-label="Ir a diapositiva 5"></button>
             </div>
 
           </div>
 
-          <!-- Flecha Siguiente -->
-          <button class="carousel-arrow carousel-arrow-next" id="nextSlide" aria-label="Siguiente banner">
-            <img src="assets/svg/arrow_next.svg" alt="Siguiente" width="42" height="42">
+          <!-- Derecha: Botón Siguiente -->
+          <button type="button" class="carousel-arrow carousel-arrow-next" id="nextSlide" aria-label="Siguiente banner">
+            <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="14" height="14" aria-hidden="true">
           </button>
 
         </div>
@@ -417,62 +456,108 @@
     <!-- ==========================================================================
          SECCIÓN DE PRODUCTOS DESTACADOS
          ========================================================================== -->
-    <section class="section section-bg-light" id="productos">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Soluciones 101</span>
-          <h2 class="section-title">Finanzas diseñadas para tu libertad</h2>
-          <p class="section-description">Olvídate de las letras pequeñas y las filas bancarias. Accede a herramientas transparentes para alcanzar lo que sueñas.</p>
-        </div>
+    <section class="products-section" id="productos" aria-label="Soluciones 101 Fintech">
+      <div class="section-header">
+        <span class="section-badge">Soluciones 101</span>
+        <h2 class="section-title">Finanzas diseñadas para tu libertad</h2>
+        <p class="section-description">Olvídate de las letras pequeñas y las filas bancarias. Accede a herramientas transparentes para alcanzar lo que sueñas.</p>
+      </div>
 
-        <div class="products-grid">
-          
-          <!-- Card 1 -->
-          <article class="product-card">
-            <div class="card-top">
-              <div class="card-icon-badge">💳</div>
-              <h3 class="card-title">Tarjeta 101 Visa</h3>
-              <p class="card-text">Tu tarjeta de crédito física y virtual con tecnología contactless internacional y $0 cuota de manejo.</p>
-              <ul class="card-features">
-                <li>Sin comisiones ocultas</li>
-                <li>Cashback en comercios aliados</li>
-                <li>Control total desde tu smartphone</li>
-              </ul>
-            </div>
-            <a href="tarjeta-credito.html" class="btn btn-outline btn-pill">Pedir Tarjeta</a>
-          </article>
+      <div class="products-cards-grid">
 
-          <!-- Card 2 -->
-          <article class="product-card">
-            <div class="card-top">
-              <div class="card-icon-badge">⚡</div>
-              <h3 class="card-title">Crédito Digital</h3>
-              <p class="card-text">Préstamos personales con aprobación express. Simula tu cuota y recibe el dinero en tu cuenta bancaria.</p>
-              <ul class="card-features">
-                <li>Aprobación en menos de 5 minutos</li>
-                <li>Plazos flexibles de 6 a 48 meses</li>
-                <li>Tasas justas y competitivas</li>
-              </ul>
-            </div>
-            <a href="#simulador" class="btn btn-outline btn-pill">Simular Crédito</a>
-          </article>
+        <!-- Tarjeta 1: Tarjeta de crédito -->
+        <article class="product-card">
+          <div class="product-card-icon">
+            <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="44" height="44" aria-hidden="true" loading="lazy">
+          </div>
+          <h3>Tarjeta de crédito</h3>
+          <p class="product-card-desc">
+            Tu tarjeta de crédito física y virtual con tecnología contactless internacional y $0 cuota de manejo.
+          </p>
+          <ul class="product-card-features">
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Sin comisiones ocultas</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Compras internacionales sin recargos</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Control total desde tu smartphone</span>
+            </li>
+          </ul>
+          <a href="./tarjeta-credito.html" class="product-card-cta">
+            <span>Pedir tarjeta</span>
+            <span class="cta-circle-btn" aria-hidden="true">
+              <img src="./assets/img/svg/icon_chevron_right.svg" alt="" width="11" height="11" aria-hidden="true">
+            </span>
+          </a>
+        </article>
 
-          <!-- Card 3 -->
-          <article class="product-card">
-            <div class="card-top">
-              <div class="card-icon-badge">📱</div>
-              <h3 class="card-title">101 Pay & App</h3>
-              <p class="card-text">Billetera electrónica para pagar tus servicios, transferir dinero sin costo y administrar tus productos 24/7.</p>
-              <ul class="card-features">
-                <li>Transferencias interbancarias gratis</li>
-                <li>Pagos QR al instante</li>
-                <li>Seguridad con reconocimiento facial</li>
-              </ul>
-            </div>
-            <a href="#pay" class="btn btn-outline btn-pill">Conocer Más</a>
-          </article>
+        <!-- Tarjeta 2: TramiApp Global -->
+        <article class="product-card">
+          <div class="product-card-icon">
+            <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="44" height="44" aria-hidden="true" loading="lazy">
+          </div>
+          <h3>TramiApp Global</h3>
+          <p class="product-card-desc">
+            Envía, recibe y gestiona tu dinero a nivel internacional de forma rápida, segura y con tasas transparentes.
+          </p>
+          <ul class="product-card-features">
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Transferencias globales al instante</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Tasa de cambio real y sin sorpresas</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Recibe pagos en múltiples monedas</span>
+            </li>
+          </ul>
+          <a href="./tramiapp.html" class="product-card-cta">
+            <span>Explorar TramiApp</span>
+            <span class="cta-circle-btn" aria-hidden="true">
+              <img src="./assets/img/svg/icon_chevron_right.svg" alt="" width="11" height="11" aria-hidden="true">
+            </span>
+          </a>
+        </article>
 
-        </div>
+        <!-- Tarjeta 3: Pasarela de Pago -->
+        <article class="product-card">
+          <div class="product-card-icon">
+            <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="44" height="44" aria-hidden="true" loading="lazy">
+          </div>
+          <h3>Pasarela de Pago</h3>
+          <p class="product-card-desc">
+            Recibe pagos en línea en tu negocio con múltiples métodos, liquidación ágil y máxima seguridad antifraude.
+          </p>
+          <ul class="product-card-features">
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Integración rápida en web y apps</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Acepta tarjetas, PSE y billeteras</span>
+            </li>
+            <li>
+              <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="18" height="18" aria-hidden="true">
+              <span>Links de pago sin necesidad de web</span>
+            </li>
+          </ul>
+          <a href="./pasarela-de-pago.html" class="product-card-cta">
+            <span>Conoce más</span>
+            <span class="cta-circle-btn" aria-hidden="true">
+              <img src="./assets/img/svg/icon_chevron_right.svg" alt="" width="11" height="11" aria-hidden="true">
+            </span>
+          </a>
+        </article>
+
       </div>
     </section>
 
@@ -788,22 +873,29 @@
     <!-- ==========================================================================
          SECCIÓN SIMULADOR DE CRÉDITO INTERACTIVO
          ========================================================================== -->
-    <section class="section section-bg-white" id="simulador">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Transparencia Total</span>
-          <h2 class="section-title">Simula tu crédito en tiempo real</h2>
-          <p class="section-description">Ajusta el monto y plazo que necesitas. Sin compromiso y sin afectar tu historial crediticio.</p>
+    <section class="simulador-section" id="simulador" aria-labelledby="simuladorTitle">
+      <div class="simulador-container">
+
+        <!-- Banner Fotográfico Superior Redondeado -->
+        <div class="simulador-banner">
+          <img src="./assets/img/img_mujer_sonriente_cafe.jpg" alt="Mujer sonriendo con su tarjeta 101 Fintech y celular en una cafetería" loading="lazy">
         </div>
 
-        <!-- Caja de Controles del Simulador -->
+        <!-- Encabezado Centrado -->
+        <div class="simulador-header">
+          <span class="simulador-badge">Transparencia Total</span>
+          <h2 id="simuladorTitle">Simulador de tarjeta de crédito</h2>
+          <p>Ajusta el monto y plazo que necesitas para compras o avances con tu tarjeta de crédito. Sin compromiso y sin afectar tu historial crediticio.</p>
+        </div>
+
+        <!-- Panel de Controles en 2 Columnas dentro de tarjeta blanca con sombra -->
         <div class="simulator-box">
-          <div class="sim-controls-grid">
-            
-            <!-- Columna 1: Tipo de Transacción y Monto -->
+          <div class="simulador-form-grid">
+
+            <!-- Columna Izquierda: Tipo de Transacción y Monto -->
             <div class="sim-control-col">
-              
-              <!-- Tipo de Transacción -->
+
+              <!-- Campo 1: Tipo de Transacción -->
               <div class="sim-field-group">
                 <label for="simTransactionType" class="sim-field-label">Tipo de Transacción</label>
                 <div class="sim-select-wrapper">
@@ -814,15 +906,13 @@
                     <option value="Avance">Avance</option>
                   </select>
                   <span class="sim-select-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 6 15 12 9 18"></polyline>
-                    </svg>
+                    <img src="./assets/img/svg/ico_chevron_down.svg" alt="" width="11" height="7" aria-hidden="true">
                   </span>
                 </div>
               </div>
 
-              <!-- Monto -->
-              <div class="sim-slider-group">
+              <!-- Campo 2: Slider de Monto -->
+              <div class="sim-slider-group sim-slider-amount">
                 <div class="sim-label-row">
                   <label for="simAmount" class="sim-label">¿Cuánto dinero necesitas?</label>
                   <span class="sim-value-badge" id="amountDisplay">$ 5.000.000</span>
@@ -836,10 +926,10 @@
 
             </div>
 
-            <!-- Columna 2: Plazo y Botón Calcular -->
+            <!-- Columna Derecha: Plazo, Botón Calcular y Nota Legal -->
             <div class="sim-control-col">
-              
-              <!-- Plazo -->
+
+              <!-- Campo 3: Slider de Plazo -->
               <div class="sim-slider-group">
                 <div class="sim-label-row">
                   <label for="simTerm" class="sim-label">¿En cuántos meses deseas pagar?</label>
@@ -852,15 +942,15 @@
                 </div>
               </div>
 
-              <!-- Botón Calcular Crédito -->
+              <!-- Botón CTA Calcular cuota -->
               <div class="sim-action-btn-group">
                 <button type="button" id="btnCalcularCredito" class="btn-calcular-credito">
-                  Calcular Crédito
+                  Calcular cuota
                 </button>
               </div>
 
               <p class="sim-disclaimer-text">
-                * Valores aproximados con fines ilustrativos. Tasa fija 19.99% E.A. con seguro de vida deudor ($780/mes por cada millón).
+                * Valores aproximados con fines ilustrativos. Tasa fija 19,9% E.A. con seguro de vida deudor ($780/mes por cada millón).
               </p>
 
             </div>
@@ -1117,7 +1207,7 @@
           <ul class="footer-links-list">
             <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
             <li><a href="tramiapp.html" class="footer-link">TramiApp Global</a></li>
-            <li><a href="#pasarela" class="footer-link">Pasarela de pago</a></li>
+            <li><a href="pasarela-de-pago.html" class="footer-link">Pasarela de pago</a></li>
           </ul>
         </div>
 

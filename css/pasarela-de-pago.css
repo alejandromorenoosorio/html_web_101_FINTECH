@@ -23,17 +23,17 @@ html {
 }
 
 /* Estado activo para el ítem actual dentro del dropdown de Productos */
-.dropdown-product-item.active {
-  background-color: rgba(28, 212, 176, 0.12);
+.dropdown-item-card.active {
+  background-color: #F8FAFC;
+  border-color: rgba(28, 212, 176, 0.35);
 }
 
-.dropdown-product-item.active .product-icon {
-  background-color: var(--color-primary);
-  color: var(--color-accent);
+.dropdown-item-card.active .dropdown-icon-box {
+  background-color: rgba(28, 212, 176, 0.16);
 }
 
-.dropdown-product-item.active .product-info h4 {
-  color: var(--pasarela-navy);
+.dropdown-item-card.active .product-info h4 {
+  color: #14387F;
 }
 
 /* ==========================================================================
@@ -72,8 +72,24 @@ html {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   height: 100%;
   transition: color 0.22s ease;
+}
+
+.subnav-chevron {
+  width: 10px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.subnav-link:hover .subnav-chevron,
+.subnav-link.active .subnav-chevron {
+  transform: translateX(2px);
+  opacity: 1;
 }
 
 .subnav-link:hover,

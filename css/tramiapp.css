@@ -19,17 +19,17 @@ html {
 }
 
 /* Estado activo para el ítem actual dentro del dropdown de Productos */
-.dropdown-product-item.active {
-  background-color: rgba(28, 212, 176, 0.12);
+.dropdown-item-card.active {
+  background-color: #F8FAFC;
+  border-color: rgba(28, 212, 176, 0.35);
 }
 
-.dropdown-product-item.active .product-icon {
-  background-color: var(--color-primary);
-  color: var(--color-accent);
+.dropdown-item-card.active .dropdown-icon-box {
+  background-color: rgba(28, 212, 176, 0.16);
 }
 
-.dropdown-product-item.active .product-info h4 {
-  color: var(--tramiapp-navy);
+.dropdown-item-card.active .product-info h4 {
+  color: #14387F;
 }
 
 /* ==========================================================================
@@ -606,8 +606,316 @@ html {
 }
 
 /* ==========================================================================
-   7. ADAPTACIÓN RESPONSIVE
+   7. SECCIÓN 5 — BRE-B: ESTÁNDAR DE PAGOS INMEDIATOS (.tramiapp-breb)
    ========================================================================== */
+.tramiapp-breb {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  padding: 84px 24px 72px;
+  scroll-margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #F4F5F7;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.05) 38%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    url('../assets/img/mujer_sentada_cel_breb_2500px_2.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.breb-container {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.breb-header {
+  text-align: center;
+}
+
+.breb-header h2,
+.breb-title {
+  font-size: 62px;
+  font-weight: 800;
+  color: #1B2A6B;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin: 0 0 14px;
+}
+
+.breb-logo {
+  height: 58px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.breb-subtitle {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1B2A6B;
+  line-height: 1.25;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(27, 42, 107, 0.35);
+  margin: 0 0 14px;
+}
+
+.breb-desc {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1E293B;
+  line-height: 1.5;
+  max-width: 500px;
+  margin: 0 auto 56px;
+}
+
+/* Grilla de 4 Tarjetas Blancas */
+.breb-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 52px;
+  text-align: left;
+}
+
+.breb-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 22px 30px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 14px;
+  align-items: start;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.breb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.24), 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.breb-card-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.breb-card-body h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1A1B1E;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+
+.breb-card-body p {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #334155;
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Botón CTA Inferior Centrado */
+.breb-cta-wrapper {
+  text-align: center;
+}
+
+.breb-cta-wrapper .btn-tramiapp-cta {
+  padding: 13px 28px;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   8. SECCIÓN 6 — PREGUNTAS FRECUENTES (.tramiapp-faq, #faq)
+   ========================================================================== */
+.tramiapp-faq {
+  width: 100%;
+  background-color: #141517;
+  padding: 92px 24px 104px;
+  color: #FFFFFF;
+  scroll-margin-top: calc(var(--header-height, 82px) + var(--subnav-height, 46px));
+}
+
+.tramiapp-faq .faq-container {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.tramiapp-faq .faq-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tramiapp-faq .faq-eyebrow {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #E2E8F0;
+  margin: 0 0 14px;
+}
+
+.tramiapp-faq .faq-header h2,
+.tramiapp-faq .faq-heading {
+  font-size: 40px;
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+
+.tramiapp-faq .faq-header h2 strong,
+.tramiapp-faq .faq-heading strong {
+  font-weight: 800;
+}
+
+.tramiapp-faq .faq-accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.tramiapp-faq .faq-item {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.tramiapp-faq .faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  color: #FFFFFF;
+  transition: opacity 0.2s ease;
+}
+
+.tramiapp-faq .faq-trigger:hover {
+  opacity: 0.9;
+}
+
+.tramiapp-faq .faq-trigger:focus-visible {
+  outline: 2px solid #1CD4B0;
+  outline-offset: 4px;
+}
+
+.tramiapp-faq .faq-question {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tramiapp-faq .faq-num {
+  flex-shrink: 0;
+}
+
+.tramiapp-faq .faq-icon-btn {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #1CD4B0;
+  color: #090B0E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  user-select: none;
+}
+
+.tramiapp-faq .faq-item.is-open .faq-icon-btn {
+  transform: rotate(45deg);
+  background-color: #14B89A;
+}
+
+.tramiapp-faq .faq-answer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.25s ease;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #CBD5E1;
+  line-height: 1.6;
+  padding-left: 22px;
+  padding-right: 40px;
+}
+
+.tramiapp-faq .faq-answer p {
+  margin: 0;
+}
+
+.tramiapp-faq .faq-item.is-open .faq-answer {
+  opacity: 1;
+  padding-bottom: 20px;
+}
+
+/* ==========================================================================
+   9. SECCIÓN 7 — CONTÁCTANOS (#contacto)
+   Reutiliza .contacto-* de css/styles.css con ajustes puntuales del encabezado
+   ========================================================================== */
+#contacto.contacto-section {
+  scroll-margin-top: calc(var(--header-height, 82px) + var(--subnav-height, 46px));
+}
+
+#contacto .contacto-eyebrow {
+  color: #14387F;
+  font-weight: 400;
+}
+
+#contacto .contacto-title {
+  color: #14387F;
+  font-weight: 700;
+}
+
+#contacto .contacto-subtitle {
+  color: #334155;
+  max-width: 620px;
+}
+
+/* ==========================================================================
+   10. ADAPTACIÓN RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .breb-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
 @media (max-width: 992px) {
   .tramiapp-hero {
     height: auto;
@@ -658,6 +966,20 @@ html {
 
   .online-media img {
     object-position: 75% top;
+  }
+
+  .tramiapp-faq {
+    padding: 72px 24px 84px;
+  }
+
+  .tramiapp-faq .faq-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .tramiapp-faq .faq-header h2,
+  .tramiapp-faq .faq-heading {
+    font-size: 30px;
   }
 }
 
@@ -750,5 +1072,43 @@ html {
 
   .banner-tramiapp-slogan {
     font-size: 20px;
+  }
+
+  .tramiapp-breb {
+    min-height: auto;
+    padding: 56px 20px;
+  }
+
+  .breb-header h2,
+  .breb-title {
+    font-size: 44px;
+  }
+
+  .breb-logo {
+    height: 42px;
+  }
+
+  .breb-subtitle {
+    font-size: 19px;
+  }
+
+  .breb-desc {
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .breb-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .tramiapp-faq {
+    padding: 56px 20px 68px;
+  }
+
+  .tramiapp-faq .faq-answer {
+    padding-left: 16px;
+    padding-right: 12px;
   }
 }
