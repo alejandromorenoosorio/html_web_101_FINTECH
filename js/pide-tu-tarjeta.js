@@ -106,11 +106,21 @@ const DEPARTAMENTOS_MUNICIPIOS = {
   'Vichada': ['Puerto Carreño', 'Cumaribo', 'La Primavera']
 };
 
+function tr(key, fallback) {
+  if (window.i18n && typeof window.i18n.t === 'function') {
+    const val = window.i18n.t(key);
+    if (val !== key) return val;
+  }
+  return fallback;
+}
+
 /* ==========================================================================
    3. DOCUMENTOS LEGALES PARA MODAL DE CONSULTA PREVIA
    ========================================================================== */
 const DOCUMENTOS_LEGALES = {
   datos: {
+    titleKey: 'applyForm.legalModalDataTitle',
+    htmlKey: 'applyForm.legalModalDataHtml',
     title: 'Autorización para el Tratamiento de Datos Personales',
     html: `
       <h3>1. Responsable del Tratamiento</h3>
@@ -132,6 +142,8 @@ const DOCUMENTOS_LEGALES = {
     `
   },
   centrales: {
+    titleKey: 'applyForm.legalModalBureausTitle',
+    htmlKey: 'applyForm.legalModalBureausHtml',
     title: 'Autorización de Consulta y Reporte ante Centrales de Riesgo',
     html: `
       <h3>1. Alcance de la Autorización</h3>
@@ -219,7 +231,8 @@ function initGeographicCascade() {
 
     const defaultOpt = document.createElement('option');
     defaultOpt.value = '';
-    defaultOpt.textContent = 'Seleccione un municipio';
+    defaultOpt.setAttribute('data-i18n', 'applyForm.selectMunicipalityPlaceholder');
+    defaultOpt.textContent = tr('applyForm.selectMunicipalityPlaceholder', 'Seleccione un municipio');
     defaultOpt.selected = true;
     muniSelect.appendChild(defaultOpt);
 
@@ -244,6 +257,13 @@ function initGeographicCascade() {
 
     syncSelectPlaceholderState(muniSelect);
     clearFieldError('municipio');
+  });
+
+  window.addEventListener('languageChanged', () => {
+    const defaultOpt = muniSelect.options && muniSelect.options[0];
+    if (defaultOpt && defaultOpt.value === '') {
+      defaultOpt.textContent = tr('applyForm.selectMunicipalityPlaceholder', 'Seleccione un municipio');
+    }
   });
 }
 
@@ -285,6 +305,25 @@ function initOccupationConditionalFields() {
 
   let currentSupportType = '';
 
+  function updateSupportDocUI(ocupacion) {
+    const isEmpleado = ocupacion === 'Empleado';
+    const key = isEmpleado ? 'applyForm.docLaborLabel' : 'applyForm.docIncomeLabel';
+    const fallback = isEmpleado
+      ? 'Adjunta tu certificado laboral'
+      : 'Adjunta tu certificado de ingresos mensuales';
+    const nextLabelText = tr(key, fallback);
+
+    labelDocSoporte.innerHTML = `<span data-i18n="${key}">${nextLabelText}</span><span class="required-mark">*</span>`;
+    inputDocSoporte.dataset.placeholderKey = key;
+    inputDocSoporte.dataset.placeholder = nextLabelText;
+
+    if (!inputDocSoporte.files || inputDocSoporte.files.length === 0) {
+      textDocSoporte.textContent = nextLabelText;
+      textDocSoporte.classList.add('is-placeholder');
+      textDocSoporte.classList.remove('is-filename');
+    }
+  }
+
   ocupacionSelect.addEventListener('change', () => {
     const ocupacion = ocupacionSelect.value;
 
@@ -314,13 +353,7 @@ function initOccupationConditionalFields() {
 
     bloqueDocs.classList.remove('is-hidden');
 
-    let nextLabelText = 'Adjunta tu certificado de ingresos mensuales';
-    let nextSupportType = 'ingresos';
-
-    if (ocupacion === 'Empleado') {
-      nextLabelText = 'Adjunta tu certificado laboral';
-      nextSupportType = 'laboral';
-    }
+    const nextSupportType = ocupacion === 'Empleado' ? 'laboral' : 'ingresos';
 
     // Si cambia el tipo de soporte exigido, limpiamos el segundo archivo previo
     if (currentSupportType && currentSupportType !== nextSupportType) {
@@ -329,13 +362,12 @@ function initOccupationConditionalFields() {
     }
     currentSupportType = nextSupportType;
 
-    labelDocSoporte.innerHTML = `${nextLabelText}<span class="required-mark">*</span>`;
-    inputDocSoporte.dataset.placeholder = nextLabelText;
+    updateSupportDocUI(ocupacion);
+  });
 
-    if (!inputDocSoporte.files || inputDocSoporte.files.length === 0) {
-      textDocSoporte.textContent = nextLabelText;
-      textDocSoporte.classList.add('is-placeholder');
-      textDocSoporte.classList.remove('is-filename');
+  window.addEventListener('languageChanged', () => {
+    if (ocupacionSelect.value) {
+      updateSupportDocUI(ocupacionSelect.value);
     }
   });
 }
@@ -344,11 +376,38 @@ function initOccupationConditionalFields() {
    9. CARGA DE ARCHIVOS (.pdf, .jpg, .jpeg, .png / MÁXIMO 5 MB)
    ========================================================================== */
 function initFileUploads() {
-  setupFileField('doc-cedula', 'Adjunta tu cédula de ciudadanía');
-  setupFileField('doc-soporte', 'Adjunta tu certificado laboral');
+  setupFileField('doc-cedula', 'applyForm.docIdLabel', 'Adjunta tu cédula de ciudadanía');
+  setupFileField('doc-soporte', 'applyForm.docLaborLabel', 'Adjunta tu certificado laboral');
+
+  window.addEventListener('languageChanged', () => {
+    ['doc-cedula', 'doc-soporte'].forEach((id) => {
+      const input = document.getElementById(id);
+      const displayText = document.getElementById(`text-${id}`);
+      const statusEl = document.getElementById(`status-${id}`);
+      if (!input || !displayText || !statusEl) return;
+
+      const file = input.files && input.files[0];
+      if (!file) {
+        const placeholderText = input.dataset.placeholderKey
+          ? tr(input.dataset.placeholderKey, input.dataset.placeholder || tr('applyForm.fileFallbackPlaceholder', 'Adjunta tu archivo'))
+          : tr('applyForm.fileFallbackPlaceholder', 'Adjunta tu archivo');
+        input.dataset.placeholder = placeholderText;
+        displayText.textContent = placeholderText;
+        statusEl.innerHTML = `<span class="file-status-empty">${tr('applyForm.fileStatusEmpty', 'Ningún archivo seleccionado')}</span>`;
+      } else {
+        const sizeInMb = (file.size / (1024 * 1024)).toFixed(1);
+        statusEl.innerHTML = `
+          <span class="file-status-success">
+            <img src="assets/svg/ico_chek_attach.svg" alt="" width="15" height="15">
+            <span>${tr('applyForm.fileStatusLoaded', 'Archivo cargado correctamente')} (${sizeInMb} MB)</span>
+          </span>
+        `;
+      }
+    });
+  });
 }
 
-function setupFileField(inputId, defaultPlaceholder) {
+function setupFileField(inputId, placeholderKey, defaultPlaceholder) {
   const input = document.getElementById(inputId);
   const wrapper = document.getElementById(`wrapper-${inputId}`);
   const dropBox = wrapper ? wrapper.querySelector('.file-drop-box') : null;
@@ -358,7 +417,8 @@ function setupFileField(inputId, defaultPlaceholder) {
 
   if (!input || !wrapper || !dropBox || !displayText || !removeBtn || !statusEl) return;
 
-  input.dataset.placeholder = defaultPlaceholder;
+  input.dataset.placeholderKey = placeholderKey;
+  input.dataset.placeholder = tr(placeholderKey, defaultPlaceholder);
 
   dropBox.addEventListener('click', (event) => {
     if (event.target.closest('.file-remove-btn')) return;
@@ -389,7 +449,7 @@ function setupFileField(inputId, defaultPlaceholder) {
     const validationError = validateUploadedFile(file);
     if (validationError) {
       resetFileField(inputId);
-      setFieldError(inputId, validationError);
+      setFieldError(inputId, validationError.message, validationError.key);
       return;
     }
 
@@ -403,7 +463,7 @@ function setupFileField(inputId, defaultPlaceholder) {
     statusEl.innerHTML = `
       <span class="file-status-success">
         <img src="assets/svg/ico_chek_attach.svg" alt="" width="15" height="15">
-        <span>Archivo cargado correctamente (${sizeInMb} MB)</span>
+        <span>${tr('applyForm.fileStatusLoaded', 'Archivo cargado correctamente')} (${sizeInMb} MB)</span>
       </span>
     `;
   });
@@ -419,10 +479,13 @@ function validateUploadedFile(file) {
   const isMimeValid = !file.type || ALLOWED_MIME_TYPES.includes(file.type);
 
   if (!isExtensionValid || !isMimeValid || file.size > MAX_FILE_SIZE_BYTES) {
-    return 'Formato o peso no válido. Usa PDF, JPG o PNG de máximo 5 MB.';
+    return {
+      key: 'applyForm.errFileInvalid',
+      message: tr('applyForm.errFileInvalid', 'Formato o peso no válido. Usa PDF, JPG o PNG de máximo 5 MB.')
+    };
   }
 
-  return '';
+  return null;
 }
 
 function resetFileField(inputId) {
@@ -436,11 +499,15 @@ function resetFileField(inputId) {
 
   input.value = '';
   wrapper.classList.remove('is-loaded');
-  displayText.textContent = input.dataset.placeholder || 'Adjunta tu archivo';
+  const placeholderText = input.dataset.placeholderKey
+    ? tr(input.dataset.placeholderKey, input.dataset.placeholder || tr('applyForm.fileFallbackPlaceholder', 'Adjunta tu archivo'))
+    : (input.dataset.placeholder || tr('applyForm.fileFallbackPlaceholder', 'Adjunta tu archivo'));
+  input.dataset.placeholder = placeholderText;
+  displayText.textContent = placeholderText;
   displayText.classList.add('is-placeholder');
   displayText.classList.remove('is-filename');
   removeBtn.classList.add('is-hidden');
-  statusEl.innerHTML = '<span class="file-status-empty">Ningún archivo seleccionado</span>';
+  statusEl.innerHTML = `<span class="file-status-empty">${tr('applyForm.fileStatusEmpty', 'Ningún archivo seleccionado')}</span>`;
 }
 
 /* ==========================================================================
@@ -465,20 +532,32 @@ function initLegalModal() {
     centrales: document.getElementById('check-centrales')
   };
 
+  function renderModalDoc(docKey) {
+    const docData = DOCUMENTOS_LEGALES[docKey];
+    if (!docData) return;
+    modalTitle.textContent = tr(docData.titleKey, docData.title);
+    modalBody.innerHTML = tr(docData.htmlKey, docData.html);
+  }
+
   function openModal(docKey) {
     const docData = DOCUMENTOS_LEGALES[docKey];
     if (!docData) return;
 
     activeDocKey = docKey;
     lastFocusedEl = document.activeElement;
-    modalTitle.textContent = docData.title;
-    modalBody.innerHTML = docData.html;
+    renderModalDoc(docKey);
     modalBody.scrollTop = 0;
 
     modal.classList.remove('is-hidden');
     document.body.style.overflow = 'hidden';
     if (acceptBtn) acceptBtn.focus();
   }
+
+  window.addEventListener('languageChanged', () => {
+    if (activeDocKey && !modal.classList.contains('is-hidden')) {
+      renderModalDoc(activeDocKey);
+    }
+  });
 
   function closeModal() {
     modal.classList.add('is-hidden');
@@ -528,40 +607,91 @@ function initLegalModal() {
 /* ==========================================================================
    11. VALIDACIÓN DEL FORMULARIO, FILTRADO EN TIEMPO REAL Y CONFIRMACIÓN
    ========================================================================== */
+const FIELD_ERROR_DEFS = {
+  nombres: {
+    key: 'applyForm.errFirstName',
+    fallback: 'Ingresa un nombre válido (solo letras, mínimo 2 caracteres).'
+  },
+  apellidos: {
+    key: 'applyForm.errLastName',
+    fallback: 'Ingresa un apellido válido (solo letras, mínimo 2 caracteres).'
+  },
+  identificacion: {
+    key: 'applyForm.errId',
+    fallback: 'Ingresa un número de identificación válido (entre 6 y 10 dígitos).'
+  },
+  telefono: {
+    key: 'applyForm.errPhone',
+    fallback: 'Ingresa un número de celular válido de 10 dígitos (ej: 3001234567).'
+  },
+  correo: {
+    key: 'applyForm.errEmail',
+    fallback: 'Ingresa un correo electrónico válido (ej: nombre@correo.com).'
+  },
+  direccion: {
+    key: 'applyForm.errAddress',
+    fallback: 'Ingresa una dirección completa válida (mínimo 8 caracteres).'
+  },
+  departamento: {
+    key: 'applyForm.errDepartment',
+    fallback: 'Selecciona un departamento.'
+  },
+  municipio: {
+    key: 'applyForm.errMunicipality',
+    fallback: 'Selecciona un municipio.'
+  },
+  barrio: {
+    key: 'applyForm.errNeighborhood',
+    fallback: 'Ingresa un nombre de barrio válido.'
+  },
+  'como-enteraste': {
+    key: 'applyForm.errHeardFrom',
+    fallback: 'Selecciona cómo te enteraste de nosotros.'
+  },
+  ocupacion: {
+    key: 'applyForm.errOccupation',
+    fallback: 'Selecciona tu ocupación.'
+  },
+  'actividad-economica': {
+    key: 'applyForm.errEconomicActivity',
+    fallback: 'Selecciona tu actividad económica.'
+  }
+};
+
 const FIELD_VALIDATORS = {
   nombres: (val) =>
     val.trim().length >= 2
       ? ''
-      : 'Ingresa un nombre válido (solo letras, mínimo 2 caracteres).',
+      : tr(FIELD_ERROR_DEFS.nombres.key, FIELD_ERROR_DEFS.nombres.fallback),
   apellidos: (val) =>
     val.trim().length >= 2
       ? ''
-      : 'Ingresa un apellido válido (solo letras, mínimo 2 caracteres).',
+      : tr(FIELD_ERROR_DEFS.apellidos.key, FIELD_ERROR_DEFS.apellidos.fallback),
   identificacion: (val) =>
     /^\d{6,10}$/.test(val.trim())
       ? ''
-      : 'Ingresa un número de identificación válido (entre 6 y 10 dígitos).',
+      : tr(FIELD_ERROR_DEFS.identificacion.key, FIELD_ERROR_DEFS.identificacion.fallback),
   telefono: (val) =>
     /^3\d{9}$/.test(val.trim())
       ? ''
-      : 'Ingresa un número de celular válido de 10 dígitos (ej: 3001234567).',
+      : tr(FIELD_ERROR_DEFS.telefono.key, FIELD_ERROR_DEFS.telefono.fallback),
   correo: (val) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim())
       ? ''
-      : 'Ingresa un correo electrónico válido (ej: nombre@correo.com).',
+      : tr(FIELD_ERROR_DEFS.correo.key, FIELD_ERROR_DEFS.correo.fallback),
   direccion: (val) =>
     val.trim().length >= 8
       ? ''
-      : 'Ingresa una dirección completa válida (mínimo 8 caracteres).',
-  departamento: (val) => (val !== '' ? '' : 'Selecciona un departamento.'),
-  municipio: (val) => (val !== '' ? '' : 'Selecciona un municipio.'),
+      : tr(FIELD_ERROR_DEFS.direccion.key, FIELD_ERROR_DEFS.direccion.fallback),
+  departamento: (val) => (val !== '' ? '' : tr(FIELD_ERROR_DEFS.departamento.key, FIELD_ERROR_DEFS.departamento.fallback)),
+  municipio: (val) => (val !== '' ? '' : tr(FIELD_ERROR_DEFS.municipio.key, FIELD_ERROR_DEFS.municipio.fallback)),
   barrio: (val) =>
-    val.trim().length >= 3 ? '' : 'Ingresa un nombre de barrio válido.',
+    val.trim().length >= 3 ? '' : tr(FIELD_ERROR_DEFS.barrio.key, FIELD_ERROR_DEFS.barrio.fallback),
   'como-enteraste': (val) =>
-    val !== '' ? '' : 'Selecciona cómo te enteraste de nosotros.',
-  ocupacion: (val) => (val !== '' ? '' : 'Selecciona tu ocupación.'),
+    val !== '' ? '' : tr(FIELD_ERROR_DEFS['como-enteraste'].key, FIELD_ERROR_DEFS['como-enteraste'].fallback),
+  ocupacion: (val) => (val !== '' ? '' : tr(FIELD_ERROR_DEFS.ocupacion.key, FIELD_ERROR_DEFS.ocupacion.fallback)),
   'actividad-economica': (val) =>
-    val !== '' ? '' : 'Selecciona tu actividad económica.'
+    val !== '' ? '' : tr(FIELD_ERROR_DEFS['actividad-economica'].key, FIELD_ERROR_DEFS['actividad-economica'].fallback)
 };
 
 function getFieldVisualTarget(fieldId) {
@@ -571,11 +701,15 @@ function getFieldVisualTarget(fieldId) {
   return document.getElementById(fieldId);
 }
 
-function setFieldError(fieldId, message) {
+function setFieldError(fieldId, message, errorKey) {
   const errorEl = document.getElementById(`error-${fieldId}`);
   const visualTarget = getFieldVisualTarget(fieldId);
 
   if (errorEl) {
+    const resolvedKey = errorKey || (FIELD_ERROR_DEFS[fieldId] ? FIELD_ERROR_DEFS[fieldId].key : '');
+    if (resolvedKey) {
+      errorEl.dataset.errorKey = resolvedKey;
+    }
     errorEl.textContent = message;
     errorEl.classList.add('visible');
   }
@@ -587,6 +721,7 @@ function clearFieldError(fieldId) {
   const visualTarget = getFieldVisualTarget(fieldId);
 
   if (errorEl) {
+    delete errorEl.dataset.errorKey;
     errorEl.textContent = '';
     errorEl.classList.remove('visible');
   }
@@ -594,12 +729,13 @@ function clearFieldError(fieldId) {
   refreshGlobalAlertIfResolved();
 }
 
-function setCheckboxError(checkboxId, message) {
+function setCheckboxError(checkboxId, message, errorKey) {
   const errorEl = document.getElementById(`error-${checkboxId}`);
   const checkboxEl = document.getElementById(checkboxId);
   const legalItem = checkboxEl ? checkboxEl.closest('.legal-item') : null;
 
   if (errorEl) {
+    errorEl.dataset.errorKey = errorKey || 'applyForm.errCheckboxRequired';
     errorEl.textContent = message;
     errorEl.classList.add('visible');
   }
@@ -612,6 +748,7 @@ function clearCheckboxError(checkboxId) {
   const legalItem = checkboxEl ? checkboxEl.closest('.legal-item') : null;
 
   if (errorEl) {
+    delete errorEl.dataset.errorKey;
     errorEl.textContent = '';
     errorEl.classList.remove('visible');
   }
@@ -619,10 +756,11 @@ function clearCheckboxError(checkboxId) {
   refreshGlobalAlertIfResolved();
 }
 
-function showGlobalAlert(message) {
+function showGlobalAlert(message, alertKey) {
   const alertEl = document.getElementById('form-global-alert');
   if (!alertEl) return;
 
+  alertEl.dataset.alertKey = alertKey || 'applyForm.errGlobalAlert';
   alertEl.innerHTML = '';
   const icon = document.createElement('img');
   icon.src = 'assets/svg/ico_attencion.svg';
@@ -642,6 +780,7 @@ function showGlobalAlert(message) {
 function hideGlobalAlert() {
   const alertEl = document.getElementById('form-global-alert');
   if (!alertEl) return;
+  delete alertEl.dataset.alertKey;
   alertEl.hidden = true;
   alertEl.innerHTML = '';
 }
@@ -699,6 +838,8 @@ function initFormValidationAndSubmit() {
   const newRequestBtn = document.getElementById('btn-nueva-solicitud');
 
   if (!form || !formSection || !confirmSection) return;
+
+  let lastSubmittedData = null;
 
   initInputFilters();
 
@@ -812,12 +953,16 @@ function initFormValidationAndSubmit() {
         if (!docInput) return;
 
         if (!docInput.files || docInput.files.length === 0) {
-          setFieldError(docId, 'Adjunta este documento obligatorio (PDF, JPG o PNG, máx. 5 MB).');
+          setFieldError(
+            docId,
+            tr('applyForm.errFileRequired', 'Adjunta este documento obligatorio (PDF, JPG o PNG, máx. 5 MB).'),
+            'applyForm.errFileRequired'
+          );
           markInvalid(docBox);
         } else {
           const fileErr = validateUploadedFile(docInput.files[0]);
           if (fileErr) {
-            setFieldError(docId, fileErr);
+            setFieldError(docId, fileErr.message, fileErr.key);
             markInvalid(docBox);
           } else {
             clearFieldError(docId);
@@ -834,7 +979,11 @@ function initFormValidationAndSubmit() {
       const cb = document.getElementById(cbId);
       if (!cb) return;
       if (!cb.checked) {
-        setCheckboxError(cbId, 'Debes aceptar esta autorización para continuar.');
+        setCheckboxError(
+          cbId,
+          tr('applyForm.errCheckboxRequired', 'Debes aceptar esta autorización para continuar.'),
+          'applyForm.errCheckboxRequired'
+        );
         markInvalid(cb);
       } else {
         clearCheckboxError(cbId);
@@ -843,7 +992,8 @@ function initFormValidationAndSubmit() {
 
     if (!isValid) {
       showGlobalAlert(
-        'Por favor revisa y corrige los campos marcados en rojo antes de enviar tu solicitud.'
+        tr('applyForm.errGlobalAlert', 'Por favor revisa y corrige los campos marcados en rojo antes de enviar tu solicitud.'),
+        'applyForm.errGlobalAlert'
       );
       if (firstInvalidEl) {
         firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -857,23 +1007,41 @@ function initFormValidationAndSubmit() {
     hideGlobalAlert();
 
     // Todo válido: mostrar vista de confirmación elegante
-    const radicado = `101-${Date.now().toString().slice(-6)}`;
-    const nombreCompleto = `${getVal('nombres')} ${getVal('apellidos')}`;
-    const identificacion = getVal('identificacion');
-    const correo = getVal('correo');
-    const ubicacion = `${getVal('municipio')}, ${getVal('departamento')}`;
-    const actividad = getVal('actividad-economica');
-    const ocupacionResumen = actividad ? `${ocupacion} (${actividad})` : ocupacion;
+    const getSelectedOptionLabel = (id, rawVal) => {
+      const select = document.getElementById(id);
+      if (select && select.selectedIndex >= 0) {
+        const opt = select.options[select.selectedIndex];
+        if (opt && opt.value === rawVal) return opt.textContent.trim();
+      }
+      return rawVal;
+    };
 
-    if (summaryEl) {
+    lastSubmittedData = {
+      radicado: `101-${Date.now().toString().slice(-6)}`,
+      nombreCompleto: `${getVal('nombres')} ${getVal('apellidos')}`,
+      identificacion: getVal('identificacion'),
+      correo: getVal('correo'),
+      ubicacion: `${getVal('municipio')}, ${getVal('departamento')}`,
+      ocupacionVal: ocupacion,
+      actividadVal: getVal('actividad-economica')
+    };
+
+    const renderConfirmationSummary = () => {
+      if (!summaryEl || !lastSubmittedData) return;
+      const ocupacionLabel = getSelectedOptionLabel('ocupacion', lastSubmittedData.ocupacionVal);
+      const actividadLabel = lastSubmittedData.actividadVal
+        ? getSelectedOptionLabel('actividad-economica', lastSubmittedData.actividadVal)
+        : '';
+      const ocupacionResumen = actividadLabel ? `${ocupacionLabel} (${actividadLabel})` : ocupacionLabel;
+
       summaryEl.innerHTML = '';
       const summaryItems = [
-        { label: 'Número de radicado', value: radicado },
-        { label: 'Solicitante', value: nombreCompleto },
-        { label: 'Identificación', value: identificacion },
-        { label: 'Correo electrónico', value: correo },
-        { label: 'Ubicación', value: ubicacion },
-        { label: 'Ocupación', value: ocupacionResumen }
+        { label: tr('applyForm.summaryFilingNumber', 'Número de radicado'), value: lastSubmittedData.radicado },
+        { label: tr('applyForm.summaryApplicant', 'Solicitante'), value: lastSubmittedData.nombreCompleto },
+        { label: tr('applyForm.summaryId', 'Identificación'), value: lastSubmittedData.identificacion },
+        { label: tr('applyForm.summaryEmail', 'Correo electrónico'), value: lastSubmittedData.correo },
+        { label: tr('applyForm.summaryLocation', 'Ubicación'), value: lastSubmittedData.ubicacion },
+        { label: tr('applyForm.summaryOccupation', 'Ocupación'), value: ocupacionResumen }
       ];
 
       summaryItems.forEach((item) => {
@@ -890,15 +1058,41 @@ function initFormValidationAndSubmit() {
         div.appendChild(valSpan);
         summaryEl.appendChild(div);
       });
-    }
+    };
+
+    renderConfirmationSummary();
+    window.__renderApplyConfirmationSummary = renderConfirmationSummary;
 
     formSection.classList.add('is-hidden');
     confirmSection.classList.remove('is-hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  window.addEventListener('languageChanged', () => {
+    document.querySelectorAll('.field-error-msg.visible[data-error-key]').forEach((errEl) => {
+      const key = errEl.dataset.errorKey;
+      if (key) {
+        errEl.textContent = tr(key, errEl.textContent);
+      }
+    });
+
+    const alertEl = document.getElementById('form-global-alert');
+    if (alertEl && !alertEl.hidden) {
+      const span = alertEl.querySelector('span');
+      const alertKey = alertEl.dataset.alertKey || 'applyForm.errGlobalAlert';
+      if (span) {
+        span.textContent = tr(alertKey, span.textContent);
+      }
+    }
+
+    if (!confirmSection.classList.contains('is-hidden') && typeof window.__renderApplyConfirmationSummary === 'function') {
+      window.__renderApplyConfirmationSummary();
+    }
+  });
+
   if (newRequestBtn) {
     newRequestBtn.addEventListener('click', () => {
+      lastSubmittedData = null;
       form.reset();
       hideGlobalAlert();
       resetFileField('doc-cedula');
@@ -910,7 +1104,7 @@ function initFormValidationAndSubmit() {
 
       const muniSelect = document.getElementById('municipio');
       const muniWrapper = document.getElementById('municipio-wrapper');
-      muniSelect.innerHTML = '<option value="" selected>Seleccione un municipio</option>';
+      muniSelect.innerHTML = `<option value="" selected data-i18n="applyForm.selectMunicipalityPlaceholder">${tr('applyForm.selectMunicipalityPlaceholder', 'Seleccione un municipio')}</option>`;
       muniSelect.disabled = true;
       if (muniWrapper) muniWrapper.classList.add('is-disabled');
 

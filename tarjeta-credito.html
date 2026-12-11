@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Tarjeta de Crédito 101 Fintech Visa Platinum - Más que una tarjeta. El control total de tus compras, a tu ritmo y sin costos ocultos. $0 cuota de manejo de por vida.">
   <meta name="theme-color" content="#213B78">
-  <title>Tarjeta de Crédito | 101 Fintech - Más que una tarjeta</title>
+  <title data-i18n="pageTitle.creditCard">Tarjeta de Crédito | 101 Fintech - Más que una tarjeta</title>
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,18 +32,18 @@
       </a>
 
       <!-- Menú de Navegación Principal -->
-      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal" data-i18n-aria="nav.mainNavAria">
         <ul class="nav-list">
           
           <!-- Inicio (Sin clase activa en esta página) -->
           <li class="nav-item">
-            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
           </li>
 
           <!-- Dropdown: Productos (Activo en esta página) -->
           <li class="nav-item has-dropdown">
             <button class="nav-link dropdown-trigger active" aria-expanded="false" aria-haspopup="true">
-              Productos <span class="dropdown-arrow">▾</span>
+              <span data-i18n="nav.products">Productos</span> <span class="dropdown-arrow">▾</span>
             </button>
             <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
 
@@ -53,8 +53,8 @@
                   <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Tarjeta de Crédito 101</h4>
-                  <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
+                  <h4 data-i18n="dropdown.cardTitle">Tarjeta de Crédito 101</h4>
+                  <p data-i18n="dropdown.cardDesc">$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
                 </div>
               </a>
 
@@ -64,8 +64,8 @@
                   <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Pasarela de Pago</h4>
-                  <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
+                  <h4 data-i18n="dropdown.gatewayTitle">Pasarela de Pago</h4>
+                  <p data-i18n="dropdown.gatewayDesc">Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
@@ -75,8 +75,8 @@
                   <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>TramiApp Global</h4>
-                  <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                  <h4 data-i18n="dropdown.tramiappTitle">TramiApp Global</h4>
+                  <p data-i18n="dropdown.tramiappDesc">Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
                 </div>
               </a>
 
@@ -86,8 +86,8 @@
                   <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Simulador de Tarjeta</h4>
-                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
+                  <h4 data-i18n="dropdown.simulatorTitle">Simulador de Tarjeta</h4>
+                  <p data-i18n="dropdown.simulatorDesc">Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -95,22 +95,22 @@
 
           <!-- Nosotros -->
           <li class="nav-item">
-            <a href="nosotros.html" class="nav-link">Nosotros</a>
+            <a href="nosotros.html" class="nav-link" data-i18n="nav.about">Nosotros</a>
           </li>
 
           <!-- Cultura Fintech -->
           <li class="nav-item">
-            <a href="cultura-fintech.html" class="nav-link">Cultura Fintech</a>
+            <a href="cultura-fintech.html" class="nav-link" data-i18n="nav.culture">Cultura Fintech</a>
           </li>
 
           <!-- Contáctenos -->
           <li class="nav-item">
-            <a href="index.html#contacto" class="nav-link">Contáctenos</a>
+            <a href="index.html#contacto" class="nav-link" data-i18n="nav.contact">Contáctenos</a>
           </li>
 
           <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="index.html#simulador" class="nav-link">Simula tu cuota</a>
+            <a href="index.html#simulador" class="nav-link" data-i18n="nav.simulate">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -127,31 +127,31 @@
               <path d="M18 5C19.2 6.3 19.2 9.7 18 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               <path d="M20.2 3C22 5.2 22 10.8 20.2 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <span>Pide tu tarjeta 101</span>
+            <span data-i18n="nav.orderCard">Pide tu tarjeta 101</span>
           </a>
 
           <!-- Dropdown: Ingresar -->
           <div class="dropdown-wrapper has-dropdown">
             <button class="btn btn-outline btn-login dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
               <img src="assets/svg/ico_user.svg" alt="Usuario" width="18" height="20">
-              <span>Ingresar</span>
+              <span data-i18n="nav.login">Ingresar</span>
             </button>
             <div class="dropdown-menu dropdown-menu-login" role="menu">
               <a href="#portal-personas" class="login-item" role="menuitem">
                 <div class="login-item-icon">👤</div>
                 <div class="login-item-text">
-                  <h4>Portal Personas</h4>
-                  <p>Gestiona tu tarjeta y créditos</p>
+                  <h4 data-i18n="dropdown.personalPortalTitle">Portal Personas</h4>
+                  <p data-i18n="dropdown.personalPortalDesc">Gestiona tu tarjeta y créditos</p>
                 </div>
               </a>
               <a href="#portal-empresas" class="login-item" role="menuitem">
                 <div class="login-item-icon">🏢</div>
                 <div class="login-item-text">
-                  <h4>Portal Empresas</h4>
-                  <p>Nómina y transferencias corporativas</p>
+                  <h4 data-i18n="dropdown.businessPortalTitle">Portal Empresas</h4>
+                  <p data-i18n="dropdown.businessPortalDesc">Nómina y transferencias corporativas</p>
                 </div>
               </a>
-              <div class="login-register-prompt">
+              <div class="login-register-prompt" data-i18n-html="dropdown.notClientPrompt">
                 ¿No eres cliente? <a href="#solicitar">Regístrate</a>
               </div>
             </div>
@@ -159,7 +159,7 @@
 
           <!-- Selector de Idioma -->
           <div class="lang-selector has-dropdown" id="langSelector">
-            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" aria-expanded="false" type="button">
+            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" data-i18n-aria="nav.changeLangAria" aria-expanded="false" type="button">
               <img src="assets/img/svg/icon_bandera_col.svg" alt="Colombia" class="lang-flag current-flag" width="26" height="26">
               <span class="current-lang-code">ES</span>
               <span class="lang-arrow" aria-hidden="true">
@@ -185,7 +185,7 @@
       </nav>
 
       <!-- Botón de Menú Hamburguesa para Móvil -->
-      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" data-i18n-aria="nav.openMenuAria" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -197,26 +197,26 @@
   <!-- ==========================================================================
        BARRA DE SUB-NAVEGACIÓN INTERNA (SUB-NAV STICKY DE ANCLAJE)
        ========================================================================== -->
-  <nav class="subnav-tarjeta" id="subnavTarjeta" aria-label="Navegación interna de la tarjeta de crédito">
+  <nav class="subnav-tarjeta" id="subnavTarjeta" aria-label="Navegación interna de la tarjeta de crédito" data-i18n-aria="creditCard.subnavAria">
     <div class="subnav-container">
       <a href="#beneficios-101" class="subnav-link">
-        <span>Beneficios 101 Fintech</span>
+        <span data-i18n="creditCard.subnavBenefits">Beneficios 101 Fintech</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="#requisitos" class="subnav-link">
-        <span>Requisitos</span>
+        <span data-i18n="creditCard.subnavRequirements">Requisitos</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="#descarga-app" class="subnav-link">
-        <span>Descarga la App</span>
+        <span data-i18n="creditCard.subnavApp">Descarga la App</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="#beneficios-visa" class="subnav-link">
-        <span>Beneficios Visa</span>
+        <span data-i18n="creditCard.subnavVisa">Beneficios Visa</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="memo-viajero.html" class="subnav-link">
-        <span>Memo Viajero</span>
+        <span data-i18n="creditCard.subnavTravel">Memo Viajero</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
     </div>
@@ -231,16 +231,16 @@
         
         <!-- Columna Izquierda: Textos y CTA -->
         <div class="hero-tarjeta-content">
-          <h1 class="hero-tarjeta-title">
+          <h1 class="hero-tarjeta-title" data-i18n-html="creditCard.heroTitleHtml">
             <span class="title-line">Más que</span>
             <span class="title-line">una tarjeta</span>
           </h1>
-          <p class="hero-tarjeta-subtitle">
+          <p class="hero-tarjeta-subtitle" data-i18n="creditCard.heroSubtitle">
             El control total de tus compras, a tu ritmo y sin costos ocultos.
           </p>
           <div class="hero-tarjeta-cta-wrapper">
             <a href="#requisitos" class="btn-hero-tarjeta">
-              <span>Quiero mi tarjeta</span>
+              <span data-i18n="creditCard.heroCta">Quiero mi tarjeta</span>
               <span class="cta-arrow" aria-hidden="true">›</span>
             </a>
           </div>
@@ -263,12 +263,12 @@
         
         <!-- Bloque Encabezado (Alineado a la izquierda) -->
         <header class="beneficios-header">
-          <p class="beneficios-epigrafe">Beneficios 101 Fintech</p>
-          <h2 class="beneficios-title">
+          <p class="beneficios-epigrafe" data-i18n="creditCard.benefitsEyebrow">Beneficios 101 Fintech</p>
+          <h2 class="beneficios-title" data-i18n-html="creditCard.benefitsTitleHtml">
             <span class="title-block">Cero enredos, cero costos ocultos.</span>
             <span class="title-block">Tú tienes el poder.</span>
           </h2>
-          <p class="beneficios-subtitle">
+          <p class="beneficios-subtitle" data-i18n="creditCard.benefitsSubtitle">
             La Tarjeta de crédito 101 Fintech tiene un montón de beneficios súper atractivos, que hacen que sea una tarjeta de crédito única en el mercado. Acá te contamos cuáles son:
           </p>
         </header>
@@ -278,37 +278,37 @@
           
           <!-- Tarjeta 1: Tasa baja -->
           <article class="beneficio-card">
-            <h4 class="beneficio-card-value">Tasa baja</h4>
-            <p class="beneficio-card-tag">INTERÉS PREFERENCIAL</p>
-            <p class="beneficio-card-desc">Una de las tasas más bajas de todo el mercado financiero.</p>
+            <h4 class="beneficio-card-value" data-i18n="creditCard.ben1Value">Tasa baja</h4>
+            <p class="beneficio-card-tag" data-i18n="creditCard.ben1Tag">INTERÉS PREFERENCIAL</p>
+            <p class="beneficio-card-desc" data-i18n="creditCard.ben1Desc">Una de las tasas más bajas de todo el mercado financiero.</p>
           </article>
 
           <!-- Tarjeta 2: 100% Digital -->
           <article class="beneficio-card">
-            <h4 class="beneficio-card-value">100% Digital</h4>
-            <p class="beneficio-card-tag">SIN PAPELES NI FILAS</p>
-            <p class="beneficio-card-desc">Solicítala en minutos desde tu celular y úsala al instante.</p>
+            <h4 class="beneficio-card-value" data-i18n="creditCard.ben2Value">100% Digital</h4>
+            <p class="beneficio-card-tag" data-i18n="creditCard.ben2Tag">SIN PAPELES NI FILAS</p>
+            <p class="beneficio-card-desc" data-i18n="creditCard.ben2Desc">Solicítala en minutos desde tu celular y úsala al instante.</p>
           </article>
 
           <!-- Tarjeta 3: VISA -->
           <article class="beneficio-card">
-            <h4 class="beneficio-card-value">VISA</h4>
-            <p class="beneficio-card-tag">RESPALDO GLOBAL</p>
-            <p class="beneficio-card-desc">Aceptada en millones de comercios físicos y digitales en el mundo.</p>
+            <h4 class="beneficio-card-value" data-i18n="creditCard.ben3Value">VISA</h4>
+            <p class="beneficio-card-tag" data-i18n="creditCard.ben3Tag">RESPALDO GLOBAL</p>
+            <p class="beneficio-card-desc" data-i18n="creditCard.ben3Desc">Aceptada en millones de comercios físicos y digitales en el mundo.</p>
           </article>
 
           <!-- Tarjeta 4: $0 Emisión -->
           <article class="beneficio-card">
-            <h4 class="beneficio-card-value">$0 Emisión</h4>
-            <p class="beneficio-card-tag">ENVÍO SIN COSTO</p>
-            <p class="beneficio-card-desc">No te cobramos por emitir ni entregar tu tarjeta física.</p>
+            <h4 class="beneficio-card-value" data-i18n="creditCard.ben4Value">$0 Emisión</h4>
+            <p class="beneficio-card-tag" data-i18n="creditCard.ben4Tag">ENVÍO SIN COSTO</p>
+            <p class="beneficio-card-desc" data-i18n="creditCard.ben4Desc">No te cobramos por emitir ni entregar tu tarjeta física.</p>
           </article>
 
           <!-- Tarjeta 5: 24/7 -->
           <article class="beneficio-card">
-            <h4 class="beneficio-card-value">24/7</h4>
-            <p class="beneficio-card-tag">ASESORÍA WHATSAPP</p>
-            <p class="beneficio-card-desc">Atención personalizada y humana a un clic de distancia.</p>
+            <h4 class="beneficio-card-value" data-i18n="creditCard.ben5Value">24/7</h4>
+            <p class="beneficio-card-tag" data-i18n="creditCard.ben5Tag">ASESORÍA WHATSAPP</p>
+            <p class="beneficio-card-desc" data-i18n="creditCard.ben5Desc">Atención personalizada y humana a un clic de distancia.</p>
           </article>
 
         </div>
@@ -318,11 +318,11 @@
           
           <!-- Columna izquierda: Textos y Título -->
           <div class="beneficios-destacado-texto">
-            <h3 class="beneficios-destacado-title">
+            <h3 class="beneficios-destacado-title" data-i18n-html="creditCard.featuredTitleHtml">
               <span class="title-block">0 cuota de</span>
               <span class="title-block">manejo siempre.</span>
             </h3>
-            <p class="beneficios-destacado-desc">
+            <p class="beneficios-destacado-desc" data-i18n="creditCard.featuredDesc">
               Sin límite de tiempo o requisitos de consumos mínimos.
             </p>
           </div>
@@ -350,8 +350,8 @@
         
         <!-- Bloque Encabezado (Centrado sobre el fondo oscuro) -->
         <header class="requisitos-header">
-          <p class="requisitos-epigrafe">Requisitos</p>
-          <h2 class="requisitos-title">Cero enredos, así funciona</h2>
+          <p class="requisitos-epigrafe" data-i18n="creditCard.reqEyebrow">Requisitos</p>
+          <h2 class="requisitos-title" data-i18n="creditCard.reqTitle">Cero enredos, así funciona</h2>
         </header>
 
         <!-- Cuadrícula de 2 Tarjetas Blancas -->
@@ -360,11 +360,11 @@
           <!-- Tarjeta Izquierda: Requisitos mínimos -->
           <article class="requisito-card">
             <div class="requisito-card-body">
-              <h3 class="requisito-card-title">
+              <h3 class="requisito-card-title" data-i18n-html="creditCard.reqCard1TitleHtml">
                 <span class="title-block">Requisitos</span>
                 <span class="title-block">mínimos</span>
               </h3>
-              <p class="requisito-card-tag">Lo básico para aplicar</p>
+              <p class="requisito-card-tag" data-i18n="creditCard.reqCard1Tag">Lo básico para aplicar</p>
               
               <ul class="requisito-items-list">
                 <!-- Ítem 1: Edad y nacionalidad -->
@@ -372,7 +372,7 @@
                   <div class="requisito-icon-circle">
                     <img src="assets/img/svg/tarjeta/ico_edad.svg" alt="Mayor de edad" width="52" height="52" loading="lazy">
                   </div>
-                  <span class="requisito-item-text">Ser colombiano y mayor de edad.</span>
+                  <span class="requisito-item-text" data-i18n="creditCard.reqCard1Item1">Ser colombiano y mayor de edad.</span>
                 </li>
 
                 <!-- Ítem 2: Centrales de riesgo -->
@@ -380,15 +380,15 @@
                   <div class="requisito-icon-circle">
                     <img src="assets/img/svg/tarjeta/ico_edad_centrales.svg" alt="Centrales de riesgo" width="52" height="52" loading="lazy">
                   </div>
-                  <span class="requisito-item-text">Sin reportes negativos en centrales de riesgo.</span>
+                  <span class="requisito-item-text" data-i18n="creditCard.reqCard1Item2">Sin reportes negativos en centrales de riesgo.</span>
                 </li>
               </ul>
             </div>
 
             <!-- Botón / Enlace inferior derecho -->
             <div class="requisito-card-footer">
-              <a href="solicitud-tarjeta.html#requisitos" class="requisito-card-btn" aria-label="Conoce más sobre los requisitos">
-                <span>Conoce más</span>
+              <a href="solicitud-tarjeta.html#requisitos" class="requisito-card-btn" aria-label="Conoce más sobre los requisitos" data-i18n-aria="creditCard.reqCard1CtaAria">
+                <span data-i18n="creditCard.reqCard1Cta">Conoce más</span>
                 <span class="requisito-btn-arrow" aria-hidden="true">›</span>
               </a>
             </div>
@@ -397,19 +397,19 @@
           <!-- Tarjeta Derecha: Pídela en 5 pasos -->
           <article class="requisito-card">
             <div class="requisito-card-body">
-              <h3 class="requisito-card-title">
+              <h3 class="requisito-card-title" data-i18n-html="creditCard.reqCard2TitleHtml">
                 <span class="title-block">Pídela en</span>
                 <span class="title-block">5 pasos</span>
               </h3>
-              <p class="requisito-card-desc">
+              <p class="requisito-card-desc" data-i18n="creditCard.reqCard2Desc">
                 Un proceso de solicitud 100% digital, rápido y sin papeleos.
               </p>
             </div>
 
             <!-- Botón / Enlace inferior derecho -->
             <div class="requisito-card-footer">
-              <a href="solicitud-tarjeta.html#pasos" class="requisito-card-btn" aria-label="Solicita tu tarjeta de crédito">
-                <span>Solicita tu tarjeta</span>
+              <a href="solicitud-tarjeta.html#pasos" class="requisito-card-btn" aria-label="Solicita tu tarjeta de crédito" data-i18n-aria="creditCard.reqCard2CtaAria">
+                <span data-i18n="creditCard.reqCard2Cta">Solicita tu tarjeta</span>
                 <span class="requisito-btn-arrow" aria-hidden="true">›</span>
               </a>
             </div>
@@ -419,10 +419,10 @@
 
         <!-- Controles de navegación móvil para el carrusel de Requisitos -->
         <div class="requisitos-carousel-controls" aria-label="Navegación de tarjetas de requisitos">
-          <button type="button" class="requisitos-carousel-btn" id="requisitosPrevBtn" aria-label="Tarjeta anterior" disabled>
+          <button type="button" class="requisitos-carousel-btn" id="requisitosPrevBtn" aria-label="Tarjeta anterior" data-i18n-aria="creditCard.reqPrevAria" disabled>
             &lt;
           </button>
-          <button type="button" class="requisitos-carousel-btn" id="requisitosNextBtn" aria-label="Siguiente tarjeta">
+          <button type="button" class="requisitos-carousel-btn" id="requisitosNextBtn" aria-label="Siguiente tarjeta" data-i18n-aria="creditCard.reqNextAria">
             &gt;
           </button>
         </div>
@@ -442,17 +442,17 @@
       <!-- Columna Derecha: Fondo gris claro y contenido textual -->
       <div class="descarga-app-content-col">
         <div class="descarga-app-inner">
-          <p class="descarga-app-epigrafe">Nuestra App</p>
-          <h2 class="descarga-app-title">Tus compras,<br>tus condiciones.</h2>
-          <p class="descarga-app-text">
+          <p class="descarga-app-epigrafe" data-i18n="creditCard.appEyebrow">Nuestra App</p>
+          <h2 class="descarga-app-title" data-i18n-html="creditCard.appTitleHtml">Tus compras,<br>tus condiciones.</h2>
+          <p class="descarga-app-text" data-i18n="creditCard.appText1">
             Maneja todo desde la app y elige cómo pagar, hasta en 60 cuotas.
           </p>
-          <p class="descarga-app-text descarga-app-text-last">
+          <p class="descarga-app-text descarga-app-text-last" data-i18n="creditCard.appText2">
             Ingresa al instante con tu huella. Hacemos que manejar tu plata sea seguro y sin complicaciones.
           </p>
 
           <div class="descarga-app-stores">
-            <h3 class="descarga-app-stores-title">Descarga la app</h3>
+            <h3 class="descarga-app-stores-title" data-i18n="creditCard.appStoresTitle">Descarga la app</h3>
             <div class="descarga-app-badges">
               <a href="#" class="descarga-app-badge-link" aria-label="Disponible en Google Play">
                 <img src="assets/svg/lgo_lgo_google_play_es.svg" alt="Disponible en Google Play" height="44">
@@ -474,10 +474,10 @@
 
         <!-- Encabezado centrado -->
         <header class="beneficios-visa-header">
-          <h2 class="beneficios-visa-title">
+          <h2 class="beneficios-visa-title" data-i18n-html="creditCard.visaTitleHtml">
             <span class="title-regular">Respaldada por la </span><strong class="title-bold">red Visa en todo el mundo</strong>
           </h2>
-          <p class="beneficios-visa-subtitle">
+          <p class="beneficios-visa-subtitle" data-i18n="creditCard.visaSubtitle">
             Tu tarjeta 101 Fintech cuenta con categoría Platinum internacional, brindándote asistencia y seguros premium vayas donde vayas.
           </p>
         </header>
@@ -491,11 +491,11 @@
               <div class="beneficio-visa-icon-circle">
                 <img src="assets/svg/ico_rappi_prime_beneficio_visa.svg" alt="Rappi Prime" width="34" height="34" loading="lazy">
               </div>
-              <h3 class="beneficio-visa-col-title">Rappi Prime</h3>
+              <h3 class="beneficio-visa-col-title" data-i18n="creditCard.visa1Title">Rappi Prime</h3>
             </div>
             <div class="beneficio-visa-col-body">
-              <p>Envíos flash y full entretenimiento</p>
-              <p>2 meses gratis.</p>
+              <p data-i18n="creditCard.visa1Line1">Envíos flash y full entretenimiento</p>
+              <p data-i18n="creditCard.visa1Line2">2 meses gratis.</p>
             </div>
           </article>
 
@@ -505,11 +505,11 @@
               <div class="beneficio-visa-icon-circle">
                 <img src="assets/svg/ico_disneyplus_beneficio_visa.svg" alt="Disney+" width="34" height="34" loading="lazy">
               </div>
-              <h3 class="beneficio-visa-col-title">Disney+</h3>
+              <h3 class="beneficio-visa-col-title" data-i18n="creditCard.visa2Title">Disney+</h3>
             </div>
             <div class="beneficio-visa-col-body">
-              <p>Tus series favoritas a un clic.</p>
-              <p>2 meses gratis.</p>
+              <p data-i18n="creditCard.visa2Line1">Tus series favoritas a un clic.</p>
+              <p data-i18n="creditCard.visa2Line2">2 meses gratis.</p>
             </div>
           </article>
 
@@ -519,10 +519,10 @@
               <div class="beneficio-visa-icon-circle">
                 <img src="assets/svg/ico_asistencia_medica_beneficio_visa.svg" alt="Asistencia Médica" width="34" height="34" loading="lazy">
               </div>
-              <h3 class="beneficio-visa-col-title">Asistencia<br>Médica</h3>
+              <h3 class="beneficio-visa-col-title" data-i18n-html="creditCard.visa3TitleHtml">Asistencia<br>Médica</h3>
             </div>
             <div class="beneficio-visa-col-body">
-              <p>Cobertura y asistencia médica para ti y tu familia en cada viaje al exterior.</p>
+              <p data-i18n="creditCard.visa3Desc">Cobertura y asistencia médica para ti y tu familia en cada viaje al exterior.</p>
             </div>
           </article>
 
@@ -532,10 +532,10 @@
               <div class="beneficio-visa-icon-circle">
                 <img src="assets/svg/ico_proteccion_compra_beneficio_visa.svg" alt="Protección de Compras" width="34" height="34" loading="lazy">
               </div>
-              <h3 class="beneficio-visa-col-title">Protección<br>de Compras</h3>
+              <h3 class="beneficio-visa-col-title" data-i18n-html="creditCard.visa4TitleHtml">Protección<br>de Compras</h3>
             </div>
             <div class="beneficio-visa-col-body">
-              <p>Protección contra daño accidental o robo en tus compras con tu tarjeta Visa Platinum.</p>
+              <p data-i18n="creditCard.visa4Desc">Protección contra daño accidental o robo en tus compras con tu tarjeta Visa Platinum.</p>
             </div>
           </article>
 
@@ -543,7 +543,7 @@
 
         <!-- Llamado inferior al Portal de Asistencia Visa -->
         <div class="beneficios-visa-portal">
-          <span class="beneficios-visa-portal-label">Descubre el catálogo completo en</span>
+          <span class="beneficios-visa-portal-label" data-i18n="creditCard.visaPortalLabel">Descubre el catálogo completo en</span>
           <a href="https://visabenefitslac.axa-assistance.us" target="_blank" rel="noopener noreferrer" class="beneficios-visa-pill-link">
             visabenefitslac.axa-assistance.us
           </a>
@@ -552,7 +552,7 @@
       </div>
 
       <!-- Línea de contacto debajo de la tarjeta -->
-      <p class="beneficios-visa-contact">
+      <p class="beneficios-visa-contact" data-i18n-html="creditCard.visaContactHtml">
         ¿Tienes dudas sobre tu tarjeta de crédito? <a href="index.html#contacto" class="beneficios-visa-contact-link">Contáctanos</a> y un asesor resolverá todas tus inquietudes al instante.
       </p>
     </section>
@@ -565,8 +565,8 @@
 
         <!-- Columna Izquierda: Encabezado -->
         <div class="faq-header-col">
-          <span class="faq-eyebrow">Preguntas frecuentes</span>
-          <h2 class="faq-title">
+          <span class="faq-eyebrow" data-i18n="creditCard.faqEyebrow">Preguntas frecuentes</span>
+          <h2 class="faq-title" data-i18n-html="creditCard.faqTitleHtml">
             <span class="faq-title-regular">Todo sobre</span><br>
             <span class="faq-title-regular">tu </span><strong class="faq-title-bold">tarjeta</strong><br>
             <strong class="faq-title-bold">101 Fintech.</strong>
@@ -580,12 +580,12 @@
             <!-- Pregunta 1 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-1" id="faq-tarjeta-q-1">
-                <span class="faq-question-text">1. ¿Cómo saco mi Tarjeta 101 Fintech?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq1Q">1. ¿Cómo saco mi Tarjeta 101 Fintech?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-1" role="region" aria-labelledby="faq-tarjeta-q-1">
                 <div class="faq-answer-inner">
-                  <p>El proceso es 100% digital y sin papeleos. Solo debes diligenciar el formulario de solicitud en línea, adjuntar tus soportes y, una vez aprobada, validar tu identidad y firmar el pagaré digital por WhatsApp.</p>
+                  <p data-i18n="creditCard.faq1A">El proceso es 100% digital y sin papeleos. Solo debes diligenciar el formulario de solicitud en línea, adjuntar tus soportes y, una vez aprobada, validar tu identidad y firmar el pagaré digital por WhatsApp.</p>
                 </div>
               </div>
             </div>
@@ -593,12 +593,12 @@
             <!-- Pregunta 2 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-2" id="faq-tarjeta-q-2">
-                <span class="faq-question-text">2. ¿Dónde y cómo pago las cuotas de mi tarjeta?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq2Q">2. ¿Dónde y cómo pago las cuotas de mi tarjeta?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-2" role="region" aria-labelledby="faq-tarjeta-q-2">
                 <div class="faq-answer-inner">
-                  <p>Puedes pagar tus cuotas de forma rápida y segura desde la App 101 Fintech o ingresando a nuestra Sucursal Virtual en la web mediante PSE o transferencia bancaria.</p>
+                  <p data-i18n="creditCard.faq2A">Puedes pagar tus cuotas de forma rápida y segura desde la App 101 Fintech o ingresando a nuestra Sucursal Virtual en la web mediante PSE o transferencia bancaria.</p>
                 </div>
               </div>
             </div>
@@ -606,12 +606,12 @@
             <!-- Pregunta 3 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-3" id="faq-tarjeta-q-3">
-                <span class="faq-question-text">3. ¿Dónde reviso los movimientos de mis compras?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq3Q">3. ¿Dónde reviso los movimientos de mis compras?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-3" role="region" aria-labelledby="faq-tarjeta-q-3">
                 <div class="faq-answer-inner">
-                  <p>Puedes consultar tu saldo, cupo disponible, extractos y el detalle de cada compra en tiempo real desde la App 101 Fintech o en la Sucursal Virtual.</p>
+                  <p data-i18n="creditCard.faq3A">Puedes consultar tu saldo, cupo disponible, extractos y el detalle de cada compra en tiempo real desde la App 101 Fintech o en la Sucursal Virtual.</p>
                 </div>
               </div>
             </div>
@@ -619,12 +619,12 @@
             <!-- Pregunta 4 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-4" id="faq-tarjeta-q-4">
-                <span class="faq-question-text">4. ¿Cómo hago para que me aumenten el cupo?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq4Q">4. ¿Cómo hago para que me aumenten el cupo?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-4" role="region" aria-labelledby="faq-tarjeta-q-4">
                 <div class="faq-answer-inner">
-                  <p>Tu cupo inicial se asigna según tu capacidad de pago. Podrás solicitar un aumento de cupo después de 6 meses de uso continuo manteniendo un buen comportamiento de pago.</p>
+                  <p data-i18n="creditCard.faq4A">Tu cupo inicial se asigna según tu capacidad de pago. Podrás solicitar un aumento de cupo después de 6 meses de uso continuo manteniendo un buen comportamiento de pago.</p>
                 </div>
               </div>
             </div>
@@ -632,12 +632,12 @@
             <!-- Pregunta 5 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-5" id="faq-tarjeta-q-5">
-                <span class="faq-question-text">5. ¿En cuánto tiempo llega la tarjeta a mi casa?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq5Q">5. ¿En cuánto tiempo llega la tarjeta a mi casa?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-5" role="region" aria-labelledby="faq-tarjeta-q-5">
                 <div class="faq-answer-inner">
-                  <p>Una vez solicites la expedición del plástico en la Sucursal Virtual, el tiempo estimado de entrega es de 8 a 10 días hábiles sin costo de envío, dependiendo de tu ciudad.</p>
+                  <p data-i18n="creditCard.faq5A">Una vez solicites la expedición del plástico en la Sucursal Virtual, el tiempo estimado de entrega es de 8 a 10 días hábiles sin costo de envío, dependiendo de tu ciudad.</p>
                 </div>
               </div>
             </div>
@@ -645,12 +645,12 @@
             <!-- Pregunta 6 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-6" id="faq-tarjeta-q-6">
-                <span class="faq-question-text">6. ¿Puedo congelar mi tarjeta?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq6Q">6. ¿Puedo congelar mi tarjeta?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-6" role="region" aria-labelledby="faq-tarjeta-q-6">
                 <div class="faq-answer-inner">
-                  <p>Sí. Puedes congelar o desbloquear tu tarjeta al instante desde la App 101 Fintech en caso de pérdida temporal o por seguridad, o escribirnos a nuestra línea de atención 24/7 por WhatsApp.</p>
+                  <p data-i18n="creditCard.faq6A">Sí. Puedes congelar o desbloquear tu tarjeta al instante desde la App 101 Fintech en caso de pérdida temporal o por seguridad, o escribirnos a nuestra línea de atención 24/7 por WhatsApp.</p>
                 </div>
               </div>
             </div>
@@ -658,12 +658,12 @@
             <!-- Pregunta 7 -->
             <div class="faq-item">
               <button class="faq-question-btn" type="button" aria-expanded="false" aria-controls="faq-tarjeta-ans-7" id="faq-tarjeta-q-7">
-                <span class="faq-question-text">7. ¿Qué ventajas tiene que mi tarjeta sea Visa?</span>
+                <span class="faq-question-text" data-i18n="creditCard.faq7Q">7. ¿Qué ventajas tiene que mi tarjeta sea Visa?</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-answer" id="faq-tarjeta-ans-7" role="region" aria-labelledby="faq-tarjeta-q-7">
                 <div class="faq-answer-inner">
-                  <p>Cuentas con respaldo internacional en millones de comercios físicos y digitales en todo el mundo, además de beneficios de categoría Visa Platinum como asistencia médica en viajes al exterior, protección de compras y 2 meses gratis en Rappi Prime y Disney+.</p>
+                  <p data-i18n="creditCard.faq7A">Cuentas con respaldo internacional en millones de comercios físicos y digitales en todo el mundo, además de beneficios de categoría Visa Platinum como asistencia médica en viajes al exterior, protección de compras y 2 meses gratis en Rappi Prime y Disney+.</p>
                 </div>
               </div>
             </div>
@@ -682,9 +682,9 @@
 
         <!-- Bloque Encabezado (Centrado) -->
         <div class="contacto-header">
-          <span class="contacto-eyebrow">¿Listo para tenerla en tus manos?</span>
-          <h2 class="contacto-title">Hablemos</h2>
-          <p class="contacto-subtitle">Escríbenos y saca tu tarjeta hoy mismo.</p>
+          <span class="contacto-eyebrow" data-i18n="creditCard.contactEyebrow">¿Listo para tenerla en tus manos?</span>
+          <h2 class="contacto-title" data-i18n="creditCard.contactTitle">Hablemos</h2>
+          <p class="contacto-subtitle" data-i18n="creditCard.contactSubtitle">Escríbenos y saca tu tarjeta hoy mismo.</p>
         </div>
 
         <!-- Fila de 4 Canales de Contacto (Grid con divisores verticales) -->
@@ -693,24 +693,24 @@
           <!-- Columna 1: Escríbenos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_escribenos.svg" alt="Escríbenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Escríbenos</h3>
-            <p class="contacto-card-text">Envíanos un correo a:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.emailTitle">Escríbenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.emailText">Envíanos un correo a:</p>
             <a href="mailto:atencionalcliente@101fintech.com" class="contacto-card-link">atencionalcliente@101fintech.com</a>
           </div>
 
           <!-- Columna 2: Chatea -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_chatea.svg" alt="Chatea" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Chatea</h3>
-            <p class="contacto-card-text">Escríbenos por WhatsApp:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.chatTitle">Chatea</h3>
+            <p class="contacto-card-text" data-i18n="contact.chatText">Escríbenos por WhatsApp:</p>
             <a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="contacto-card-link">+57 301 776 7542</a>
           </div>
 
           <!-- Columna 3: Llámanos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_llamanos.svg" alt="Llámanos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Llámanos</h3>
-            <p class="contacto-card-text">Nuestras líneas de atención:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.callTitle">Llámanos</h3>
+            <p class="contacto-card-text" data-i18n="contact.callText">Nuestras líneas de atención:</p>
             <div class="contacto-card-phone-group">
               <a href="tel:+573017767542" class="contacto-card-link">+57 301 776 75 42</a>
               <span class="contacto-card-sep">/</span>
@@ -721,8 +721,8 @@
           <!-- Columna 4: Síguenos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_siguenos.svg" alt="Síguenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Síguenos</h3>
-            <p class="contacto-card-text">Conéctate en nuestras redes:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.followTitle">Síguenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.followText">Conéctate en nuestras redes:</p>
             <div class="contacto-social-row">
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="Facebook">
                 <img src="assets/img/svg/ico_facebook_blue.svg" alt="Facebook" width="24" height="24" loading="lazy">
@@ -748,7 +748,7 @@
        ========================================================================== -->
   <aside class="floating-actions" aria-label="Acciones rápidas">
     <!-- Botón Scroll Up -->
-    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba">
+    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba" data-i18n-aria="widgets.scrollTopAria">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="18 15 12 9 6 15"></polyline>
       </svg>
@@ -759,7 +759,8 @@
        target="_blank" 
        rel="noopener noreferrer" 
        class="btn-whatsapp" 
-       aria-label="Chatear por WhatsApp">
+       aria-label="Chatear por WhatsApp"
+       data-i18n-aria="widgets.whatsappAria">
       <img src="assets/svg/btn_wp.svg" alt="WhatsApp 101 Fintech" width="60" height="60">
     </a>
   </aside>
@@ -782,13 +783,13 @@
 
         <!-- Columna 2 — Contáctenos -->
         <div class="footer-col footer-col-contact">
-          <h4 class="footer-col-title">Contáctenos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.contactTitle">Contáctenos</h4>
           <ul class="footer-links-list">
-            <li><span class="footer-static-text">Atención al cliente</span></li>
-            <li><a href="tel:6045606111" class="footer-link">Tel. (604) 5606111</a></li>
-            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener" class="footer-link">Móvil +57 301 776 7542</a></li>
+            <li><span class="footer-static-text" data-i18n="footer.customerService">Atención al cliente</span></li>
+            <li><a href="tel:6045606111" class="footer-link" data-i18n="footer.phoneLabel">Tel. (604) 5606111</a></li>
+            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener" class="footer-link" data-i18n="footer.mobileLabel">Móvil +57 301 776 7542</a></li>
             <li>
-              <span class="footer-schedule-text">
+              <span class="footer-schedule-text" data-i18n-html="footer.scheduleHtml">
                 Horario: Lunes a Viernes:<br>
                 8.00 a.m. a 5.30 p.m.
               </span>
@@ -797,7 +798,7 @@
 
           <!-- Sub-bloque "Síguenos" -->
           <div class="footer-follow-block">
-            <h5 class="footer-follow-title">Síguenos</h5>
+            <h5 class="footer-follow-title" data-i18n="footer.followTitle">Síguenos</h5>
             <div class="footer-social-row">
               <a href="https://facebook.com" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener">
                 <img src="assets/img/svg/ico_facebook.svg" alt="Facebook" width="38" height="38" loading="lazy">
@@ -814,36 +815,36 @@
 
         <!-- Columna 3 — Empresa -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Empresa</h4>
+          <h4 class="footer-col-title" data-i18n="footer.companyTitle">Empresa</h4>
           <ul class="footer-links-list">
-            <li><a href="nosotros.html" class="footer-link">¿Quiénes somos?</a></li>
-            <li><a href="#faq-tarjeta" class="footer-link">Preguntas frecuentes</a></li>
-            <li><a href="index.html#comercios" class="footer-link">Comercios</a></li>
+            <li><a href="nosotros.html" class="footer-link" data-i18n="footer.aboutUs">¿Quiénes somos?</a></li>
+            <li><a href="#faq-tarjeta" class="footer-link" data-i18n="footer.faq">Preguntas frecuentes</a></li>
+            <li><a href="index.html#comercios" class="footer-link" data-i18n="footer.merchants">Comercios</a></li>
           </ul>
         </div>
 
         <!-- Columna 4 — Productos -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Productos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.productsTitle">Productos</h4>
           <ul class="footer-links-list">
-            <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
-            <li><a href="tramiapp.html" class="footer-link">TramiApp Global</a></li>
-            <li><a href="pasarela-de-pago.html" class="footer-link">Pasarela de pago</a></li>
+            <li><a href="tarjeta-credito.html" class="footer-link" data-i18n="footer.creditCard">Tarjeta de crédito</a></li>
+            <li><a href="tramiapp.html" class="footer-link" data-i18n="footer.tramiapp">TramiApp Global</a></li>
+            <li><a href="pasarela-de-pago.html" class="footer-link" data-i18n="footer.paymentGateway">Pasarela de pago</a></li>
           </ul>
         </div>
 
         <!-- Columna 5 — Transparencia -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Transparencia</h4>
+          <h4 class="footer-col-title" data-i18n="footer.transparencyTitle">Transparencia</h4>
           <ul class="footer-links-list">
-            <li><a href="#" class="footer-link">Política de datos Tarjeta de crédito</a></li>
-            <li><a href="#" class="footer-link">Política de datos Pasarela de pagos</a></li>
-            <li><a href="#" class="footer-link">Consultas y reclamos de datos</a></li>
-            <li><a href="#" class="footer-link">Condiciones de uso</a></li>
-            <li><a href="#" class="footer-link">Aviso de privacidad</a></li>
-            <li><a href="#" class="footer-link">Tarifas</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyCard">Política de datos Tarjeta de crédito</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyGateway">Política de datos Pasarela de pagos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataClaims">Consultas y reclamos de datos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.termsOfUse">Condiciones de uso</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.privacyNotice">Aviso de privacidad</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.rates">Tarifas</a></li>
             <li>
-              <a href="#" class="footer-link footer-link-sarlaft">
+              <a href="#" class="footer-link footer-link-sarlaft" data-i18n-html="footer.sarlaftHtml">
                 Política SARLAFT<br>
                 <span class="footer-sarlaft-date">(Fecha de Publicación: 14/07/2026)</span>
               </a>
@@ -855,7 +856,7 @@
 
       <!-- Bloque Intermedio (Descarga de App — Centrado) -->
       <div class="footer-app-block">
-        <h4 class="footer-app-title">Descarga la app</h4>
+        <h4 class="footer-app-title" data-i18n="footer.downloadApp">Descarga la app</h4>
         <div class="footer-app-badges">
           <a href="#" class="footer-app-badge-link" aria-label="Descargar en Google Play">
             <img src="assets/img/svg/lgo_google_play.svg" alt="Disponible en Google Play" class="footer-app-badge-img" height="44" loading="lazy">
@@ -869,7 +870,7 @@
       <!-- Línea Divisoria y Copyright -->
       <hr class="footer-divider">
       <div class="footer-bottom-bar">
-        <p class="footer-copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
+        <p class="footer-copyright" data-i18n="footer.copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
       </div>
 
     </div>
@@ -877,16 +878,16 @@
 
   <!-- 1. BOTÓN PERMANENTE: PAGA TU TARJETA -->
   <a href="https://sucursal.101fintech.com/" class="btn-lateral-pago" target="_blank"
-     rel="noopener noreferrer" aria-label="Paga tu Tarjeta">
+     rel="noopener noreferrer" aria-label="Paga tu Tarjeta" data-i18n-aria="widgets.payCardAria">
       <img src="./assets/img/svg/icon_pagar-01.svg" alt="" class="icon-pago" aria-hidden="true">
-      <span class="texto-pago">Paga tu Tarjeta</span>
+      <span class="texto-pago" data-i18n="widgets.payCard">Paga tu Tarjeta</span>
   </a>
 
   <!-- 2. BOTÓN SCROLL: PIDE AQUÍ TU TARJETA -->
   <a href="pide-tu-tarjeta.html" id="btnSolicitarTarjeta" class="btn-lateral-solicitar"
-     aria-label="Pide aquí tu Tarjeta">
+     aria-label="Pide aquí tu Tarjeta" data-i18n-aria="widgets.requestCardAria">
       <img src="./assets/img/svg/icon_pagar-tc.svg" alt="" class="icon-tarjeta" aria-hidden="true">
-      <span class="texto-tarjeta">
+      <span class="texto-tarjeta" data-i18n-html="widgets.requestCardHtml">
           Pide aquí<br>tu Tarjeta
       </span>
   </a>
@@ -895,20 +896,20 @@
   <div id="modalApp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-outer-frame">
           <div class="modal-inner-card">
-              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
+              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana" data-i18n-aria="modalApp.closeAria">
                   <img src="./assets/img/svg/icon_close.svg" alt="" aria-hidden="true">
               </button>
               <div class="modal-col-media">
                   <img src="./assets/img/movil_descarga_app_con_sombra_02.png" alt="101 Fintech App" class="modal-phone-img">
               </div>
               <div class="modal-col-info">
-                  <span class="modal-tagline">App oficial disponible para iOS y Android.</span>
-                  <h2 id="modalTitle" class="modal-heading">Tu plata a un toque</h2>
-                  <p class="modal-description">
+                  <span class="modal-tagline" data-i18n="modalApp.tagline">App oficial disponible para iOS y Android.</span>
+                  <h2 id="modalTitle" class="modal-heading" data-i18n="modalApp.heading">Tu plata a un toque</h2>
+                  <p class="modal-description" data-i18n="modalApp.description">
                       Acceso rápido, seguro y con la tranquilidad de tener tu dinero siempre disponible.
                   </p>
                   <div class="modal-actions">
-                      <p class="modal-cta-title">Descárgala ahora</p>
+                      <p class="modal-cta-title" data-i18n="modalApp.ctaTitle">Descárgala ahora</p>
                       <div class="modal-store-badges">
                           <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="store-link">
                               <img src="./assets/img/btn_google_play.png" alt="Disponible en Google Play" class="badge-img">
@@ -924,6 +925,7 @@
   </div>
 
   <!-- Scripts JavaScript -->
+  <script src="./js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
     // Sub-nav Active State en Scroll (ScrollSpy para los anclajes de tarjeta)

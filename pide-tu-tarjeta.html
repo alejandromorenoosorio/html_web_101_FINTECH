@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Completa tus datos y solicita tu tarjeta de crédito 101 Fintech en minutos.">
   <meta name="theme-color" content="#FFFFFF">
-  <title>Pide tu tarjeta | 101 Fintech</title>
+  <title data-i18n="pageTitle.applyForm">Pide tu tarjeta | 101 Fintech</title>
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
 
   <!-- Navbar minimalista superior con soporte para logo dinámico por alianza -->
   <header class="navbar-minimal">
-    <a href="index.html" class="navbar-brand-link" aria-label="101 Fintech - Inicio">
+    <a href="index.html" class="navbar-brand-link" aria-label="101 Fintech - Inicio" data-i18n-aria="applyForm.brandLinkAria">
       <img
         id="navbar-brand-logo"
         src="assets/svg/logo_101fintech.svg"
@@ -37,14 +37,14 @@
 
       <!-- Vista del formulario -->
       <section id="vista-formulario" aria-labelledby="titulo-principal">
-        <nav class="breadcrumb" aria-label="Ruta de navegación">
-          <a href="index.html" class="breadcrumb-link">Inicio</a>
+        <nav class="breadcrumb" aria-label="Ruta de navegación" data-i18n-aria="applyForm.breadcrumbAria">
+          <a href="index.html" class="breadcrumb-link" data-i18n="nav.home">Inicio</a>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-current">Pide tu tarjeta</span>
+          <span class="breadcrumb-current" data-i18n="applyForm.breadcrumbCurrent">Pide tu tarjeta</span>
         </nav>
 
-        <h1 id="titulo-principal" class="page-title">Tu tarjeta, a un paso.</h1>
-        <p class="page-subtitle">Completa tus datos y solicita tu tarjeta 101 Fintech en minutos.</p>
+        <h1 id="titulo-principal" class="page-title" data-i18n="applyForm.pageTitle">Tu tarjeta, a un paso.</h1>
+        <p class="page-subtitle" data-i18n="applyForm.pageSubtitle">Completa tus datos y solicita tu tarjeta 101 Fintech en minutos.</p>
 
         <form id="form-solicitud-tarjeta" novalidate>
           <div class="form-grid">
@@ -52,7 +52,7 @@
             <!-- Fila 1 -->
             <div class="form-field">
               <label for="nombres" class="field-label">
-                Nombres completos<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelFirstName">Nombres completos</span><span class="required-mark">*</span>
               </label>
               <input
                 type="text"
@@ -60,6 +60,7 @@
                 name="nombres"
                 class="field-input"
                 placeholder="(ej: María Camila)"
+                data-i18n-placeholder="applyForm.placeholderFirstName"
                 autocomplete="given-name"
                 required
               >
@@ -68,7 +69,7 @@
 
             <div class="form-field">
               <label for="apellidos" class="field-label">
-                Apellidos completos<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelLastName">Apellidos completos</span><span class="required-mark">*</span>
               </label>
               <input
                 type="text"
@@ -76,6 +77,7 @@
                 name="apellidos"
                 class="field-input"
                 placeholder="(ej: Pérez Gómez)"
+                data-i18n-placeholder="applyForm.placeholderLastName"
                 autocomplete="family-name"
                 required
               >
@@ -85,7 +87,7 @@
             <!-- Fila 2 -->
             <div class="form-field">
               <label for="identificacion" class="field-label">
-                Identificación<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelId">Identificación</span><span class="required-mark">*</span>
               </label>
               <input
                 type="text"
@@ -93,6 +95,7 @@
                 name="identificacion"
                 class="field-input"
                 placeholder="(ej: 72.888.970)"
+                data-i18n-placeholder="applyForm.placeholderId"
                 inputmode="numeric"
                 maxlength="10"
                 required
@@ -102,7 +105,7 @@
 
             <div class="form-field">
               <label for="telefono" class="field-label">
-                Teléfono<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelPhone">Teléfono</span><span class="required-mark">*</span>
               </label>
               <input
                 type="tel"
@@ -110,6 +113,7 @@
                 name="telefono"
                 class="field-input"
                 placeholder="(ej: 300 123 4567)"
+                data-i18n-placeholder="applyForm.placeholderPhone"
                 autocomplete="tel"
                 inputmode="numeric"
                 maxlength="10"
@@ -121,7 +125,7 @@
             <!-- Fila 3 -->
             <div class="form-field">
               <label for="correo" class="field-label">
-                Correo<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelEmail">Correo</span><span class="required-mark">*</span>
               </label>
               <input
                 type="email"
@@ -129,6 +133,7 @@
                 name="correo"
                 class="field-input"
                 placeholder="(ej: nombre@correo.com)"
+                data-i18n-placeholder="applyForm.placeholderEmail"
                 autocomplete="email"
                 required
               >
@@ -137,7 +142,7 @@
 
             <div class="form-field">
               <label for="direccion" class="field-label">
-                Dirección Completa<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelAddress">Dirección Completa</span><span class="required-mark">*</span>
               </label>
               <input
                 type="text"
@@ -145,6 +150,7 @@
                 name="direccion"
                 class="field-input"
                 placeholder="(ej: Cra 64 # 25A Sur-48. Edificio Mirador, Piso 4...)"
+                data-i18n-placeholder="applyForm.placeholderAddress"
                 autocomplete="street-address"
                 required
               >
@@ -154,11 +160,11 @@
             <!-- Fila 4 (Cascada geográfica) -->
             <div class="form-field">
               <label for="departamento" class="field-label">
-                Departamento<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelDepartment">Departamento</span><span class="required-mark">*</span>
               </label>
               <div class="select-wrapper">
                 <select id="departamento" name="departamento" class="field-select" required>
-                  <option value="" selected>Seleccione un departamento</option>
+                  <option value="" selected data-i18n="applyForm.selectDepartmentPlaceholder">Seleccione un departamento</option>
                 </select>
               </div>
               <span class="field-error-msg" id="error-departamento" aria-live="polite"></span>
@@ -166,11 +172,11 @@
 
             <div class="form-field">
               <label for="municipio" class="field-label">
-                Municipio<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelMunicipality">Municipio</span><span class="required-mark">*</span>
               </label>
               <div class="select-wrapper is-disabled" id="municipio-wrapper">
                 <select id="municipio" name="municipio" class="field-select" disabled required>
-                  <option value="" selected>Seleccione un municipio</option>
+                  <option value="" selected data-i18n="applyForm.selectMunicipalityPlaceholder">Seleccione un municipio</option>
                 </select>
               </div>
               <span class="field-error-msg" id="error-municipio" aria-live="polite"></span>
@@ -179,7 +185,7 @@
             <!-- Fila 5 -->
             <div class="form-field">
               <label for="barrio" class="field-label">
-                Barrio<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelNeighborhood">Barrio</span><span class="required-mark">*</span>
               </label>
               <input
                 type="text"
@@ -187,6 +193,7 @@
                 name="barrio"
                 class="field-input"
                 placeholder="(ej: Conquistadores)"
+                data-i18n-placeholder="applyForm.placeholderNeighborhood"
                 required
               >
               <span class="field-error-msg" id="error-barrio" aria-live="polite"></span>
@@ -194,16 +201,16 @@
 
             <div class="form-field">
               <label for="como-enteraste" class="field-label">
-                ¿Cómo te enteraste?<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelHeardFrom">¿Cómo te enteraste?</span><span class="required-mark">*</span>
               </label>
               <div class="select-wrapper">
                 <select id="como-enteraste" name="como_enteraste" class="field-select" required>
-                  <option value="" selected>Seleccione una opción</option>
-                  <option value="Un familiar.">Un familiar.</option>
-                  <option value="Un conocido.">Un conocido.</option>
-                  <option value="Redes sociales.">Redes sociales.</option>
-                  <option value="Portal web 101 Fintech.">Portal web 101 Fintech.</option>
-                  <option value="Otro.">Otro.</option>
+                  <option value="" selected data-i18n="applyForm.selectOptionPlaceholder">Seleccione una opción</option>
+                  <option value="Un familiar." data-i18n="applyForm.optFamily">Un familiar.</option>
+                  <option value="Un conocido." data-i18n="applyForm.optAcquaintance">Un conocido.</option>
+                  <option value="Redes sociales." data-i18n="applyForm.optSocialMedia">Redes sociales.</option>
+                  <option value="Portal web 101 Fintech." data-i18n="applyForm.optWebsite">Portal web 101 Fintech.</option>
+                  <option value="Otro." data-i18n="applyForm.optOther">Otro.</option>
                 </select>
               </div>
               <span class="field-error-msg" id="error-como-enteraste" aria-live="polite"></span>
@@ -212,13 +219,13 @@
             <!-- Fila 6 -->
             <div class="form-field">
               <label for="ocupacion" class="field-label">
-                Ocupación<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelOccupation">Ocupación</span><span class="required-mark">*</span>
               </label>
               <div class="select-wrapper">
                 <select id="ocupacion" name="ocupacion" class="field-select" required>
-                  <option value="" selected>Seleccione una opción</option>
-                  <option value="Empleado">Empleado</option>
-                  <option value="Independiente">Independiente</option>
+                  <option value="" selected data-i18n="applyForm.selectOptionPlaceholder">Seleccione una opción</option>
+                  <option value="Empleado" data-i18n="applyForm.optEmployee">Empleado</option>
+                  <option value="Independiente" data-i18n="applyForm.optSelfEmployed">Independiente</option>
                 </select>
               </div>
               <span class="field-error-msg" id="error-ocupacion" aria-live="polite"></span>
@@ -227,17 +234,17 @@
             <!-- Campo condicional a la derecha de Ocupación -->
             <div class="form-field is-hidden" id="campo-actividad-economica">
               <label for="actividad-economica" class="field-label">
-                Ocupación o actividad económica<span class="required-mark">*</span>
+                <span data-i18n="applyForm.labelEconomicActivity">Ocupación o actividad económica</span><span class="required-mark">*</span>
               </label>
               <div class="select-wrapper">
                 <select id="actividad-economica" name="actividad_economica" class="field-select">
-                  <option value="" selected>Seleccione una opción</option>
-                  <option value="Comerciante">Comerciante</option>
-                  <option value="Profesional independiente / Prestación de servicios">Profesional independiente / Prestación de servicios</option>
-                  <option value="Transportador">Transportador</option>
-                  <option value="Agropecuario">Agropecuario</option>
-                  <option value="Rentista de capital">Rentista de capital</option>
-                  <option value="Otra actividad">Otra actividad</option>
+                  <option value="" selected data-i18n="applyForm.selectOptionPlaceholder">Seleccione una opción</option>
+                  <option value="Comerciante" data-i18n="applyForm.optMerchant">Comerciante</option>
+                  <option value="Profesional independiente / Prestación de servicios" data-i18n="applyForm.optFreelancer">Profesional independiente / Prestación de servicios</option>
+                  <option value="Transportador" data-i18n="applyForm.optDriver">Transportador</option>
+                  <option value="Agropecuario" data-i18n="applyForm.optAgriculture">Agropecuario</option>
+                  <option value="Rentista de capital" data-i18n="applyForm.optInvestor">Rentista de capital</option>
+                  <option value="Otra actividad" data-i18n="applyForm.optOtherActivity">Otra actividad</option>
                 </select>
               </div>
               <span class="field-error-msg" id="error-actividad-economica" aria-live="polite"></span>
@@ -247,13 +254,13 @@
 
           <!-- Bloque condicional de carga de documentos -->
           <div class="documents-block is-hidden" id="bloque-documentos">
-            <p class="guide-text">Subir los documentos solicitados según la ocupación seleccionada</p>
+            <p class="guide-text" data-i18n="applyForm.docsGuide">Subir los documentos solicitados según la ocupación seleccionada</p>
 
             <div class="documents-grid">
               <!-- Documento 1: Cédula de ciudadanía -->
               <div class="form-field">
                 <label for="doc-cedula" class="field-label">
-                  Adjunta tu cédula de ciudadanía<span class="required-mark">*</span>
+                  <span data-i18n="applyForm.docIdLabel">Adjunta tu cédula de ciudadanía</span><span class="required-mark">*</span>
                 </label>
                 <div class="file-upload-wrapper" id="wrapper-doc-cedula">
                   <input
@@ -269,6 +276,7 @@
                     tabindex="0"
                     aria-controls="doc-cedula"
                     aria-label="Adjunta tu cédula de ciudadanía"
+                    data-i18n-aria="applyForm.docIdLabel"
                   >
                     <img
                       src="assets/svg/ico_attach.svg"
@@ -277,7 +285,7 @@
                       width="16"
                       height="26"
                     >
-                    <span class="file-display-text is-placeholder" id="text-doc-cedula">
+                    <span class="file-display-text is-placeholder" id="text-doc-cedula" data-i18n="applyForm.docIdLabel">
                       Adjunta tu cédula de ciudadanía
                     </span>
                     <button
@@ -285,12 +293,13 @@
                       class="file-remove-btn is-hidden"
                       id="remove-doc-cedula"
                       aria-label="Quitar archivo de cédula de ciudadanía"
+                      data-i18n-aria="applyForm.docIdRemoveAria"
                     >
                       <img src="assets/svg/ico_delete.svg" alt="Quitar" width="15" height="15">
                     </button>
                   </div>
                   <div class="file-status" id="status-doc-cedula" aria-live="polite">
-                    <span class="file-status-empty">Ningún archivo seleccionado</span>
+                    <span class="file-status-empty" data-i18n="applyForm.fileStatusEmpty">Ningún archivo seleccionado</span>
                   </div>
                 </div>
                 <span class="field-error-msg" id="error-doc-cedula" aria-live="polite"></span>
@@ -299,7 +308,7 @@
               <!-- Documento 2: Soporte dinámico según ocupación -->
               <div class="form-field">
                 <label for="doc-soporte" class="field-label" id="label-doc-soporte">
-                  Adjunta tu certificado laboral<span class="required-mark">*</span>
+                  <span data-i18n="applyForm.docLaborLabel">Adjunta tu certificado laboral</span><span class="required-mark">*</span>
                 </label>
                 <div class="file-upload-wrapper" id="wrapper-doc-soporte">
                   <input
@@ -315,6 +324,7 @@
                     tabindex="0"
                     aria-controls="doc-soporte"
                     aria-label="Adjunta el documento soporte requerido"
+                    data-i18n-aria="applyForm.docSupportAria"
                   >
                     <img
                       src="assets/svg/ico_attach.svg"
@@ -331,12 +341,13 @@
                       class="file-remove-btn is-hidden"
                       id="remove-doc-soporte"
                       aria-label="Quitar archivo soporte"
+                      data-i18n-aria="applyForm.docSupportRemoveAria"
                     >
                       <img src="assets/svg/ico_delete.svg" alt="Quitar" width="15" height="15">
                     </button>
                   </div>
                   <div class="file-status" id="status-doc-soporte" aria-live="polite">
-                    <span class="file-status-empty">Ningún archivo seleccionado</span>
+                    <span class="file-status-empty" data-i18n="applyForm.fileStatusEmpty">Ningún archivo seleccionado</span>
                   </div>
                 </div>
                 <span class="field-error-msg" id="error-doc-soporte" aria-live="polite"></span>
@@ -346,7 +357,7 @@
 
           <!-- Campo de comentarios (Ancho completo) -->
           <div class="comments-block">
-            <label for="comentarios" class="field-label">Comentarios (Opcional)</label>
+            <label for="comentarios" class="field-label" data-i18n="applyForm.labelComments">Comentarios (Opcional)</label>
             <textarea
               id="comentarios"
               name="comentarios"
@@ -354,13 +365,14 @@
               maxlength="500"
               class="field-textarea"
               placeholder="Escribe aquí cualquier observación o comentario adicional sobre tu solicitud..."
+              data-i18n-placeholder="applyForm.placeholderComments"
             ></textarea>
             <span class="field-error-msg" id="error-comentarios" aria-live="polite"></span>
           </div>
 
           <!-- Bloque legal con consulta previa y casillas independientes -->
           <div class="legal-block">
-            <p class="legal-guide-text">Puedes hacer clic en cada documento para consultarlo antes de aceptarlo.</p>
+            <p class="legal-guide-text" data-i18n="applyForm.legalGuide">Puedes hacer clic en cada documento para consultarlo antes de aceptarlo.</p>
 
             <div class="legal-grid">
               <div class="legal-item">
@@ -372,7 +384,7 @@
                     class="legal-checkbox-input"
                   >
                   <span class="legal-checkbox-text">
-                    He leído y acepto la <a href="#" data-doc="datos" class="legal-doc-link">Autorización para el tratamiento de datos personales</a> de 101 Fintech S.A.S.
+                    <span data-i18n="applyForm.legalReadAcceptPrefix">He leído y acepto la</span> <a href="#" data-doc="datos" class="legal-doc-link" data-i18n="applyForm.legalDataLink">Autorización para el tratamiento de datos personales</a> <span data-i18n="applyForm.legalDataSuffix">de 101 Fintech S.A.S.</span>
                   </span>
                 </label>
                 <span class="field-error-msg" id="error-check-datos" aria-live="polite"></span>
@@ -387,7 +399,7 @@
                     class="legal-checkbox-input"
                   >
                   <span class="legal-checkbox-text">
-                    He leído y acepto la <a href="#" data-doc="centrales" class="legal-doc-link">Autorización de consulta y reporte ante centrales de riesgo.</a>
+                    <span data-i18n="applyForm.legalReadAcceptPrefix">He leído y acepto la</span> <a href="#" data-doc="centrales" class="legal-doc-link" data-i18n="applyForm.legalBureausLink">Autorización de consulta y reporte ante centrales de riesgo.</a>
                   </span>
                 </label>
                 <span class="field-error-msg" id="error-check-centrales" aria-live="polite"></span>
@@ -401,7 +413,7 @@
           <!-- Botón de envío -->
           <div class="submit-row">
             <button type="submit" class="btn-submit" id="btn-enviar-solicitud">
-              <span>Enviar Solicitud</span>
+              <span data-i18n="applyForm.submitBtn">Enviar Solicitud</span>
               <span class="btn-submit-chevron" aria-hidden="true"></span>
             </button>
           </div>
@@ -418,8 +430,8 @@
             height="56"
           >
         </div>
-        <h2 class="confirmation-title">¡Solicitud recibida con éxito!</h2>
-        <p class="confirmation-subtitle">
+        <h2 class="confirmation-title" data-i18n="applyForm.confirmTitle">¡Solicitud recibida con éxito!</h2>
+        <p class="confirmation-subtitle" data-i18n-html="applyForm.confirmSubtitleHtml">
           Gracias por confiar en <strong>101 Fintech</strong>. Hemos registrado tus datos y documentos correctamente. Nuestro equipo validará tu información y se comunicará contigo muy pronto.
         </p>
 
@@ -429,10 +441,10 @@
 
         <div class="confirmation-actions">
           <a href="index.html" class="btn-submit">
-            <span>Volver al inicio</span>
+            <span data-i18n="applyForm.confirmBackHome">Volver al inicio</span>
             <span class="btn-submit-chevron" aria-hidden="true"></span>
           </a>
-          <button type="button" class="btn-secondary-outline" id="btn-nueva-solicitud">
+          <button type="button" class="btn-secondary-outline" id="btn-nueva-solicitud" data-i18n="applyForm.confirmNewRequest">
             Realizar otra solicitud
           </button>
         </div>
@@ -451,12 +463,13 @@
   >
     <div class="legal-modal-dialog">
       <div class="legal-modal-header">
-        <h2 class="legal-modal-title" id="modal-legal-title">Documento Legal</h2>
+        <h2 class="legal-modal-title" id="modal-legal-title" data-i18n="applyForm.legalModalDefaultTitle">Documento Legal</h2>
         <button
           type="button"
           class="legal-modal-close"
           id="modal-legal-close-x"
           aria-label="Cerrar ventana"
+          data-i18n-aria="applyForm.legalModalCloseAria"
         >
           <img src="assets/svg/ico_delete.svg" alt="Cerrar" width="14" height="14">
         </button>
@@ -467,16 +480,17 @@
       </div>
 
       <div class="legal-modal-footer">
-        <button type="button" class="btn-modal-close" id="modal-legal-cerrar">
+        <button type="button" class="btn-modal-close" id="modal-legal-cerrar" data-i18n="applyForm.legalModalClose">
           Cerrar
         </button>
-        <button type="button" class="btn-modal-accept" id="modal-legal-aceptar">
+        <button type="button" class="btn-modal-accept" id="modal-legal-aceptar" data-i18n="applyForm.legalModalAccept">
           He leído y acepto
         </button>
       </div>
     </div>
   </div>
 
+  <script src="./js/i18n.js"></script>
   <script src="js/pide-tu-tarjeta.js"></script>
 </body>
 </html>

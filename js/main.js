@@ -122,13 +122,14 @@ function initHeroCarousel() {
   // Alternar Pausa / Reanudar
   function togglePausePlay() {
     isPlaying = !isPlaying;
+    const t = (key, fallback) => (window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : fallback);
     if (isPlaying) {
       pausePlayBtn.classList.remove('is-paused');
-      pausePlayBtn.setAttribute('aria-label', 'Pausar reproducción automática');
+      pausePlayBtn.setAttribute('aria-label', t('homeHero.pauseAria', 'Pausar reproducción automática'));
       startAutoplay();
     } else {
       pausePlayBtn.classList.add('is-paused');
-      pausePlayBtn.setAttribute('aria-label', 'Reanudar reproducción automática');
+      pausePlayBtn.setAttribute('aria-label', t('homeHero.playAria', 'Reanudar reproducción automática'));
       stopAutoplay();
     }
   }
@@ -330,13 +331,8 @@ function initMobileMenu() {
    5. SELECTOR DE IDIOMA
    ========================================================================== */
 function initLanguageSelector() {
-  const langSelector = document.getElementById('langSelector');
-  if (!langSelector) return;
-
-  const trigger = langSelector.querySelector('.dropdown-trigger');
-  const currentFlag = langSelector.querySelector('.current-flag');
-  const currentLangCode = langSelector.querySelector('.current-lang-code');
-  const langOptions = langSelector.querySelectorAll('.lang-option');
+  const selectors = document.querySelectorAll('#langSelector, .lang-selector');
+  if (!selectors.length) return;
 
   // Mapeo de información y banderas de idioma
   const languageData = {
@@ -354,49 +350,65 @@ function initLanguageSelector() {
     }
   };
 
-  langOptions.forEach((option) => {
-    option.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+  const syncVisualState = (langCode) => {
+    const cleanLang = (langCode || 'es').toLowerCase();
+    const data = languageData[cleanLang] || languageData.es;
 
-      const langCode = (option.getAttribute('data-lang') || 'es').toLowerCase();
-      const data = languageData[langCode];
+    selectors.forEach((langSelector) => {
+      const currentFlag = langSelector.querySelector('.current-flag');
+      const currentLangCode = langSelector.querySelector('.current-lang-code');
+      const langOptions = langSelector.querySelectorAll('.lang-option');
 
-      if (data) {
-        if (currentFlag) {
-          currentFlag.setAttribute('src', data.flag);
-          currentFlag.setAttribute('alt', data.alt);
-        }
-        if (currentLangCode) {
-          currentLangCode.textContent = data.code;
-        }
-      } else {
-        const flagImg = option.querySelector('img');
-        if (currentFlag && flagImg) {
-          currentFlag.setAttribute('src', flagImg.getAttribute('src'));
-          currentFlag.setAttribute('alt', flagImg.getAttribute('alt'));
-        }
-        if (currentLangCode) {
-          currentLangCode.textContent = langCode.toUpperCase();
-        }
+      if (currentFlag) {
+        currentFlag.setAttribute('src', data.flag);
+        currentFlag.setAttribute('alt', data.alt);
+      }
+      if (currentLangCode) {
+        currentLangCode.textContent = data.code;
       }
 
-      // Actualizar opción activa
       langOptions.forEach((opt) => {
-        const isCurrent = opt === option;
+        const optLang = (opt.getAttribute('data-lang') || 'es').toLowerCase();
+        const isCurrent = optLang === cleanLang;
         opt.classList.toggle('active', isCurrent);
         opt.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
       });
-
-      // Cerrar menú desplegable y actualizar aria-expanded
-      langSelector.classList.remove('dropdown-open');
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-
-      // Dejar lista la estructura para alternar el idioma del sitio
-      setSiteLanguage(langCode);
     });
+  };
+
+  selectors.forEach((langSelector) => {
+    const trigger = langSelector.querySelector('.dropdown-trigger');
+    const langOptions = langSelector.querySelectorAll('.lang-option');
+
+    langOptions.forEach((option) => {
+      option.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const langCode = (option.getAttribute('data-lang') || 'es').toLowerCase();
+        syncVisualState(langCode);
+
+        // Cerrar menú desplegable y actualizar aria-expanded
+        langSelector.classList.remove('dropdown-open');
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        // Aplicar cambio de idioma mediante el motor i18n
+        setSiteLanguage(langCode);
+      });
+    });
+  });
+
+  // Sincronizar visualmente al cargar con el idioma guardado en localStorage
+  if (window.i18n && typeof window.i18n.getLanguage === 'function') {
+    syncVisualState(window.i18n.getLanguage());
+  }
+
+  window.addEventListener('languageChanged', (e) => {
+    if (e && e.detail && e.detail.lang) {
+      syncVisualState(e.detail.lang);
+    }
   });
 }
 
@@ -404,9 +416,13 @@ function initLanguageSelector() {
  * Función base para alternar el idioma del sitio
  */
 function setSiteLanguage(lang) {
+  if (window.i18n && typeof window.i18n.setLanguage === 'function') {
+    window.i18n.setLanguage(lang);
+    return;
+  }
   document.documentElement.setAttribute('lang', lang);
   window.currentLanguage = lang;
-  document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
+  window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
 }
 
 /* ==========================================================================
@@ -525,6 +541,8 @@ function initCreditSimulator() {
     slider.style.background = `linear-gradient(to right, #00E5B0 0%, #00E5B0 ${percentage}%, #e2e8f0 ${percentage}%, #e2e8f0 100%)`;
   };
 
+  const tr = (key, fallback) => (window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : fallback);
+
   function updateSimulation(options = {}) {
     const { syncAmountInput = true } = options;
     const transactionType = transactionTypeSelect && transactionTypeSelect.value ? transactionTypeSelect.value : 'Compra Nacional';
@@ -545,7 +563,10 @@ function initCreditSimulator() {
         amountDisplay.textContent = formatCOP(principal);
       }
     }
-    if (termDisplay) termDisplay.textContent = `${months} ${months === 1 ? 'mes' : 'meses'}`;
+    if (termDisplay) {
+      const monthUnit = months === 1 ? tr('simulator.monthSingular', 'mes') : tr('simulator.monthPlural', 'meses');
+      termDisplay.textContent = `${months} ${monthUnit}`;
+    }
 
     // Parámetros financieros exactos (según referencia image_69d72a.png)
     // Tasa Efectiva Anual (E.A.): 19.99%
@@ -609,13 +630,23 @@ function initCreditSimulator() {
     if (cardTotalInterest) cardTotalInterest.textContent = formatCOP(totalInterestAccum);
     if (cardTotalInsurance) cardTotalInsurance.textContent = formatCOP(totalInsurance);
     if (cardAtmCommission) cardAtmCommission.textContent = formatCOP(atmCommission);
-    if (cardAnnualRate) cardAnnualRate.textContent = `${(annualRate * 100).toFixed(2)}% EA`;
+    if (cardAnnualRate) {
+      const annualSuffix = tr('simulator.cardAnnualRateSuffix', 'EA');
+      cardAnnualRate.textContent = `${(annualRate * 100).toFixed(2)}% ${annualSuffix}`;
+    }
     if (cardHandlingFee) cardHandlingFee.textContent = formatCOP(handlingFee);
-    if (cardMonthlyRateText) cardMonthlyRateText.textContent = `TEM ${(monthlyRate * 100).toFixed(2)}% M.V.`;
+    if (cardMonthlyRateText) {
+      const mPrefix = tr('simulator.cardMonthlyRatePrefix', 'TEM');
+      const mSuffix = tr('simulator.cardMonthlyRateSuffix', 'M.V.');
+      cardMonthlyRateText.textContent = `${mPrefix} ${(monthlyRate * 100).toFixed(2)}%${mSuffix ? ' ' + mSuffix : ''}`;
+    }
 
     // Actualizar badge de cuotas proyectadas
     if (amortBadgeText) {
-      amortBadgeText.textContent = `${months} ${months === 1 ? 'Cuota proyectada' : 'Cuotas proyectadas'}`;
+      const badgeUnit = months === 1
+        ? tr('simulator.amortBadgeSingular', 'Cuota proyectada')
+        : tr('simulator.amortBadgePlural', 'Cuotas proyectadas');
+      amortBadgeText.textContent = `${months} ${badgeUnit}`;
     }
 
     // Renderizar filas de la tabla de amortización
@@ -657,11 +688,11 @@ function initCreditSimulator() {
         const spanText = btnToggleAmort.querySelector('span:first-child');
         const arrow = btnToggleAmort.querySelector('.toggle-arrow');
         if (isAmortizationExpanded) {
-          if (spanText) spanText.textContent = 'Mostrar menos cuotas';
+          if (spanText) spanText.textContent = tr('simulator.showLess', 'Mostrar menos cuotas');
           if (arrow) arrow.textContent = '↑';
           btnToggleAmort.setAttribute('aria-expanded', 'true');
         } else {
-          if (spanText) spanText.textContent = `Mostrar todas las cuotas (${totalRows})`;
+          if (spanText) spanText.textContent = `${tr('simulator.showAllPrefix', 'Mostrar todas las cuotas')} (${totalRows})`;
           if (arrow) arrow.textContent = '↓';
           btnToggleAmort.setAttribute('aria-expanded', 'false');
         }
@@ -688,11 +719,11 @@ function initCreditSimulator() {
       const spanText = btnToggleAmort.querySelector('span:first-child');
       const arrow = btnToggleAmort.querySelector('.toggle-arrow');
       if (isAmortizationExpanded) {
-        if (spanText) spanText.textContent = 'Mostrar menos cuotas';
+        if (spanText) spanText.textContent = tr('simulator.showLess', 'Mostrar menos cuotas');
         if (arrow) arrow.textContent = '↑';
         btnToggleAmort.setAttribute('aria-expanded', 'true');
       } else {
-        if (spanText) spanText.textContent = `Mostrar todas las cuotas (${totalRows})`;
+        if (spanText) spanText.textContent = `${tr('simulator.showAllPrefix', 'Mostrar todas las cuotas')} (${totalRows})`;
         if (arrow) arrow.textContent = '↓';
         btnToggleAmort.setAttribute('aria-expanded', 'false');
       }
@@ -852,6 +883,11 @@ function initCreditSimulator() {
       transactionTypeSelect.addEventListener('click', () => selectWrapper.classList.toggle('is-open'));
     }
   }
+
+  // Actualizar textos dinámicos del simulador al cambiar de idioma
+  window.addEventListener('languageChanged', () => {
+    updateSimulation({ syncAmountInput: false });
+  });
 
   updateSimulation();
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Conoce a 101 Fintech: nuestra historia, respaldo institucional, equipo directivo, ADN, misión, visión 2028 y valores corporativos.">
   <meta name="theme-color" content="#213B78">
-  <title>Nosotros | 101 Fintech - Simplificamos tu mundo financiero</title>
+  <title data-i18n="pageTitle.about">Nosotros | 101 Fintech - Simplificamos tu mundo financiero</title>
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,18 +32,18 @@
       </a>
 
       <!-- Menú de Navegación Principal -->
-      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal" data-i18n-aria="nav.mainNavAria">
         <ul class="nav-list">
 
           <!-- Inicio -->
           <li class="nav-item">
-            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
           </li>
 
           <!-- Dropdown: Productos -->
           <li class="nav-item has-dropdown">
             <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
-              Productos <span class="dropdown-arrow">▾</span>
+              <span data-i18n="nav.products">Productos</span> <span class="dropdown-arrow">▾</span>
             </button>
             <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
 
@@ -53,8 +53,8 @@
                   <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Tarjeta de Crédito 101</h4>
-                  <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
+                  <h4 data-i18n="dropdown.cardTitle">Tarjeta de Crédito 101</h4>
+                  <p data-i18n="dropdown.cardDesc">$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
                 </div>
               </a>
 
@@ -64,8 +64,8 @@
                   <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Pasarela de Pago</h4>
-                  <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
+                  <h4 data-i18n="dropdown.gatewayTitle">Pasarela de Pago</h4>
+                  <p data-i18n="dropdown.gatewayDesc">Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
@@ -75,8 +75,8 @@
                   <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>TramiApp Global</h4>
-                  <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                  <h4 data-i18n="dropdown.tramiappTitle">TramiApp Global</h4>
+                  <p data-i18n="dropdown.tramiappDesc">Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
                 </div>
               </a>
 
@@ -86,8 +86,8 @@
                   <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Simulador de Tarjeta</h4>
-                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
+                  <h4 data-i18n="dropdown.simulatorTitle">Simulador de Tarjeta</h4>
+                  <p data-i18n="dropdown.simulatorDesc">Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -95,22 +95,22 @@
 
           <!-- Nosotros (Activo) -->
           <li class="nav-item">
-            <a href="nosotros.html" class="nav-link active" aria-current="page">Nosotros</a>
+            <a href="nosotros.html" class="nav-link active" aria-current="page" data-i18n="nav.about">Nosotros</a>
           </li>
 
           <!-- Cultura Fintech -->
           <li class="nav-item">
-            <a href="cultura-fintech.html" class="nav-link">Cultura Fintech</a>
+            <a href="cultura-fintech.html" class="nav-link" data-i18n="nav.culture">Cultura Fintech</a>
           </li>
 
           <!-- Contáctenos -->
           <li class="nav-item">
-            <a href="#contacto" class="nav-link">Contáctenos</a>
+            <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contáctenos</a>
           </li>
 
           <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="index.html#simulador" class="nav-link">Simula tu cuota</a>
+            <a href="index.html#simulador" class="nav-link" data-i18n="nav.simulate">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -121,39 +121,39 @@
           <!-- Botón CTA: Pide tu tarjeta 101 -->
           <a href="pide-tu-tarjeta.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-card-order">
             <img class="card-icon-svg" src="assets/img/svg/ico_card_nav.svg" alt="" width="22" height="16" aria-hidden="true">
-            <span>Pide tu tarjeta 101</span>
+            <span data-i18n="nav.orderCard">Pide tu tarjeta 101</span>
           </a>
 
           <!-- Dropdown: Ingresar -->
           <div class="dropdown-wrapper has-dropdown">
             <button class="btn btn-outline btn-login dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
               <img src="assets/svg/ico_user.svg" alt="Usuario" width="18" height="20">
-              <span>Ingresar</span>
+              <span data-i18n="nav.login">Ingresar</span>
             </button>
             <div class="dropdown-menu dropdown-menu-login" role="menu">
               <a href="#portal-personas" class="login-item" role="menuitem">
                 <div class="login-item-icon">👤</div>
                 <div class="login-item-text">
-                  <h4>Portal Personas</h4>
-                  <p>Gestiona tu tarjeta y créditos</p>
+                  <h4 data-i18n="dropdown.personalPortalTitle">Portal Personas</h4>
+                  <p data-i18n="dropdown.personalPortalDesc">Gestiona tu tarjeta y créditos</p>
                 </div>
               </a>
               <a href="#portal-empresas" class="login-item" role="menuitem">
                 <div class="login-item-icon">🏢</div>
                 <div class="login-item-text">
-                  <h4>Portal Empresas</h4>
-                  <p>Nómina y transferencias corporativas</p>
+                  <h4 data-i18n="dropdown.businessPortalTitle">Portal Empresas</h4>
+                  <p data-i18n="dropdown.businessPortalDesc">Nómina y transferencias corporativas</p>
                 </div>
               </a>
               <div class="login-register-prompt">
-                ¿No eres cliente? <a href="pide-tu-tarjeta.html">Regístrate</a>
+                <span data-i18n="dropdown.notClientPrefix">¿No eres cliente?</span> <a href="pide-tu-tarjeta.html" data-i18n="dropdown.registerLink">Regístrate</a>
               </div>
             </div>
           </div>
 
           <!-- Selector de Idioma -->
           <div class="lang-selector has-dropdown" id="langSelector">
-            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" aria-expanded="false" type="button">
+            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" data-i18n-aria="nav.changeLangAria" aria-expanded="false" type="button">
               <img src="assets/img/svg/icon_bandera_col.svg" alt="Colombia" class="lang-flag current-flag" width="26" height="26">
               <span class="current-lang-code">ES</span>
               <span class="lang-arrow" aria-hidden="true">
@@ -177,7 +177,7 @@
       </nav>
 
       <!-- Botón de Menú Hamburguesa para Móvil -->
-      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" type="button">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" data-i18n-aria="nav.openMenuAria" aria-expanded="false" type="button">
         <span></span>
         <span></span>
         <span></span>
@@ -193,11 +193,11 @@
          ========================================================================== -->
     <section class="history-section" id="nuestra-historia" aria-labelledby="historyTitle">
       <div class="history-container">
-        <p class="history-eyebrow">Nuestra historia</p>
-        <h1 class="history-title" id="historyTitle">
+        <p class="history-eyebrow" data-i18n="about.historyEyebrow">Nuestra historia</p>
+        <h1 class="history-title" id="historyTitle" data-i18n="about.historyTitle">
           Simplificamos tu mundo financiero. Descubre soluciones de crédito, recaudo y pagos ágiles, seguras y sin fricciones.
         </h1>
-        <p class="history-description">
+        <p class="history-description" data-i18n="about.historyDesc">
           Con más de 20 años de experiencia desarrollando tecnología, en 2019 creamos 101 Fintech para derrumbar las barreras del sistema tradicional. Diseñamos soluciones financieras innovadoras y sostenibles a través de alternativas de crédito no bancario, pensadas a la medida de cada persona y comercio.
         </p>
 
@@ -218,10 +218,10 @@
          ========================================================================== -->
     <section class="endorsement-section" id="respaldo" aria-labelledby="endorsementTitle">
       <div class="endorsement-container">
-        <h2 class="endorsement-title" id="endorsementTitle">
+        <h2 class="endorsement-title" id="endorsementTitle" data-i18n="about.endorsementTitle">
           Ofrecemos un servicio ágil, seguro y confiable para que avances a tu ritmo.
         </h2>
-        <p class="endorsement-subtitle">
+        <p class="endorsement-subtitle" data-i18n="about.endorsementSubtitle">
           Con el respaldo del Banco Cooperativo Coopcentral, la franquicia VISA y nuestra autorización como agregadores de Credibanco.
         </p>
 
@@ -256,40 +256,40 @@
          ========================================================================== -->
     <section class="team-metrics-section" id="equipo" aria-labelledby="teamMetricsTitle">
       <div class="team-metrics-container">
-        <h2 class="team-metrics-title" id="teamMetricsTitle">
+        <h2 class="team-metrics-title" id="teamMetricsTitle" data-i18n="about.metricsTitle">
           Nacimos de la tecnología para democratizar el crédito.
         </h2>
 
         <!-- Fila de 3 tarjetas de métricas -->
-        <div class="metrics-row" role="list" aria-label="Cifras clave de 101 Fintech">
+        <div class="metrics-row" role="list" aria-label="Cifras clave de 101 Fintech" data-i18n-aria="about.metricsListAria">
           <div class="metric-card" role="listitem">
             <span class="metric-value">+3.6M</span>
-            <span class="metric-label">Clientes</span>
+            <span class="metric-label" data-i18n="about.metricClientsLabel">Clientes</span>
           </div>
           <div class="metric-card" role="listitem">
             <span class="metric-value">+55.000</span>
-            <span class="metric-label">Comercios</span>
+            <span class="metric-label" data-i18n="about.metricMerchantsLabel">Comercios</span>
           </div>
           <div class="metric-card" role="listitem">
             <span class="metric-value">+38M</span>
-            <span class="metric-label">Transacciones</span>
+            <span class="metric-label" data-i18n="about.metricTransactionsLabel">Transacciones</span>
           </div>
         </div>
 
         <!-- Título y párrafo introductorio del equipo -->
-        <h3 class="team-intro-title">Nuestro equipo</h3>
-        <p class="team-intro">
+        <h3 class="team-intro-title" data-i18n="about.teamIntroTitle">Nuestro equipo</h3>
+        <p class="team-intro" data-i18n="about.teamIntroDesc">
           Somos un equipo multidisciplinario que combina experiencia tecnológica, rigor financiero y cercanía para crear soluciones simples que impulsan a personas y comercios.
         </p>
 
         <!-- Selector horizontal de 6 integrantes -->
-        <div class="team-selector-grid" id="teamSelectorGrid" role="tablist" aria-label="Equipo directivo de 101 Fintech">
+        <div class="team-selector-grid" id="teamSelectorGrid" role="tablist" aria-label="Equipo directivo de 101 Fintech" data-i18n-aria="about.teamTablistAria">
           <button type="button" class="team-card is-active" data-member-index="0" role="tab" aria-selected="true" aria-controls="teamDetailPanel">
             <div class="team-card-photo-wrap">
               <img src="assets/img/img_mauricio.jpg" alt="Mauricio Villa Sierra" class="team-card-photo">
             </div>
             <span class="team-card-name">Mauricio<br>Villa Sierra</span>
-            <span class="team-card-role">CEO</span>
+            <span class="team-card-role" data-i18n="about.team0Role">CEO</span>
           </button>
 
           <button type="button" class="team-card" data-member-index="1" role="tab" aria-selected="false" aria-controls="teamDetailPanel">
@@ -297,7 +297,7 @@
               <img src="assets/img/EMPLEADO_5.jpg" alt="Carolina Mejía" class="team-card-photo" loading="lazy">
             </div>
             <span class="team-card-name">Carolina<br>Mejía</span>
-            <span class="team-card-role">Directora de Operaciones (COO)</span>
+            <span class="team-card-role" data-i18n="about.team1Role">Directora de Operaciones (COO)</span>
           </button>
 
           <button type="button" class="team-card" data-member-index="2" role="tab" aria-selected="false" aria-controls="teamDetailPanel">
@@ -305,7 +305,7 @@
               <img src="assets/img/EMPLEADO_6.jpg" alt="Natalia Alzate" class="team-card-photo" loading="lazy">
             </div>
             <span class="team-card-name">Natalia<br>Alzate</span>
-            <span class="team-card-role">Directora Comercial</span>
+            <span class="team-card-role" data-i18n="about.team2Role">Directora Comercial</span>
           </button>
 
           <button type="button" class="team-card" data-member-index="3" role="tab" aria-selected="false" aria-controls="teamDetailPanel">
@@ -313,7 +313,7 @@
               <img src="assets/img/EMPLEADO_4.jpg" alt="Daniel Restrepo" class="team-card-photo" loading="lazy">
             </div>
             <span class="team-card-name">Daniel<br>Restrepo</span>
-            <span class="team-card-role">Director de Tecnología (CTO)</span>
+            <span class="team-card-role" data-i18n="about.team3Role">Director de Tecnología (CTO)</span>
           </button>
 
           <button type="button" class="team-card" data-member-index="4" role="tab" aria-selected="false" aria-controls="teamDetailPanel">
@@ -321,7 +321,7 @@
               <img src="assets/img/EMPLEADO_2.jpg" alt="Valentina Ríos" class="team-card-photo" loading="lazy">
             </div>
             <span class="team-card-name">Valentina<br>Ríos</span>
-            <span class="team-card-role">Directora Financiera y de Riesgo</span>
+            <span class="team-card-role" data-i18n="about.team4Role">Directora Financiera y de Riesgo</span>
           </button>
 
           <button type="button" class="team-card" data-member-index="5" role="tab" aria-selected="false" aria-controls="teamDetailPanel">
@@ -329,7 +329,7 @@
               <img src="assets/img/EMPLEADO_3.jpg" alt="Andrés Ospina" class="team-card-photo" loading="lazy">
             </div>
             <span class="team-card-name">Andrés<br>Ospina</span>
-            <span class="team-card-role">Director de Producto y Experiencia</span>
+            <span class="team-card-role" data-i18n="about.team5Role">Director de Producto y Experiencia</span>
           </button>
         </div>
 
@@ -347,12 +347,12 @@
           </div>
           <div class="team-detail-content">
             <h3 class="team-detail-name" id="teamDetailName">Mauricio Villa Sierra</h3>
-            <p class="team-detail-role" id="teamDetailRole">CEO</p>
-            <p class="team-detail-bio" id="teamDetailBio">
+            <p class="team-detail-role" id="teamDetailRole" data-i18n="about.team0Role">CEO</p>
+            <p class="team-detail-bio" id="teamDetailBio" data-i18n="about.team0Bio">
               Ingeniero de sistemas y fundador de 101 Fintech, con 25 años de experiencia en tecnología y finanzas. Lidera la visión de una entidad ágil, cercana, innovadora y al alcance de todos los colombianos.
             </p>
             <div class="team-detail-quote-wrap">
-              <p class="team-detail-quote" id="teamDetailQuote">
+              <p class="team-detail-quote" id="teamDetailQuote" data-i18n="about.team0Quote">
                 Creemos en el poder de la tecnología para transformar vidas.
               </p>
             </div>
@@ -366,7 +366,7 @@
          ========================================================================== -->
     <section class="dna-section" id="nuestro-adn" aria-labelledby="dnaTitle">
       <div class="dna-container">
-        <h2 class="dna-title" id="dnaTitle">Nuestro ADN: Pilares y Creencias</h2>
+        <h2 class="dna-title" id="dnaTitle" data-i18n="about.dnaTitle">Nuestro ADN: Pilares y Creencias</h2>
 
         <div class="dna-grid">
           <!-- Pilar 1 -->
@@ -374,7 +374,7 @@
             <div class="dna-icon-circle">
               <img src="assets/img/svg/ico_adn_transparentes.svg" alt="" class="dna-icon" width="34" height="34" loading="lazy" aria-hidden="true">
             </div>
-            <p class="dna-text">
+            <p class="dna-text" data-i18n-html="about.dna1Html">
               <strong class="dna-lead">Somos transparentes.</strong> Te hablamos en un idioma simple y sin complicaciones y sobre todo SIN letra pequeña para ser claros contigo.
             </p>
           </article>
@@ -384,7 +384,7 @@
             <div class="dna-icon-circle">
               <img src="assets/img/svg/ico_adn_tecnologia.svg" alt="" class="dna-icon" width="34" height="34" loading="lazy" aria-hidden="true">
             </div>
-            <p class="dna-text">
+            <p class="dna-text" data-i18n-html="about.dna2Html">
               <strong class="dna-lead">Somos tecnología.</strong> Revolucionamos la tecnología para que el dinero no te quite los pequeños momentos y placeres de la vida.
             </p>
           </article>
@@ -394,7 +394,7 @@
             <div class="dna-icon-circle">
               <img src="assets/img/svg/ico_adn_creadores.svg" alt="" class="dna-icon" width="34" height="34" loading="lazy" aria-hidden="true">
             </div>
-            <p class="dna-text">
+            <p class="dna-text" data-i18n-html="about.dna3Html">
               <strong class="dna-lead">Somos creadores de realidades.</strong> Personas con un mismo propósito Co-crear un futuro juntos.
             </p>
           </article>
@@ -416,14 +416,14 @@
       </div>
       <div class="mission-vision-content">
         <div class="mission-vision-block">
-          <h3 class="mission-vision-heading">Misión</h3>
-          <p class="mission-vision-text">
+          <h3 class="mission-vision-heading" data-i18n="about.missionTitle">Misión</h3>
+          <p class="mission-vision-text" data-i18n="about.missionText">
             Facilitar el acceso a servicios financieros de manera ágil, transparente y segura a través de la tecnología, impulsando el progreso de las personas y el desarrollo económico de Colombia.
           </p>
         </div>
         <div class="mission-vision-block">
-          <h3 class="mission-vision-heading">Visión 2028</h3>
-          <p class="mission-vision-text">
+          <h3 class="mission-vision-heading" data-i18n="about.visionTitle">Visión 2028</h3>
+          <p class="mission-vision-text" data-i18n="about.visionText">
             Para el año 2028, ser reconocidos a nivel nacional como una Compañía de Financiamiento sólida y consolidada, referente por nuestra excelencia en crédito, atención cercana y educación financiera.
           </p>
         </div>
@@ -435,32 +435,32 @@
          ========================================================================== -->
     <section class="values-section" id="valores" aria-labelledby="valuesTitle">
       <div class="values-container">
-        <h2 class="values-title" id="valuesTitle">Nuestros valores</h2>
+        <h2 class="values-title" id="valuesTitle" data-i18n="about.valuesTitle">Nuestros valores</h2>
 
         <div class="values-grid">
           <div class="value-item">
             <img src="assets/img/svg/ico_valor_innovacion.svg" alt="" class="value-icon" width="36" height="36" loading="lazy" aria-hidden="true">
-            <h3 class="value-name">Innovación</h3>
+            <h3 class="value-name" data-i18n="about.value1">Innovación</h3>
           </div>
 
           <div class="value-item">
             <img src="assets/img/svg/ico_valor_integridad.svg" alt="" class="value-icon" width="36" height="36" loading="lazy" aria-hidden="true">
-            <h3 class="value-name">Integridad</h3>
+            <h3 class="value-name" data-i18n="about.value2">Integridad</h3>
           </div>
 
           <div class="value-item">
             <img src="assets/img/svg/ico_valor_enfoque_cliente.svg" alt="" class="value-icon" width="36" height="36" loading="lazy" aria-hidden="true">
-            <h3 class="value-name">Enfoque en el cliente</h3>
+            <h3 class="value-name" data-i18n="about.value3">Enfoque en el cliente</h3>
           </div>
 
           <div class="value-item">
             <img src="assets/img/svg/ico_valor_respeto.svg" alt="" class="value-icon" width="36" height="36" loading="lazy" aria-hidden="true">
-            <h3 class="value-name">Respeto</h3>
+            <h3 class="value-name" data-i18n="about.value4">Respeto</h3>
           </div>
 
           <div class="value-item">
             <img src="assets/img/svg/ico_valor_compromiso.svg" alt="" class="value-icon" width="36" height="36" loading="lazy" aria-hidden="true">
-            <h3 class="value-name">Compromiso</h3>
+            <h3 class="value-name" data-i18n="about.value5">Compromiso</h3>
           </div>
         </div>
       </div>
@@ -474,9 +474,9 @@
 
         <!-- Bloque Encabezado (Centrado) -->
         <div class="contacto-header">
-          <span class="contacto-eyebrow">¿Quieres conocer más sobre nosotros o ser nuestro aliado?</span>
-          <h2 class="contacto-title">Hablemos</h2>
-          <p class="contacto-subtitle">Escríbenos y construyamos juntos nuevas oportunidades.</p>
+          <span class="contacto-eyebrow" data-i18n="about.contactEyebrow">¿Quieres conocer más sobre nosotros o ser nuestro aliado?</span>
+          <h2 class="contacto-title" data-i18n="about.contactTitle">Hablemos</h2>
+          <p class="contacto-subtitle" data-i18n="about.contactSubtitle">Escríbenos y construyamos juntos nuevas oportunidades.</p>
         </div>
 
         <!-- Fila de 4 Canales de Contacto (Grid con divisores verticales) -->
@@ -485,24 +485,24 @@
           <!-- Columna 1: Escríbenos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_escribenos.svg" alt="Escríbenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Escríbenos</h3>
-            <p class="contacto-card-text">Envíanos un correo a:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.emailTitle">Escríbenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.emailText">Envíanos un correo a:</p>
             <a href="mailto:atencionalcliente@101fintech.com" class="contacto-card-link">atencionalcliente@101fintech.com</a>
           </div>
 
           <!-- Columna 2: Chatea -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_chatea.svg" alt="Chatea" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Chatea</h3>
-            <p class="contacto-card-text">Escríbenos por WhatsApp:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.chatTitle">Chatea</h3>
+            <p class="contacto-card-text" data-i18n="contact.chatText">Escríbenos por WhatsApp:</p>
             <a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="contacto-card-link">+57 301 776 7542</a>
           </div>
 
           <!-- Columna 3: Llámanos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_llamanos.svg" alt="Llámanos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Llámanos</h3>
-            <p class="contacto-card-text">Nuestras líneas de atención:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.callTitle">Llámanos</h3>
+            <p class="contacto-card-text" data-i18n="contact.callText">Nuestras líneas de atención:</p>
             <div class="contacto-card-phone-group">
               <a href="tel:+573017767542" class="contacto-card-link">+57 301 776 75 42</a>
               <span class="contacto-card-sep">/</span>
@@ -513,8 +513,8 @@
           <!-- Columna 4: Síguenos -->
           <div class="contacto-card">
             <img src="assets/img/svg/ico_siguenos.svg" alt="Síguenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Síguenos</h3>
-            <p class="contacto-card-text">Conéctate en nuestras redes:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.followTitle">Síguenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.followText">Conéctate en nuestras redes:</p>
             <div class="contacto-social-row">
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="Facebook">
                 <img src="assets/img/svg/ico_facebook_blue.svg" alt="Facebook" width="24" height="24" loading="lazy">
@@ -540,7 +540,7 @@
        ========================================================================== -->
   <aside class="floating-actions" aria-label="Acciones rápidas">
     <!-- Botón Scroll Up -->
-    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba" type="button">
+    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba" data-i18n-aria="widgets.scrollTopAria" type="button">
       <img src="assets/img/svg/ico_chevron_up.svg" alt="" width="22" height="22" aria-hidden="true">
     </button>
 
@@ -549,7 +549,8 @@
        target="_blank"
        rel="noopener noreferrer"
        class="btn-whatsapp"
-       aria-label="Chatear por WhatsApp">
+       aria-label="Chatear por WhatsApp"
+       data-i18n-aria="widgets.whatsappAria">
       <img src="assets/svg/btn_wp.svg" alt="WhatsApp 101 Fintech" width="60" height="60">
     </a>
   </aside>
@@ -572,13 +573,13 @@
 
         <!-- Columna 2 — Contáctenos -->
         <div class="footer-col footer-col-contact">
-          <h4 class="footer-col-title">Contáctenos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.contactTitle">Contáctenos</h4>
           <ul class="footer-links-list">
-            <li><span class="footer-static-text">Atención al cliente</span></li>
-            <li><a href="tel:6045606111" class="footer-link">Tel. (604) 5606111</a></li>
-            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="footer-link">Móvil +57 301 776 7542</a></li>
+            <li><span class="footer-static-text" data-i18n="footer.customerService">Atención al cliente</span></li>
+            <li><a href="tel:6045606111" class="footer-link" data-i18n="footer.phoneLabel">Tel. (604) 5606111</a></li>
+            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.mobileLabel">Móvil +57 301 776 7542</a></li>
             <li>
-              <span class="footer-schedule-text">
+              <span class="footer-schedule-text" data-i18n-html="footer.scheduleHtml">
                 Horario: Lunes a Viernes:<br>
                 8.00 a.m. a 5.30 p.m.
               </span>
@@ -587,7 +588,7 @@
 
           <!-- Sub-bloque "Síguenos" -->
           <div class="footer-follow-block">
-            <h5 class="footer-follow-title">Síguenos</h5>
+            <h5 class="footer-follow-title" data-i18n="footer.followTitle">Síguenos</h5>
             <div class="footer-social-row">
               <a href="https://facebook.com" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                 <img src="assets/img/svg/ico_facebook.svg" alt="Facebook" width="38" height="38" loading="lazy">
@@ -604,36 +605,36 @@
 
         <!-- Columna 3 — Empresa -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Empresa</h4>
+          <h4 class="footer-col-title" data-i18n="footer.companyTitle">Empresa</h4>
           <ul class="footer-links-list">
-            <li><a href="nosotros.html" class="footer-link">¿Quiénes somos?</a></li>
-            <li><a href="index.html#faq" class="footer-link">Preguntas frecuentes</a></li>
-            <li><a href="index.html#comercios" class="footer-link">Comercios</a></li>
+            <li><a href="nosotros.html" class="footer-link" data-i18n="footer.aboutUs">¿Quiénes somos?</a></li>
+            <li><a href="index.html#faq" class="footer-link" data-i18n="footer.faq">Preguntas frecuentes</a></li>
+            <li><a href="index.html#comercios" class="footer-link" data-i18n="footer.merchants">Comercios</a></li>
           </ul>
         </div>
 
         <!-- Columna 4 — Productos -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Productos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.productsTitle">Productos</h4>
           <ul class="footer-links-list">
-            <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
-            <li><a href="tramiapp.html" class="footer-link">TramiApp Global</a></li>
-            <li><a href="pasarela-de-pago.html" class="footer-link">Pasarela de pago</a></li>
+            <li><a href="tarjeta-credito.html" class="footer-link" data-i18n="footer.creditCard">Tarjeta de crédito</a></li>
+            <li><a href="tramiapp.html" class="footer-link" data-i18n="footer.tramiapp">TramiApp Global</a></li>
+            <li><a href="pasarela-de-pago.html" class="footer-link" data-i18n="footer.paymentGateway">Pasarela de pago</a></li>
           </ul>
         </div>
 
         <!-- Columna 5 — Transparencia -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Transparencia</h4>
+          <h4 class="footer-col-title" data-i18n="footer.transparencyTitle">Transparencia</h4>
           <ul class="footer-links-list">
-            <li><a href="#" class="footer-link">Política de datos Tarjeta de crédito</a></li>
-            <li><a href="#" class="footer-link">Política de datos Pasarela de pagos</a></li>
-            <li><a href="#" class="footer-link">Consultas y reclamos de datos</a></li>
-            <li><a href="#" class="footer-link">Condiciones de uso</a></li>
-            <li><a href="#" class="footer-link">Aviso de privacidad</a></li>
-            <li><a href="#" class="footer-link">Tarifas</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyCard">Política de datos Tarjeta de crédito</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyGateway">Política de datos Pasarela de pagos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataClaims">Consultas y reclamos de datos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.termsOfUse">Condiciones de uso</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.privacyNotice">Aviso de privacidad</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.rates">Tarifas</a></li>
             <li>
-              <a href="#" class="footer-link footer-link-sarlaft">
+              <a href="#" class="footer-link footer-link-sarlaft" data-i18n-html="footer.sarlaftHtml">
                 Política SARLAFT<br>
                 <span class="footer-sarlaft-date">(Fecha de Publicación: 14/07/2026)</span>
               </a>
@@ -645,7 +646,7 @@
 
       <!-- Bloque Intermedio (Descarga de App — Centrado) -->
       <div class="footer-app-block">
-        <h4 class="footer-app-title">Descarga la app</h4>
+        <h4 class="footer-app-title" data-i18n="footer.downloadApp">Descarga la app</h4>
         <div class="footer-app-badges">
           <a href="#" class="footer-app-badge-link" aria-label="Descargar en Google Play">
             <img src="assets/img/svg/lgo_google_play.svg" alt="Disponible en Google Play" class="footer-app-badge-img" height="44" loading="lazy">
@@ -659,7 +660,7 @@
       <!-- Línea Divisoria y Copyright -->
       <hr class="footer-divider">
       <div class="footer-bottom-bar">
-        <p class="footer-copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
+        <p class="footer-copyright" data-i18n="footer.copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
       </div>
 
     </div>
@@ -667,16 +668,16 @@
 
   <!-- 1. BOTÓN PERMANENTE: PAGA TU TARJETA -->
   <a href="https://sucursal.101fintech.com/" class="btn-lateral-pago" target="_blank"
-     rel="noopener noreferrer" aria-label="Paga tu Tarjeta">
+     rel="noopener noreferrer" aria-label="Paga tu Tarjeta" data-i18n-aria="widgets.payCardAria">
       <img src="./assets/img/svg/icon_pagar-01.svg" alt="" class="icon-pago" aria-hidden="true">
-      <span class="texto-pago">Paga tu Tarjeta</span>
+      <span class="texto-pago" data-i18n="widgets.payCard">Paga tu Tarjeta</span>
   </a>
 
   <!-- 2. BOTÓN SCROLL: PIDE AQUÍ TU TARJETA -->
   <a href="pide-tu-tarjeta.html" id="btnSolicitarTarjeta" class="btn-lateral-solicitar"
-     aria-label="Pide aquí tu Tarjeta">
+     aria-label="Pide aquí tu Tarjeta" data-i18n-aria="widgets.requestCardAria">
       <img src="./assets/img/svg/icon_pagar-tc.svg" alt="" class="icon-tarjeta" aria-hidden="true">
-      <span class="texto-tarjeta">
+      <span class="texto-tarjeta" data-i18n-html="widgets.requestCardHtml">
           Pide aquí<br>tu Tarjeta
       </span>
   </a>
@@ -685,20 +686,20 @@
   <div id="modalApp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-outer-frame">
           <div class="modal-inner-card">
-              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
+              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana" data-i18n-aria="modalApp.closeAria">
                   <img src="./assets/img/svg/icon_close.svg" alt="" aria-hidden="true">
               </button>
               <div class="modal-col-media">
                   <img src="./assets/img/movil_descarga_app_con_sombra_02.png" alt="101 Fintech App" class="modal-phone-img">
               </div>
               <div class="modal-col-info">
-                  <span class="modal-tagline">App oficial disponible para iOS y Android.</span>
-                  <h2 id="modalTitle" class="modal-heading">Tu plata a un toque</h2>
-                  <p class="modal-description">
+                  <span class="modal-tagline" data-i18n="modalApp.tagline">App oficial disponible para iOS y Android.</span>
+                  <h2 id="modalTitle" class="modal-heading" data-i18n="modalApp.heading">Tu plata a un toque</h2>
+                  <p class="modal-description" data-i18n="modalApp.description">
                       Acceso rápido, seguro y con la tranquilidad de tener tu dinero siempre disponible.
                   </p>
                   <div class="modal-actions">
-                      <p class="modal-cta-title">Descárgala ahora</p>
+                      <p class="modal-cta-title" data-i18n="modalApp.ctaTitle">Descárgala ahora</p>
                       <div class="modal-store-badges">
                           <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="store-link">
                               <img src="./assets/img/btn_google_play.png" alt="Disponible en Google Play" class="badge-img">
@@ -714,6 +715,7 @@
   </div>
 
   <!-- Scripts JavaScript -->
+  <script src="./js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="js/nosotros.js" defer></script>
   <script src="./js/control_btn_pide_tarjeta.js" defer></script>

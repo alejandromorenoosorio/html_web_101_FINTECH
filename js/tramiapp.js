@@ -52,14 +52,17 @@
       });
     });
 
-    window.addEventListener('resize', function () {
+    function refreshOpenFaqHeight() {
       const openFaq = faqSection.querySelector('.faq-item.is-open');
       if (!openFaq) return;
       const answer = openFaq.querySelector('.faq-answer');
       if (answer) {
         answer.style.maxHeight = (answer.scrollHeight + 24) + 'px';
       }
-    });
+    }
+
+    window.addEventListener('resize', refreshOpenFaqHeight);
+    window.addEventListener('languageChanged', refreshOpenFaqHeight);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

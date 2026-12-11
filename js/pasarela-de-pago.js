@@ -6,36 +6,62 @@
 (function () {
   'use strict';
 
+  function tr(key, fallback) {
+    if (window.i18n && typeof window.i18n.t === 'function') {
+      const val = window.i18n.t(key);
+      if (val !== key) return val;
+    }
+    return fallback;
+  }
+
   const PLANES_DATA = {
     tarjetas: {
       tabId: 'tabTarjetas',
+      noteKey: 'paymentGateway.tarjetasNote',
       note: 'Visa y MasterCard (Sujeto al monto).',
       agregador: {
+        rateValueKey: 'paymentGateway.tarjetasAggRateValue',
         rateValue: 'Comisión Base',
+        rateLabelKey: 'paymentGateway.tarjetasAggRateLabel',
         rateLabel: '',
+        descKey: 'paymentGateway.tarjetasAggDesc',
         desc: 'Recaudo centralizado. El dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación.',
+        ctaKey: 'paymentGateway.tarjetasAggCta',
         cta: 'Elegir plan Agregador'
       },
       gateway: {
+        rateValueKey: 'paymentGateway.tarjetasGwRateValue',
         rateValue: 'Base + 0,3%',
+        rateLabelKey: 'paymentGateway.tarjetasGwRateLabel',
         rateLabel: 'Comisión',
+        descKey: 'paymentGateway.tarjetasGwDesc',
         desc: 'Liquidez inmediata. Recibe el dinero de tus ventas con tarjetas de forma instantánea.',
+        ctaKey: 'paymentGateway.tarjetasGwCta',
         cta: 'Elegir plan Gateway'
       }
     },
     pse: {
       tabId: 'tabPse',
+      noteKey: 'paymentGateway.pseNote',
       note: 'Pagos directos desde cuentas bancarias vía PSE (Sujeto al monto).',
       agregador: {
+        rateValueKey: 'paymentGateway.pseAggRateValue',
         rateValue: 'Tarifa Base',
+        rateLabelKey: 'paymentGateway.pseAggRateLabel',
         rateLabel: 'Por transacción aprobada',
+        descKey: 'paymentGateway.pseAggDesc',
         desc: 'Recaudo centralizado por PSE. El dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación.',
+        ctaKey: 'paymentGateway.pseAggCta',
         cta: 'Elegir plan Agregador'
       },
       gateway: {
+        rateValueKey: 'paymentGateway.pseGwRateValue',
         rateValue: 'Base + 0,3%',
+        rateLabelKey: 'paymentGateway.pseGwRateLabel',
         rateLabel: 'Por transacción aprobada',
+        descKey: 'paymentGateway.pseGwDesc',
         desc: 'Liquidez inmediata. Recibe el dinero de tus ventas por PSE directamente en tu cuenta.',
+        ctaKey: 'paymentGateway.pseGwCta',
         cta: 'Elegir plan Gateway'
       }
     }
@@ -66,17 +92,17 @@
       const data = PLANES_DATA[key];
       if (!data) return;
 
-      noteEl.textContent = data.note;
+      noteEl.textContent = tr(data.noteKey, data.note);
 
-      if (agregadorRateValue) agregadorRateValue.textContent = data.agregador.rateValue;
-      if (agregadorRateLabel) agregadorRateLabel.textContent = data.agregador.rateLabel;
-      if (agregadorDesc) agregadorDesc.textContent = data.agregador.desc;
-      if (agregadorCtaText) agregadorCtaText.textContent = data.agregador.cta;
+      if (agregadorRateValue) agregadorRateValue.textContent = tr(data.agregador.rateValueKey, data.agregador.rateValue);
+      if (agregadorRateLabel) agregadorRateLabel.textContent = tr(data.agregador.rateLabelKey, data.agregador.rateLabel);
+      if (agregadorDesc) agregadorDesc.textContent = tr(data.agregador.descKey, data.agregador.desc);
+      if (agregadorCtaText) agregadorCtaText.textContent = tr(data.agregador.ctaKey, data.agregador.cta);
 
-      if (gatewayRateValue) gatewayRateValue.textContent = data.gateway.rateValue;
-      if (gatewayRateLabel) gatewayRateLabel.textContent = data.gateway.rateLabel;
-      if (gatewayDesc) gatewayDesc.textContent = data.gateway.desc;
-      if (gatewayCtaText) gatewayCtaText.textContent = data.gateway.cta;
+      if (gatewayRateValue) gatewayRateValue.textContent = tr(data.gateway.rateValueKey, data.gateway.rateValue);
+      if (gatewayRateLabel) gatewayRateLabel.textContent = tr(data.gateway.rateLabelKey, data.gateway.rateLabel);
+      if (gatewayDesc) gatewayDesc.textContent = tr(data.gateway.descKey, data.gateway.desc);
+      if (gatewayCtaText) gatewayCtaText.textContent = tr(data.gateway.ctaKey, data.gateway.cta);
 
       if (panel) {
         panel.setAttribute('aria-labelledby', data.tabId);
@@ -124,6 +150,12 @@
         targetBtn.focus();
         switchTab(targetBtn.getAttribute('data-plan-tab'));
       });
+    });
+
+    // Sincronizar los textos del plan activo al cargar y al cambiar de idioma sin perder el tab seleccionado
+    applyPlanData(activeKey);
+    window.addEventListener('languageChanged', function () {
+      applyPlanData(activeKey);
     });
   }
 
@@ -173,14 +205,17 @@
       });
     });
 
-    window.addEventListener('resize', function () {
+    function refreshOpenFaqHeight() {
       const openFaq = faqSection.querySelector('.faq-item.is-open');
       if (!openFaq) return;
       const answer = openFaq.querySelector('.faq-answer');
       if (answer) {
         answer.style.maxHeight = (answer.scrollHeight + 24) + 'px';
       }
-    });
+    }
+
+    window.addEventListener('resize', refreshOpenFaqHeight);
+    window.addEventListener('languageChanged', refreshOpenFaqHeight);
   }
 
   function initSubnavScrollSpy() {

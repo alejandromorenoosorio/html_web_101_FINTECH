@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pasarela de Pago 101 Fintech: Tu negocio abierto 24/7. Cobra en línea de forma ágil y segura con PSE, Visa, Mastercard y American Express.">
   <meta name="theme-color" content="#213B78">
-  <title>Pasarela de Pago | 101 Fintech - Cobra en línea 24/7</title>
+  <title data-i18n="pageTitle.paymentGateway">Pasarela de Pago | 101 Fintech - Cobra en línea 24/7</title>
 
   <!-- Google Fonts: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,18 +32,18 @@
       </a>
 
       <!-- Menú de Navegación Principal -->
-      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal" data-i18n-aria="nav.mainNavAria">
         <ul class="nav-list">
 
           <!-- Inicio -->
           <li class="nav-item">
-            <a href="index.html" class="nav-link">Inicio</a>
+            <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
           </li>
 
           <!-- Dropdown: Productos (Activo en esta página) -->
           <li class="nav-item has-dropdown">
             <button class="nav-link dropdown-trigger active" aria-expanded="false" aria-haspopup="true" type="button">
-              Productos <span class="dropdown-arrow">▾</span>
+              <span data-i18n="nav.products">Productos</span> <span class="dropdown-arrow">▾</span>
             </button>
             <div class="dropdown-menu dropdown-menu-products products-dropdown" role="menu">
 
@@ -53,8 +53,8 @@
                   <img src="./assets/img/svg/ico_tarjeta_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Tarjeta de Crédito 101</h4>
-                  <p>$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
+                  <h4 data-i18n="dropdown.cardTitle">Tarjeta de Crédito 101</h4>
+                  <p data-i18n="dropdown.cardDesc">$0 cuota de manejo de por vida, contactless y beneficios Visa.</p>
                 </div>
               </a>
 
@@ -64,8 +64,8 @@
                   <img src="./assets/img/svg/ico_pasarela_pago.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Pasarela de Pago</h4>
-                  <p>Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
+                  <h4 data-i18n="dropdown.gatewayTitle">Pasarela de Pago</h4>
+                  <p data-i18n="dropdown.gatewayDesc">Cobra en línea 24/7 con PSE y tarjetas de forma ágil y segura.</p>
                 </div>
               </a>
 
@@ -75,8 +75,8 @@
                   <img src="./assets/img/svg/ico_tramiApp.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>TramiApp Global</h4>
-                  <p>Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
+                  <h4 data-i18n="dropdown.tramiappTitle">TramiApp Global</h4>
+                  <p data-i18n="dropdown.tramiappDesc">Convierte tu comercio en punto de recaudo de impuestos, multas y servicios.</p>
                 </div>
               </a>
 
@@ -86,8 +86,8 @@
                   <img src="./assets/img/svg/ico_credito.svg" alt="" width="34" height="34" aria-hidden="true">
                 </div>
                 <div class="product-info">
-                  <h4>Simulador de Tarjeta</h4>
-                  <p>Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
+                  <h4 data-i18n="dropdown.simulatorTitle">Simulador de Tarjeta</h4>
+                  <p data-i18n="dropdown.simulatorDesc">Calcula tus cuotas para compras o avances con tarjeta, sin cobros ocultos.</p>
                 </div>
               </a>
             </div>
@@ -95,22 +95,22 @@
 
           <!-- Nosotros -->
           <li class="nav-item">
-            <a href="nosotros.html" class="nav-link">Nosotros</a>
+            <a href="nosotros.html" class="nav-link" data-i18n="nav.about">Nosotros</a>
           </li>
 
           <!-- Cultura Fintech -->
           <li class="nav-item">
-            <a href="cultura-fintech.html" class="nav-link">Cultura Fintech</a>
+            <a href="cultura-fintech.html" class="nav-link" data-i18n="nav.culture">Cultura Fintech</a>
           </li>
 
           <!-- Contáctenos -->
           <li class="nav-item">
-            <a href="#contacto" class="nav-link">Contáctenos</a>
+            <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contáctenos</a>
           </li>
 
           <!-- Simula tu cuota -->
           <li class="nav-item">
-            <a href="index.html#simulador" class="nav-link">Simula tu cuota</a>
+            <a href="index.html#simulador" class="nav-link" data-i18n="nav.simulate">Simula tu cuota</a>
           </li>
 
         </ul>
@@ -121,39 +121,39 @@
           <!-- Botón CTA: Pide tu tarjeta 101 -->
           <a href="pide-tu-tarjeta.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-card-order">
             <img class="card-icon-svg" src="./assets/img/svg/ico_card_nav.svg" alt="" width="22" height="16" aria-hidden="true">
-            <span>Pide tu tarjeta 101</span>
+            <span data-i18n="nav.orderCard">Pide tu tarjeta 101</span>
           </a>
 
           <!-- Dropdown: Ingresar -->
           <div class="dropdown-wrapper has-dropdown">
             <button class="btn btn-outline btn-login dropdown-trigger" aria-expanded="false" aria-haspopup="true" type="button">
               <img src="assets/svg/ico_user.svg" alt="Usuario" width="18" height="20">
-              <span>Ingresar</span>
+              <span data-i18n="nav.login">Ingresar</span>
             </button>
             <div class="dropdown-menu dropdown-menu-login" role="menu">
               <a href="#portal-personas" class="login-item" role="menuitem">
                 <div class="login-item-icon">👤</div>
                 <div class="login-item-text">
-                  <h4>Portal Personas</h4>
-                  <p>Gestiona tu tarjeta y créditos</p>
+                  <h4 data-i18n="dropdown.personalPortalTitle">Portal Personas</h4>
+                  <p data-i18n="dropdown.personalPortalDesc">Gestiona tu tarjeta y créditos</p>
                 </div>
               </a>
               <a href="#portal-empresas" class="login-item" role="menuitem">
                 <div class="login-item-icon">🏢</div>
                 <div class="login-item-text">
-                  <h4>Portal Empresas</h4>
-                  <p>Nómina y transferencias corporativas</p>
+                  <h4 data-i18n="dropdown.businessPortalTitle">Portal Empresas</h4>
+                  <p data-i18n="dropdown.businessPortalDesc">Nómina y transferencias corporativas</p>
                 </div>
               </a>
               <div class="login-register-prompt">
-                ¿No eres cliente? <a href="pide-tu-tarjeta.html">Regístrate</a>
+                <span data-i18n="dropdown.notClientPrefix">¿No eres cliente?</span> <a href="pide-tu-tarjeta.html" data-i18n="dropdown.registerLink">Regístrate</a>
               </div>
             </div>
           </div>
 
           <!-- Selector de Idioma -->
           <div class="lang-selector has-dropdown" id="langSelector">
-            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" aria-expanded="false" type="button">
+            <button class="lang-btn dropdown-trigger" aria-label="Cambiar idioma" data-i18n-aria="nav.changeLangAria" aria-expanded="false" type="button">
               <img src="./assets/img/svg/icon_bandera_col.svg" alt="Colombia" class="lang-flag current-flag" width="26" height="26">
               <span class="current-lang-code">ES</span>
               <span class="lang-arrow" aria-hidden="true">
@@ -177,7 +177,7 @@
       </nav>
 
       <!-- Botón de Menú Hamburguesa para Móvil -->
-      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" type="button">
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú de navegación" data-i18n-aria="nav.openMenuAria" aria-expanded="false" type="button">
         <span></span>
         <span></span>
         <span></span>
@@ -189,18 +189,18 @@
   <!-- ==========================================================================
        BARRA DE SUB-NAVEGACIÓN INTERNA (SUB-NAV STICKY DE ANCLAJE)
        ========================================================================== -->
-  <nav class="subnav-pasarela" id="subnavPasarela" aria-label="Navegación interna de la pasarela de pago">
+  <nav class="subnav-pasarela" id="subnavPasarela" aria-label="Navegación interna de la pasarela de pago" data-i18n-aria="paymentGateway.subnavAria">
     <div class="subnav-container">
       <a href="#beneficios" class="subnav-link">
-        <span>Beneficios</span>
+        <span data-i18n="paymentGateway.subnavBenefits">Beneficios</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="#tarifas" class="subnav-link">
-        <span>Tarifas</span>
+        <span data-i18n="paymentGateway.subnavRates">Tarifas</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
       <a href="#soluciones" class="subnav-link">
-        <span>Soluciones</span>
+        <span data-i18n="paymentGateway.subnavSolutions">Soluciones</span>
         <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="10" height="10" class="subnav-chevron" aria-hidden="true">
       </a>
     </div>
@@ -216,17 +216,17 @@
 
         <!-- Columna Izquierda -->
         <div class="pasarela-hero-content">
-          <h1 class="pasarela-hero-title" id="pasarelaHeroTitle">
+          <h1 class="pasarela-hero-title" id="pasarelaHeroTitle" data-i18n-html="paymentGateway.heroTitleHtml">
             Pasarela de Pago<br>101 Fintech
           </h1>
-          <p class="pasarela-hero-subtitle">
+          <p class="pasarela-hero-subtitle" data-i18n="paymentGateway.heroSubtitle">
             Tu negocio abierto 24/7. Cobra en línea de forma ágil y segura.
           </p>
-          <p class="pasarela-hero-desc">
+          <p class="pasarela-hero-desc" data-i18n="paymentGateway.heroDesc">
             Conecta los principales medios de pago en minutos y monitorea cada transacción en tiempo real.
           </p>
           <a href="#tarifas" class="btn-hero-pasarela">
-            <span>Quiero integrar la pasarela</span>
+            <span data-i18n="paymentGateway.heroCta">Quiero integrar la pasarela</span>
             <img src="./assets/img/svg/icon_chevron_right.svg" alt="" aria-hidden="true" class="btn-hero-chevron" width="12" height="12">
           </a>
         </div>
@@ -251,10 +251,10 @@
     <section class="payment-methods-section" id="medios-de-pago" aria-labelledby="paymentMethodsTitle">
       <div class="payment-methods-container">
 
-        <h2 class="payment-methods-title" id="paymentMethodsTitle">
+        <h2 class="payment-methods-title" id="paymentMethodsTitle" data-i18n="paymentGateway.methodsTitle">
           Conecta tus medios de pago
         </h2>
-        <p class="payment-methods-subtitle">
+        <p class="payment-methods-subtitle" data-i18n="paymentGateway.methodsSubtitle">
           Acepta pagos con las opciones que tus clientes ya conocen
         </p>
 
@@ -275,7 +275,7 @@
 
         <p class="payment-highlight-note">
           <img src="./assets/img/svg/icon_check_circle_teal.svg" alt="" aria-hidden="true" class="payment-highlight-icon" width="24" height="24">
-          <span>Una sola integración. <strong class="text-teal">Múltiples formas de pago.</strong></span>
+          <span data-i18n-html="paymentGateway.methodsHighlightHtml">Una sola integración. <strong class="text-teal">Múltiples formas de pago.</strong></span>
         </p>
 
       </div>
@@ -286,8 +286,8 @@
          ========================================================================== -->
     <section class="pasarela-beneficios" id="beneficios" aria-labelledby="beneficiosTitle">
       <header class="beneficios-header">
-        <span class="beneficios-eyebrow">Beneficios</span>
-        <h2 class="beneficios-title" id="beneficiosTitle">
+        <span class="beneficios-eyebrow" data-i18n="paymentGateway.benefitsEyebrow">Beneficios</span>
+        <h2 class="beneficios-title" id="beneficiosTitle" data-i18n-html="paymentGateway.benefitsTitleHtml">
           Vende y cobra por internet<br><span class="titulo-light">con tranquilidad, de forma ágil y segura.</span>
         </h2>
       </header>
@@ -296,30 +296,30 @@
 
         <!-- Tarjeta 1 -->
         <article class="beneficio-card">
-          <h3>Protección<br>Total</h3>
-          <p class="beneficio-sub">Transacciones 100% blindadas.</p>
-          <p>Cumplimos con los más estrictos estándares de seguridad para proteger los datos financieros en cada compra.</p>
+          <h3 data-i18n-html="paymentGateway.ben1TitleHtml">Protección<br>Total</h3>
+          <p class="beneficio-sub" data-i18n="paymentGateway.ben1Sub">Transacciones 100% blindadas.</p>
+          <p data-i18n="paymentGateway.ben1Desc">Cumplimos con los más estrictos estándares de seguridad para proteger los datos financieros en cada compra.</p>
         </article>
 
         <!-- Tarjeta 2 -->
         <article class="beneficio-card">
-          <h3>Liquidez<br>Inmediata</h3>
-          <p class="beneficio-sub">Optimiza el flujo de caja de tu empresa.</p>
-          <p>Disfruta de abonos diarios directamente a tu cuenta bancaria registrada.</p>
+          <h3 data-i18n-html="paymentGateway.ben2TitleHtml">Liquidez<br>Inmediata</h3>
+          <p class="beneficio-sub" data-i18n="paymentGateway.ben2Sub">Optimiza el flujo de caja de tu empresa.</p>
+          <p data-i18n="paymentGateway.ben2Desc">Disfruta de abonos diarios directamente a tu cuenta bancaria registrada.</p>
         </article>
 
         <!-- Tarjeta 3 -->
         <article class="beneficio-card">
-          <h3>Pagos a la<br>Medida</h3>
-          <p class="beneficio-sub">Facilítale la vida a tus clientes.</p>
-          <p>Integra pagos vía PSE y las principales franquicias internacionales (Visa, Mastercard, American Express).</p>
+          <h3 data-i18n-html="paymentGateway.ben3TitleHtml">Pagos a la<br>Medida</h3>
+          <p class="beneficio-sub" data-i18n="paymentGateway.ben3Sub">Facilítale la vida a tus clientes.</p>
+          <p data-i18n="paymentGateway.ben3Desc">Integra pagos vía PSE y las principales franquicias internacionales (Visa, Mastercard, American Express).</p>
         </article>
 
         <!-- Tarjeta 4 -->
         <article class="beneficio-card">
-          <h3>Analítica<br>Inteligente</h3>
-          <p class="beneficio-sub">Toma decisiones basadas en datos.</p>
-          <p>Monitorea tus transacciones en tiempo real y analiza el comportamiento de compra de tus clientes.</p>
+          <h3 data-i18n-html="paymentGateway.ben4TitleHtml">Analítica<br>Inteligente</h3>
+          <p class="beneficio-sub" data-i18n="paymentGateway.ben4Sub">Toma decisiones basadas en datos.</p>
+          <p data-i18n="paymentGateway.ben4Desc">Monitorea tus transacciones en tiempo real y analiza el comportamiento de compra de tus clientes.</p>
         </article>
 
       </div>
@@ -333,8 +333,8 @@
         <div class="pillar-item" role="listitem">
           <img src="./assets/img/svg/ico_seguro.svg" alt="" aria-hidden="true" class="pillar-icon" width="44" height="44" loading="lazy">
           <div class="pillar-content">
-            <h4>Seguro</h4>
-            <p>Protegemos cada transacción.</p>
+            <h4 data-i18n="paymentGateway.pillar1Title">Seguro</h4>
+            <p data-i18n="paymentGateway.pillar1Desc">Protegemos cada transacción.</p>
           </div>
         </div>
 
@@ -342,8 +342,8 @@
         <div class="pillar-item" role="listitem">
           <img src="./assets/img/svg/ico_facil.svg" alt="" aria-hidden="true" class="pillar-icon" width="44" height="44" loading="lazy">
           <div class="pillar-content">
-            <h4>Fácil</h4>
-            <p>Integración rápida y sencilla.</p>
+            <h4 data-i18n="paymentGateway.pillar2Title">Fácil</h4>
+            <p data-i18n="paymentGateway.pillar2Desc">Integración rápida y sencilla.</p>
           </div>
         </div>
 
@@ -351,8 +351,8 @@
         <div class="pillar-item" role="listitem">
           <img src="./assets/img/svg/ico_rapido.svg" alt="" aria-hidden="true" class="pillar-icon" width="44" height="44" loading="lazy">
           <div class="pillar-content">
-            <h4>Rápido</h4>
-            <p>Liquidez en el menor tiempo posible.</p>
+            <h4 data-i18n="paymentGateway.pillar3Title">Rápido</h4>
+            <p data-i18n="paymentGateway.pillar3Desc">Liquidez en el menor tiempo posible.</p>
           </div>
         </div>
 
@@ -360,14 +360,14 @@
         <div class="pillar-item" role="listitem">
           <img src="./assets/img/svg/ico_24_7.svg" alt="" aria-hidden="true" class="pillar-icon" width="44" height="44" loading="lazy">
           <div class="pillar-content">
-            <h4>24/7</h4>
-            <p>Disponible siempre que lo necesites.</p>
+            <h4 data-i18n="paymentGateway.pillar4Title">24/7</h4>
+            <p data-i18n="paymentGateway.pillar4Desc">Disponible siempre que lo necesites.</p>
           </div>
         </div>
 
       </div>
 
-      <p class="beneficios-cta-line">
+      <p class="beneficios-cta-line" data-i18n-html="paymentGateway.benefitsCtaLineHtml">
         ¿Tienes dudas? <a href="#contacto" class="link-teal">Contáctanos</a> y un asesor te ayudará a elegir la mejor opción para tu negocio.
       </p>
     </div>
@@ -383,25 +383,25 @@
 
           <!-- Columna Izquierda -->
           <div class="tarifas-intro-content">
-            <h2 class="tarifas-title" id="tarifasTitle">
+            <h2 class="tarifas-title" id="tarifasTitle" data-i18n-html="paymentGateway.ratesTitleHtml">
               Planes y tarifas<br>a tu medida
             </h2>
-            <p class="tarifas-subtitle">
+            <p class="tarifas-subtitle" data-i18n="paymentGateway.ratesSubtitle">
               Recibe pagos con PSE y tarjetas Visa y Mastercard en tus ventas físicas o digitales, con tarifas transparentes y sin costos ocultos.
             </p>
 
             <ul class="tarifas-checks-list">
               <li>
                 <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="20" height="20" aria-hidden="true" class="tarifas-check-icon">
-                <span><strong>Sin mensualidades:</strong> Paga únicamente por cada transacción exitosa.</span>
+                <span data-i18n-html="paymentGateway.ratesCheck1Html"><strong>Sin mensualidades:</strong> Paga únicamente por cada transacción exitosa.</span>
               </li>
               <li>
                 <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="20" height="20" aria-hidden="true" class="tarifas-check-icon">
-                <span><strong>Activación ágil:</strong> Empieza a recaudar sin trámites largos ni papeleo.</span>
+                <span data-i18n-html="paymentGateway.ratesCheck2Html"><strong>Activación ágil:</strong> Empieza a recaudar sin trámites largos ni papeleo.</span>
               </li>
               <li>
                 <img src="./assets/img/svg/icon_check_outline_teal.svg" alt="" width="20" height="20" aria-hidden="true" class="tarifas-check-icon">
-                <span><strong>Control total:</strong> Consulta tus ventas y movimientos en tiempo real.</span>
+                <span data-i18n-html="paymentGateway.ratesCheck3Html"><strong>Control total:</strong> Consulta tus ventas y movimientos en tiempo real.</span>
               </li>
             </ul>
 
@@ -413,11 +413,11 @@
               <div class="tarifas-methods-divider" aria-hidden="true"></div>
               <div class="tarifas-method-item">
                 <img src="./assets/img/svg/icon_credit_card_white.svg" alt="Tarjetas de crédito" height="52" class="tarifas-method-icon" loading="lazy">
-                <span class="tarifas-method-label">Tarjetas<br>de crédito</span>
+                <span class="tarifas-method-label" data-i18n-html="paymentGateway.ratesMethodCardsHtml">Tarjetas<br>de crédito</span>
               </div>
             </div>
 
-            <p class="tarifas-bridge-text">
+            <p class="tarifas-bridge-text" data-i18n="paymentGateway.ratesBridge">
               Selecciona el medio de pago y elige el modelo que mejor se adapte a tu flujo de caja.
             </p>
           </div>
@@ -436,7 +436,7 @@
 
         <!-- Selector Interactivo tipo Píldora -->
         <div class="tarifas-toggle-wrapper">
-          <div class="tarifas-toggle" role="tablist" aria-label="Seleccionar medio de pago">
+          <div class="tarifas-toggle" role="tablist" aria-label="Seleccionar medio de pago" data-i18n-aria="paymentGateway.toggleAria">
             <button
               type="button"
               class="toggle-btn is-active"
@@ -445,6 +445,7 @@
               aria-selected="true"
               aria-controls="tarifasPanel"
               data-plan-tab="tarjetas"
+              data-i18n="paymentGateway.tabCards"
             >
               Tarjetas de Crédito
             </button>
@@ -456,6 +457,7 @@
               aria-selected="false"
               aria-controls="tarifasPanel"
               data-plan-tab="pse"
+              data-i18n="paymentGateway.tabPse"
             >
               Recaudo por PSE
             </button>
@@ -474,13 +476,13 @@
             <article class="plan-card">
               <div class="plan-card-body">
                 <div class="plan-card-header">
-                  <h3>Plan Agregador</h3>
+                  <h3 data-i18n="paymentGateway.planAggregatorTitle">Plan Agregador</h3>
                 </div>
                 <div class="plan-rate-block">
                   <span id="agregadorRateValue" class="plan-rate-value">Comisión Base</span>
                   <span id="agregadorRateLabel" class="plan-rate-label"></span>
                 </div>
-                <h4 class="plan-how-title">¿Cómo funciona?</h4>
+                <h4 class="plan-how-title" data-i18n="paymentGateway.planHowTitle">¿Cómo funciona?</h4>
                 <p id="agregadorDesc" class="plan-desc">
                   Recaudo centralizado. El dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación.
                 </p>
@@ -495,14 +497,14 @@
             <article class="plan-card plan-card--featured">
               <div class="plan-card-body">
                 <div class="plan-card-header">
-                  <h3>Plan Gateway</h3>
-                  <span class="plan-badge">Recomendado</span>
+                  <h3 data-i18n="paymentGateway.planGatewayTitle">Plan Gateway</h3>
+                  <span class="plan-badge" data-i18n="paymentGateway.planRecommended">Recomendado</span>
                 </div>
                 <div class="plan-rate-block">
                   <span id="gatewayRateValue" class="plan-rate-value">Base + 0,3%</span>
                   <span id="gatewayRateLabel" class="plan-rate-label">Comisión</span>
                 </div>
-                <h4 class="plan-how-title">¿Cómo funciona?</h4>
+                <h4 class="plan-how-title" data-i18n="paymentGateway.planHowTitle">¿Cómo funciona?</h4>
                 <p id="gatewayDesc" class="plan-desc">
                   Liquidez inmediata. Recibe el dinero de tus ventas con tarjetas de forma instantánea.
                 </p>
@@ -530,7 +532,7 @@
 
         <!-- Columna Derecha: Contenido y CTA -->
         <div class="soluciones-content">
-          <h2 class="soluciones-title" id="solucionesTitle">
+          <h2 class="soluciones-title" id="solucionesTitle" data-i18n-html="paymentGateway.solutionsTitleHtml">
             Soluciones tecnológicas<br>diseñadas para escalar<br>tu negocio.
           </h2>
 
@@ -542,8 +544,8 @@
                 <img src="./assets/img/svg/icon_sol_antifraude.svg" alt="" width="22" height="22" class="solucion-icon" loading="lazy">
               </div>
               <div class="solucion-text">
-                <h3>Seguridad Antifraude:</h3>
-                <p>Reduce el riesgo de fraude gracias a la conexión inmediata con entidades bancarias.</p>
+                <h3 data-i18n="paymentGateway.sol1Title">Seguridad Antifraude:</h3>
+                <p data-i18n="paymentGateway.sol1Desc">Reduce el riesgo de fraude gracias a la conexión inmediata con entidades bancarias.</p>
               </div>
             </li>
 
@@ -553,8 +555,8 @@
                 <img src="./assets/img/svg/icon_sol_conversion.svg" alt="" width="22" height="22" class="solucion-icon" loading="lazy">
               </div>
               <div class="solucion-text">
-                <h3>Mayor Conversión:</h3>
-                <p>Atrae nuevos segmentos y aumenta tus ventas al ofrecer múltiples opciones de pago.</p>
+                <h3 data-i18n="paymentGateway.sol2Title">Mayor Conversión:</h3>
+                <p data-i18n="paymentGateway.sol2Desc">Atrae nuevos segmentos y aumenta tus ventas al ofrecer múltiples opciones de pago.</p>
               </div>
             </li>
 
@@ -564,8 +566,8 @@
                 <img src="./assets/img/svg/icon_sol_agil.svg" alt="" width="22" height="22" class="solucion-icon" loading="lazy">
               </div>
               <div class="solucion-text">
-                <h3>Experiencia Ágil:</h3>
-                <p>Simplifica el proceso en línea para garantizar un pago rápido y sencillo.</p>
+                <h3 data-i18n="paymentGateway.sol3Title">Experiencia Ágil:</h3>
+                <p data-i18n="paymentGateway.sol3Desc">Simplifica el proceso en línea para garantizar un pago rápido y sencillo.</p>
               </div>
             </li>
 
@@ -575,15 +577,15 @@
                 <img src="./assets/img/svg/icon_sol_flexibilidad.svg" alt="" width="22" height="22" class="solucion-icon" loading="lazy">
               </div>
               <div class="solucion-text">
-                <h3>Flexibilidad Total:</h3>
-                <p>Permite a tus clientes completar sus transacciones desde cualquier lugar y en cualquier momento.</p>
+                <h3 data-i18n="paymentGateway.sol4Title">Flexibilidad Total:</h3>
+                <p data-i18n="paymentGateway.sol4Desc">Permite a tus clientes completar sus transacciones desde cualquier lugar y en cualquier momento.</p>
               </div>
             </li>
 
           </ul>
 
           <a href="#contacto" class="btn-soluciones-cta">
-            <span>Crea tu cuenta</span>
+            <span data-i18n="paymentGateway.solutionsCta">Crea tu cuenta</span>
             <img src="./assets/img/svg/icon_chevron_right.svg" alt="" width="11" height="11" aria-hidden="true" class="btn-soluciones-chevron">
           </a>
         </div>
@@ -599,8 +601,8 @@
 
         <!-- Columna Izquierda: Encabezado -->
         <div class="faq-header">
-          <span class="faq-eyebrow">Preguntas frecuentes</span>
-          <h2 class="faq-heading" id="faqHeading">
+          <span class="faq-eyebrow" data-i18n="paymentGateway.faqEyebrow">Preguntas frecuentes</span>
+          <h2 class="faq-heading" id="faqHeading" data-i18n-html="paymentGateway.faqHeadingHtml">
             Todo lo que necesitas saber para <strong>empezar a cobrar.</strong>
           </h2>
         </div>
@@ -613,12 +615,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer1" id="faqTrigger1">
               <span class="faq-question">
                 <span class="faq-num">1.</span>
-                <span>¿Qué medios de pago podré aceptar en mi sitio web?</span>
+                <span data-i18n="paymentGateway.faq1Q">¿Qué medios de pago podré aceptar en mi sitio web?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer1" role="region" aria-labelledby="faqTrigger1">
-              <p>Podrás recibir pagos a través de PSE y las principales franquicias de tarjetas de crédito y débito internacionales: Visa, Mastercard y American Express, todo desde una sola integración.</p>
+              <p data-i18n="paymentGateway.faq1A">Podrás recibir pagos a través de PSE y las principales franquicias de tarjetas de crédito y débito internacionales: Visa, Mastercard y American Express, todo desde una sola integración.</p>
             </div>
           </div>
 
@@ -627,12 +629,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer2" id="faqTrigger2">
               <span class="faq-question">
                 <span class="faq-num">2.</span>
-                <span>¿Cuánto tiempo tarda en reflejarse el dinero de mis ventas?</span>
+                <span data-i18n="paymentGateway.faq2Q">¿Cuánto tiempo tarda en reflejarse el dinero de mis ventas?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer2" role="region" aria-labelledby="faqTrigger2">
-              <p>Depende del plan que elijas. Con el Plan Agregador el dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación; con el Plan Gateway cuentas con liquidez inmediata y los fondos se abonan al instante.</p>
+              <p data-i18n="paymentGateway.faq2A">Depende del plan que elijas. Con el Plan Agregador el dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación; con el Plan Gateway cuentas con liquidez inmediata y los fondos se abonan al instante.</p>
             </div>
           </div>
 
@@ -641,12 +643,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer3" id="faqTrigger3">
               <span class="faq-question">
                 <span class="faq-num">3.</span>
-                <span>¿Cómo funciona el botón de pagos para ventas online?</span>
+                <span data-i18n="paymentGateway.faq3Q">¿Cómo funciona el botón de pagos para ventas online?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer3" role="region" aria-labelledby="faqTrigger3">
-              <p>Es una solución rápida que integras en tu sitio web o compartes con tus clientes para que seleccionen su medio de pago favorito y completen la compra de forma segura en pocos pasos, sin complicaciones.</p>
+              <p data-i18n="paymentGateway.faq3A">Es una solución rápida que integras en tu sitio web o compartes con tus clientes para que seleccionen su medio de pago favorito y completen la compra de forma segura en pocos pasos, sin complicaciones.</p>
             </div>
           </div>
 
@@ -655,12 +657,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer4" id="faqTrigger4">
               <span class="faq-question">
                 <span class="faq-num">4.</span>
-                <span>¿Qué tan seguros están los datos de mis clientes?</span>
+                <span data-i18n="paymentGateway.faq4Q">¿Qué tan seguros están los datos de mis clientes?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer4" role="region" aria-labelledby="faqTrigger4">
-              <p>Totalmente protegidos. Operamos bajo los más altos estándares de seguridad de la industria, con encriptación de datos, conexión directa con entidades bancarias y validación antifraude en tiempo real en cada transacción.</p>
+              <p data-i18n="paymentGateway.faq4A">Totalmente protegidos. Operamos bajo los más altos estándares de seguridad de la industria, con encriptación de datos, conexión directa con entidades bancarias y validación antifraude en tiempo real en cada transacción.</p>
             </div>
           </div>
 
@@ -669,12 +671,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer5" id="faqTrigger5">
               <span class="faq-question">
                 <span class="faq-num">5.</span>
-                <span>¿Cómo es el proceso para implementarlo en mi página web?</span>
+                <span data-i18n="paymentGateway.faq5Q">¿Cómo es el proceso para implementarlo en mi página web?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer5" role="region" aria-labelledby="faqTrigger5">
-              <p>Es ágil y acompañado. Una vez activas tu cuenta con nuestro equipo, te entregamos la documentación y credenciales de integración para conectar la pasarela a tu tienda o plataforma en minutos, con soporte técnico disponible.</p>
+              <p data-i18n="paymentGateway.faq5A">Es ágil y acompañado. Una vez activas tu cuenta con nuestro equipo, te entregamos la documentación y credenciales de integración para conectar la pasarela a tu tienda o plataforma en minutos, con soporte técnico disponible.</p>
             </div>
           </div>
 
@@ -683,12 +685,12 @@
             <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faqAnswer6" id="faqTrigger6">
               <span class="faq-question">
                 <span class="faq-num">6.</span>
-                <span>¿Por qué elegir la Pasarela de Pago 101 Fintech?</span>
+                <span data-i18n="paymentGateway.faq6Q">¿Por qué elegir la Pasarela de Pago 101 Fintech?</span>
               </span>
               <span class="faq-icon-btn" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faqAnswer6" role="region" aria-labelledby="faqTrigger6">
-              <p>Porque combinas tarifas transparentes sin mensualidades, múltiples medios de pago en una sola integración, monitoreo en tiempo real y el respaldo de un equipo cercano disponible 24/7 para impulsar el crecimiento de tu negocio.</p>
+              <p data-i18n="paymentGateway.faq6A">Porque combinas tarifas transparentes sin mensualidades, múltiples medios de pago en una sola integración, monitoreo en tiempo real y el respaldo de un equipo cercano disponible 24/7 para impulsar el crecimiento de tu negocio.</p>
             </div>
           </div>
 
@@ -704,9 +706,9 @@
 
         <!-- Bloque Encabezado (Centrado) -->
         <div class="contacto-header">
-          <span class="contacto-eyebrow">¿Listo para transformar tu recaudo?</span>
-          <h2 class="contacto-title" id="contactoTitle">Contáctanos</h2>
-          <p class="contacto-subtitle">Nuestro equipo de expertos está disponible para ayudarte a integrar la solución de pagos perfecta para tu comercio.</p>
+          <span class="contacto-eyebrow" data-i18n="paymentGateway.contactEyebrow">¿Listo para transformar tu recaudo?</span>
+          <h2 class="contacto-title" id="contactoTitle" data-i18n="contact.title">Contáctanos</h2>
+          <p class="contacto-subtitle" data-i18n="paymentGateway.contactSubtitle">Nuestro equipo de expertos está disponible para ayudarte a integrar la solución de pagos perfecta para tu comercio.</p>
         </div>
 
         <!-- Fila de 4 Canales de Contacto (Grid con divisores verticales) -->
@@ -715,24 +717,24 @@
           <!-- Columna 1: Escríbenos -->
           <div class="contacto-card">
             <img src="./assets/img/svg/ico_escribenos.svg" alt="Escríbenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Escríbenos</h3>
-            <p class="contacto-card-text">Envíanos un correo a:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.emailTitle">Escríbenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.emailText">Envíanos un correo a:</p>
             <a href="mailto:atencionalcliente@101fintech.com" class="contacto-card-link">atencionalcliente@101fintech.com</a>
           </div>
 
           <!-- Columna 2: Chatea -->
           <div class="contacto-card">
             <img src="./assets/img/svg/ico_chatea.svg" alt="Chatea" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Chatea</h3>
-            <p class="contacto-card-text">Escríbenos por WhatsApp:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.chatTitle">Chatea</h3>
+            <p class="contacto-card-text" data-i18n="contact.chatText">Escríbenos por WhatsApp:</p>
             <a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="contacto-card-link">+57 301 776 7542</a>
           </div>
 
           <!-- Columna 3: Llámanos -->
           <div class="contacto-card">
             <img src="./assets/img/svg/ico_llamanos.svg" alt="Llámanos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Llámanos</h3>
-            <p class="contacto-card-text">Nuestras líneas de atención:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.callTitle">Llámanos</h3>
+            <p class="contacto-card-text" data-i18n="contact.callText">Nuestras líneas de atención:</p>
             <div class="contacto-card-phone-group">
               <a href="tel:+573017767542" class="contacto-card-link">+57 301 776 75 42</a>
               <span class="contacto-card-sep">/</span>
@@ -743,8 +745,8 @@
           <!-- Columna 4: Síguenos -->
           <div class="contacto-card">
             <img src="./assets/img/svg/ico_siguenos.svg" alt="Síguenos" class="contacto-card-icon" width="44" height="44" loading="lazy">
-            <h3 class="contacto-card-title">Síguenos</h3>
-            <p class="contacto-card-text">Conéctate en nuestras redes:</p>
+            <h3 class="contacto-card-title" data-i18n="contact.followTitle">Síguenos</h3>
+            <p class="contacto-card-text" data-i18n="contact.followText">Conéctate en nuestras redes:</p>
             <div class="contacto-social-row">
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contacto-social-icon" aria-label="Facebook">
                 <img src="./assets/img/svg/ico_facebook_blue.svg" alt="Facebook" width="24" height="24" loading="lazy">
@@ -770,7 +772,7 @@
        ========================================================================== -->
   <aside class="floating-actions" aria-label="Acciones rápidas">
     <!-- Botón Scroll Up -->
-    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba" type="button">
+    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Volver arriba" data-i18n-aria="widgets.scrollTopAria" type="button">
       <img src="./assets/img/svg/ico_chevron_up.svg" alt="" width="22" height="22" aria-hidden="true">
     </button>
 
@@ -779,7 +781,8 @@
        target="_blank"
        rel="noopener noreferrer"
        class="btn-whatsapp"
-       aria-label="Chatear por WhatsApp">
+       aria-label="Chatear por WhatsApp"
+       data-i18n-aria="widgets.whatsappAria">
       <img src="assets/svg/btn_wp.svg" alt="WhatsApp 101 Fintech" width="60" height="60">
     </a>
   </aside>
@@ -802,13 +805,13 @@
 
         <!-- Columna 2 — Contáctenos -->
         <div class="footer-col footer-col-contact">
-          <h4 class="footer-col-title">Contáctenos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.contactTitle">Contáctenos</h4>
           <ul class="footer-links-list">
-            <li><span class="footer-static-text">Atención al cliente</span></li>
-            <li><a href="tel:6045606111" class="footer-link">Tel. (604) 5606111</a></li>
-            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="footer-link">Móvil +57 301 776 7542</a></li>
+            <li><span class="footer-static-text" data-i18n="footer.customerService">Atención al cliente</span></li>
+            <li><a href="tel:6045606111" class="footer-link" data-i18n="footer.phoneLabel">Tel. (604) 5606111</a></li>
+            <li><a href="https://wa.me/573017767542" target="_blank" rel="noopener noreferrer" class="footer-link" data-i18n="footer.mobileLabel">Móvil +57 301 776 7542</a></li>
             <li>
-              <span class="footer-schedule-text">
+              <span class="footer-schedule-text" data-i18n-html="footer.scheduleHtml">
                 Horario: Lunes a Viernes:<br>
                 8.00 a.m. a 5.30 p.m.
               </span>
@@ -817,7 +820,7 @@
 
           <!-- Sub-bloque "Síguenos" -->
           <div class="footer-follow-block">
-            <h5 class="footer-follow-title">Síguenos</h5>
+            <h5 class="footer-follow-title" data-i18n="footer.followTitle">Síguenos</h5>
             <div class="footer-social-row">
               <a href="https://facebook.com" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
                 <img src="./assets/img/svg/ico_facebook.svg" alt="Facebook" width="38" height="38" loading="lazy">
@@ -834,36 +837,36 @@
 
         <!-- Columna 3 — Empresa -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Empresa</h4>
+          <h4 class="footer-col-title" data-i18n="footer.companyTitle">Empresa</h4>
           <ul class="footer-links-list">
-            <li><a href="nosotros.html" class="footer-link">¿Quiénes somos?</a></li>
-            <li><a href="#faq" class="footer-link">Preguntas frecuentes</a></li>
-            <li><a href="index.html#comercios" class="footer-link">Comercios</a></li>
+            <li><a href="nosotros.html" class="footer-link" data-i18n="footer.aboutUs">¿Quiénes somos?</a></li>
+            <li><a href="#faq" class="footer-link" data-i18n="footer.faq">Preguntas frecuentes</a></li>
+            <li><a href="index.html#comercios" class="footer-link" data-i18n="footer.merchants">Comercios</a></li>
           </ul>
         </div>
 
         <!-- Columna 4 — Productos -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Productos</h4>
+          <h4 class="footer-col-title" data-i18n="footer.productsTitle">Productos</h4>
           <ul class="footer-links-list">
-            <li><a href="tarjeta-credito.html" class="footer-link">Tarjeta de crédito</a></li>
-            <li><a href="tramiapp.html" class="footer-link">TramiApp Global</a></li>
-            <li><a href="pasarela-de-pago.html" class="footer-link">Pasarela de pago</a></li>
+            <li><a href="tarjeta-credito.html" class="footer-link" data-i18n="footer.creditCard">Tarjeta de crédito</a></li>
+            <li><a href="tramiapp.html" class="footer-link" data-i18n="footer.tramiapp">TramiApp Global</a></li>
+            <li><a href="pasarela-de-pago.html" class="footer-link" data-i18n="footer.paymentGateway">Pasarela de pago</a></li>
           </ul>
         </div>
 
         <!-- Columna 5 — Transparencia -->
         <div class="footer-col">
-          <h4 class="footer-col-title">Transparencia</h4>
+          <h4 class="footer-col-title" data-i18n="footer.transparencyTitle">Transparencia</h4>
           <ul class="footer-links-list">
-            <li><a href="#" class="footer-link">Política de datos Tarjeta de crédito</a></li>
-            <li><a href="#" class="footer-link">Política de datos Pasarela de pagos</a></li>
-            <li><a href="#" class="footer-link">Consultas y reclamos de datos</a></li>
-            <li><a href="#" class="footer-link">Condiciones de uso</a></li>
-            <li><a href="#" class="footer-link">Aviso de privacidad</a></li>
-            <li><a href="#" class="footer-link">Tarifas</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyCard">Política de datos Tarjeta de crédito</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataPolicyGateway">Política de datos Pasarela de pagos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.dataClaims">Consultas y reclamos de datos</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.termsOfUse">Condiciones de uso</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.privacyNotice">Aviso de privacidad</a></li>
+            <li><a href="#" class="footer-link" data-i18n="footer.rates">Tarifas</a></li>
             <li>
-              <a href="#" class="footer-link footer-link-sarlaft">
+              <a href="#" class="footer-link footer-link-sarlaft" data-i18n-html="footer.sarlaftHtml">
                 Política SARLAFT<br>
                 <span class="footer-sarlaft-date">(Fecha de Publicación: 14/07/2026)</span>
               </a>
@@ -875,7 +878,7 @@
 
       <!-- Bloque Intermedio (Descarga de App — Centrado) -->
       <div class="footer-app-block">
-        <h4 class="footer-app-title">Descarga la app</h4>
+        <h4 class="footer-app-title" data-i18n="footer.downloadApp">Descarga la app</h4>
         <div class="footer-app-badges">
           <a href="#" class="footer-app-badge-link" aria-label="Descargar en Google Play">
             <img src="./assets/img/svg/lgo_google_play.svg" alt="Disponible en Google Play" class="footer-app-badge-img" height="44" loading="lazy">
@@ -889,7 +892,7 @@
       <!-- Línea Divisoria y Copyright -->
       <hr class="footer-divider">
       <div class="footer-bottom-bar">
-        <p class="footer-copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
+        <p class="footer-copyright" data-i18n="footer.copyright">&copy; 2026 101 Fintech S.A.S. Todos los derechos reservados.</p>
       </div>
 
     </div>
@@ -897,16 +900,16 @@
 
   <!-- 1. BOTÓN PERMANENTE: PAGA TU TARJETA -->
   <a href="https://sucursal.101fintech.com/" class="btn-lateral-pago" target="_blank"
-     rel="noopener noreferrer" aria-label="Paga tu Tarjeta">
+     rel="noopener noreferrer" aria-label="Paga tu Tarjeta" data-i18n-aria="widgets.payCardAria">
       <img src="./assets/img/svg/icon_pagar-01.svg" alt="" class="icon-pago" aria-hidden="true">
-      <span class="texto-pago">Paga tu Tarjeta</span>
+      <span class="texto-pago" data-i18n="widgets.payCard">Paga tu Tarjeta</span>
   </a>
 
   <!-- 2. BOTÓN SCROLL: PIDE AQUÍ TU TARJETA -->
   <a href="pide-tu-tarjeta.html" id="btnSolicitarTarjeta" class="btn-lateral-solicitar"
-     aria-label="Pide aquí tu Tarjeta">
+     aria-label="Pide aquí tu Tarjeta" data-i18n-aria="widgets.requestCardAria">
       <img src="./assets/img/svg/icon_pagar-tc.svg" alt="" class="icon-tarjeta" aria-hidden="true">
-      <span class="texto-tarjeta">
+      <span class="texto-tarjeta" data-i18n-html="widgets.requestCardHtml">
           Pide aquí<br>tu Tarjeta
       </span>
   </a>
@@ -915,20 +918,20 @@
   <div id="modalApp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-outer-frame">
           <div class="modal-inner-card">
-              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
+              <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana" data-i18n-aria="modalApp.closeAria">
                   <img src="./assets/img/svg/icon_close.svg" alt="" aria-hidden="true">
               </button>
               <div class="modal-col-media">
                   <img src="./assets/img/movil_descarga_app_con_sombra_02.png" alt="101 Fintech App" class="modal-phone-img">
               </div>
               <div class="modal-col-info">
-                  <span class="modal-tagline">App oficial disponible para iOS y Android.</span>
-                  <h2 id="modalTitle" class="modal-heading">Tu plata a un toque</h2>
-                  <p class="modal-description">
+                  <span class="modal-tagline" data-i18n="modalApp.tagline">App oficial disponible para iOS y Android.</span>
+                  <h2 id="modalTitle" class="modal-heading" data-i18n="modalApp.heading">Tu plata a un toque</h2>
+                  <p class="modal-description" data-i18n="modalApp.description">
                       Acceso rápido, seguro y con la tranquilidad de tener tu dinero siempre disponible.
                   </p>
                   <div class="modal-actions">
-                      <p class="modal-cta-title">Descárgala ahora</p>
+                      <p class="modal-cta-title" data-i18n="modalApp.ctaTitle">Descárgala ahora</p>
                       <div class="modal-store-badges">
                           <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" class="store-link">
                               <img src="./assets/img/btn_google_play.png" alt="Disponible en Google Play" class="badge-img">
@@ -944,6 +947,7 @@
   </div>
 
   <!-- Scripts JavaScript -->
+  <script src="./js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="./js/pasarela-de-pago.js" defer></script>
   <script src="./js/control_btn_pide_tarjeta.js" defer></script>
