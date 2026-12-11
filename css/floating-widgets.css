@@ -325,12 +325,35 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN: TABLETS Y PANTALLAS MEDIANAS (<= 992px)
+   RESPONSIVE DESIGN: TABLETS Y PANTALLAS MEDIANAS (<= 1024px / <= 992px)
    ========================================================================== */
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
+  .btn-lateral-pago,
+  .btn-lateral-solicitar {
+    z-index: 900;
+  }
+
+  #modalApp .modal-outer-frame,
   .modal-outer-frame {
-    width: 92%;
+    max-width: calc(100% - 32px);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  #modalApp.modal-overlay,
+  .modal-overlay {
+    padding: 16px 0;
+  }
+
+  #modalApp .modal-outer-frame,
+  .modal-outer-frame {
+    width: calc(100% - 32px);
     max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0 auto;
     padding: 14px;
     border-radius: 28px;
   }
@@ -341,15 +364,16 @@ body.modal-open {
   }
 
   .modal-col-media {
-    flex: 0 0 320px;
+    flex: 0 0 300px;
     min-height: auto;
     justify-content: flex-start;
     margin-bottom: -15px;
+    overflow: hidden;
   }
 
   .modal-phone-img {
-    max-width: 330px;
-    transform: translateX(-15px);
+    max-width: 310px;
+    transform: translateX(-10px);
   }
 
   .modal-heading {
@@ -368,18 +392,21 @@ body.modal-open {
    RESPONSIVE DESIGN: MÓVILES (<= 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+  #modalApp.modal-overlay,
   .modal-overlay {
-    padding: 16px;
+    padding: 16px 0;
     align-items: center;
   }
 
+  #modalApp .modal-outer-frame,
   .modal-outer-frame {
-    width: 100%;
+    width: calc(100% - 32px);
     max-width: 440px;
-    padding: 10px;
-    border-radius: 24px;
     max-height: 90vh;
     overflow-y: auto;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 24px;
   }
 
   .modal-inner-card {
@@ -446,63 +473,118 @@ body.modal-open {
     flex: 0 0 auto;
     width: 100%;
     min-height: auto;
-    margin-bottom: -15px;
+    margin-bottom: 0;
     display: flex;
     justify-content: center;
+    overflow: hidden;
   }
 
   .modal-phone-img {
-    max-width: 250px;
+    max-width: 230px;
     height: auto;
-    padding-bottom: 20px;
-    transform: translateX(-24px);
+    padding-bottom: 12px;
+    transform: none;
   }
 
   .btn-lateral-pago {
-    padding: 12px 8px;
-    border-radius: 10px 0 0 10px;
+    top: 38%;
+    padding: 9px 5px;
+    gap: 5px;
+    border-radius: 8px 0 0 8px;
+    opacity: 0.92;
+  }
+
+  .btn-lateral-pago:hover {
+    padding-right: 7px;
+    opacity: 1;
   }
 
   .btn-lateral-pago .texto-pago {
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: 0.1px;
   }
 
   .btn-lateral-pago .icon-pago {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
 
   .btn-lateral-solicitar {
-    padding: 12px 8px;
-    border-radius: 10px 0 0 10px;
+    top: calc(38% + 72px);
+    padding: 8px 5px;
+    gap: 4px;
+    border-radius: 8px 0 0 8px;
+    max-width: 46px;
+    opacity: 0.94;
+  }
+
+  .btn-lateral-solicitar:hover {
+    padding-right: 7px;
+    opacity: 1;
   }
 
   .btn-lateral-solicitar .icon-tarjeta {
-    width: 42px;
+    width: 24px;
   }
 
   .btn-lateral-solicitar .texto-tarjeta {
-    font-size: 10px;
+    font-size: 8.5px;
+    line-height: 1.15;
+    letter-spacing: 0;
   }
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN: MÓVILES PEQUEÑOS (<= 380px)
+   RESPONSIVE DESIGN: MÓVILES PEQUEÑOS (<= 480px)
    ========================================================================== */
-@media (max-width: 380px) {
+@media (max-width: 480px) {
+  .modal-inner-card {
+    padding: 36px 16px 0;
+  }
+
   .modal-heading {
     font-size: 22px;
   }
 
   .modal-description {
     font-size: 13px;
+    margin-bottom: 16px;
   }
 
   .modal-phone-img {
-    max-width: 200px;
+    max-width: 195px;
   }
 
   .badge-img {
     height: 32px;
+  }
+
+  .btn-lateral-pago {
+    top: 38%;
+    padding: 8px 4px;
+    gap: 4px;
+  }
+
+  .btn-lateral-pago .icon-pago {
+    width: 13px;
+    height: 13px;
+  }
+
+  .btn-lateral-pago .texto-pago {
+    font-size: 9.5px;
+  }
+
+  .btn-lateral-solicitar {
+    top: calc(38% + 66px);
+    padding: 7px 4px;
+    max-width: 42px;
+  }
+
+  .btn-lateral-solicitar .icon-tarjeta {
+    width: 22px;
+  }
+
+  .btn-lateral-solicitar .texto-tarjeta {
+    font-size: 8px;
   }
 }

@@ -1436,3 +1436,127 @@ html {
     padding-right: 12px;
   }
 }
+
+/* ==========================================================================
+   AJUSTES DE ENCUADRE FOTOGRÁFICO Y PROPORCIÓN (<= 990px)
+   ========================================================================== */
+@media (max-width: 990px) {
+  .pasarela-hero-img {
+    height: auto;
+    min-height: 380px;
+    aspect-ratio: 16 / 10;
+    object-position: 75% top;
+  }
+
+  .pasarela-beneficios {
+    background-position: center top;
+  }
+
+  .pasarela-soluciones {
+    background-position: center top;
+  }
+}
+
+/* ==========================================================================
+   HERO INMERSIVO COMPACTO MÓVIL (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .pasarela-hero {
+    position: relative;
+    height: auto;
+    min-height: 480px;
+    max-height: none;
+    padding: 52px 20px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .pasarela-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 38, 0.82) 0%,
+      rgba(10, 18, 38, 0.72) 55%,
+      rgba(10, 18, 38, 0.88) 100%
+    );
+    pointer-events: none;
+  }
+
+  .pasarela-hero-container {
+    position: static;
+    z-index: auto;
+    height: auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .pasarela-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .pasarela-hero-img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 15%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .pasarela-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    align-items: center;
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .pasarela-hero-title {
+    color: #FFFFFF;
+    font-size: 32px;
+    line-height: 1.15;
+    margin: 0 0 14px;
+  }
+
+  .pasarela-hero-subtitle {
+    color: #F1F5F9;
+    font-size: 16px;
+    line-height: 1.4;
+    max-width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .pasarela-hero-desc {
+    color: #CBD5E1;
+    font-size: 13.5px;
+    line-height: 1.5;
+    max-width: 100%;
+    margin: 0 0 26px;
+  }
+
+  .btn-hero-pasarela {
+    background-color: #1CD4B0;
+    color: #081721;
+    padding: 13px 24px;
+    margin: 0 auto;
+  }
+}

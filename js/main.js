@@ -432,12 +432,20 @@ function initCreditSimulator() {
   const amountSlider = document.getElementById('simAmount');
   const termSlider = document.getElementById('simTerm');
   const amountDisplay = document.getElementById('amountDisplay');
+  const amountInputWrap = amountDisplay ? amountDisplay.closest('.simulador-amount-input-wrap') : null;
   const termDisplay = document.getElementById('termDisplay');
   const btnCalcular = document.getElementById('btnCalcularCredito');
   const btnToggleAmort = document.getElementById('btnToggleAmortization');
   const amortTableBody = document.getElementById('amortTableBody');
   const amortBadgeText = document.getElementById('amortBadgeText');
   const detailedResultsContainer = document.getElementById('simulador-resultados-detalle');
+  const simTableOuter = document.getElementById('simTableOuter');
+  const simTableContainer = document.getElementById('simTableContainer');
+  const tableScrollIndicator = document.getElementById('tableScrollIndicator');
+  const tableScrollTrack = document.getElementById('tableScrollTrack');
+  const tableScrollThumb = document.getElementById('tableScrollThumb');
+  const tableScrollLeftBtn = document.getElementById('tableScrollLeftBtn');
+  const tableScrollRightBtn = document.getElementById('tableScrollRightBtn');
 
   // Elementos de las 7 Tarjetas de Resumen
   const cardMonthlyPayment = document.getElementById('cardMonthlyPayment');
@@ -452,6 +460,8 @@ function initCreditSimulator() {
   if (!amountSlider || !termSlider) return;
 
   let isAmortizationExpanded = false;
+  const minAmount = parseFloat(amountSlider.min) || 100000;
+  const maxAmount = parseFloat(amountSlider.max) || 20000000;
 
   // Formato Moneda COP sin decimales
   const formatCOP = (val) => {
@@ -460,6 +470,49 @@ function initCreditSimulator() {
       currency: 'COP',
       maximumFractionDigits: 0
     }).format(Math.round(val));
+  };
+
+  // Formato numérico con separadores de miles (ej. 5.000.000)
+  const formatThousands = (val) => {
+    return new Intl.NumberFormat('es-CO', {
+      maximumFractionDigits: 0
+    }).format(Math.round(val));
+  };
+
+  // Sincronización del indicador visual de scroll horizontal de la tabla
+  const updateTableScrollIndicator = () => {
+    if (!simTableContainer || !tableScrollIndicator || !tableScrollTrack || !tableScrollThumb) return;
+
+    const clientWidth = simTableContainer.clientWidth;
+    const scrollWidth = simTableContainer.scrollWidth;
+    const scrollLeft = simTableContainer.scrollLeft;
+    const maxScroll = scrollWidth - clientWidth;
+
+    if (clientWidth === 0 || maxScroll <= 2) {
+      tableScrollIndicator.classList.remove('is-scrollable');
+      simTableContainer.classList.remove('is-scrollable');
+      if (simTableOuter) simTableOuter.classList.remove('has-scroll-right');
+      return;
+    }
+
+    tableScrollIndicator.classList.add('is-scrollable');
+    simTableContainer.classList.add('is-scrollable');
+    if (simTableOuter) {
+      simTableOuter.classList.toggle('has-scroll-right', scrollLeft < maxScroll - 2);
+    }
+
+    if (tableScrollLeftBtn) tableScrollLeftBtn.disabled = scrollLeft <= 2;
+    if (tableScrollRightBtn) tableScrollRightBtn.disabled = scrollLeft >= maxScroll - 2;
+
+    const visibleRatio = Math.min(1, Math.max(0.15, clientWidth / scrollWidth));
+    const thumbWidthPct = visibleRatio * 100;
+    tableScrollThumb.style.width = `${thumbWidthPct.toFixed(2)}%`;
+
+    const trackWidth = tableScrollTrack.clientWidth;
+    const thumbWidthPx = trackWidth * visibleRatio;
+    const maxTranslate = Math.max(0, trackWidth - thumbWidthPx);
+    const progress = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+    tableScrollThumb.style.transform = `translateX(${(progress * maxTranslate).toFixed(1)}px)`;
   };
 
   // Cálculo y actualización de la barra de progreso rellena en color turquesa
@@ -472,7 +525,8 @@ function initCreditSimulator() {
     slider.style.background = `linear-gradient(to right, #00E5B0 0%, #00E5B0 ${percentage}%, #e2e8f0 ${percentage}%, #e2e8f0 100%)`;
   };
 
-  function updateSimulation() {
+  function updateSimulation(options = {}) {
+    const { syncAmountInput = true } = options;
     const transactionType = transactionTypeSelect && transactionTypeSelect.value ? transactionTypeSelect.value : 'Compra Nacional';
     const principal = parseFloat(amountSlider.value);
     const months = parseInt(termSlider.value, 10);
@@ -481,8 +535,16 @@ function initCreditSimulator() {
     updateSliderProgress(amountSlider);
     updateSliderProgress(termSlider);
 
-    // Actualiza badges de los sliders
-    if (amountDisplay) amountDisplay.textContent = formatCOP(principal);
+    // Actualiza valor del monto (input editable o span) y plazo
+    if (amountDisplay) {
+      if (amountDisplay.tagName === 'INPUT') {
+        if (syncAmountInput) {
+          amountDisplay.value = formatThousands(principal);
+        }
+      } else {
+        amountDisplay.textContent = formatCOP(principal);
+      }
+    }
     if (termDisplay) termDisplay.textContent = `${months} ${months === 1 ? 'mes' : 'meses'}`;
 
     // Parámetros financieros exactos (según referencia image_69d72a.png)
@@ -558,6 +620,7 @@ function initCreditSimulator() {
 
     // Renderizar filas de la tabla de amortización
     renderAmortizationTable(rowsData);
+    requestAnimationFrame(updateTableScrollIndicator);
   }
 
   function renderAmortizationTable(rows) {
@@ -636,25 +699,140 @@ function initCreditSimulator() {
     });
   }
 
+  // Confirmar y ajustar el valor del input editable al rango permitido [minAmount, maxAmount]
+  const commitAmountInput = () => {
+    if (!amountDisplay || amountDisplay.tagName !== 'INPUT') return;
+    const digits = amountDisplay.value.replace(/\D/g, '');
+    const parsed = digits ? parseInt(digits, 10) : minAmount;
+    const clamped = Math.min(maxAmount, Math.max(minAmount, Number.isNaN(parsed) ? minAmount : parsed));
+    amountSlider.value = String(clamped);
+    amountDisplay.value = formatThousands(clamped);
+    updateSimulation({ syncAmountInput: true });
+  };
+
+  if (amountDisplay && amountDisplay.tagName === 'INPUT') {
+    if (amountInputWrap) {
+      amountInputWrap.addEventListener('click', () => {
+        if (document.activeElement !== amountDisplay) {
+          amountDisplay.focus();
+        }
+      });
+    }
+
+    amountDisplay.addEventListener('focus', () => {
+      amountDisplay.value = amountDisplay.value.replace(/\D/g, '');
+      amountDisplay.select();
+    });
+
+    amountDisplay.addEventListener('input', () => {
+      const digits = amountDisplay.value.replace(/\D/g, '');
+      if (amountDisplay.value !== digits) {
+        amountDisplay.value = digits;
+      }
+      if (!digits) return;
+      const numericVal = parseInt(digits, 10);
+      if (!Number.isNaN(numericVal) && numericVal >= minAmount && numericVal <= maxAmount) {
+        amountSlider.value = String(numericVal);
+        updateSimulation({ syncAmountInput: false });
+      }
+    });
+
+    amountDisplay.addEventListener('blur', commitAmountInput);
+
+    amountDisplay.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitAmountInput();
+        amountDisplay.blur();
+      }
+    });
+  }
+
   // Botón Calcular Crédito: Realiza cálculo, despliega el contenedor con animación y realiza scroll suave
   if (btnCalcular) {
     btnCalcular.addEventListener('click', () => {
+      commitAmountInput();
       updateSimulation();
 
       if (detailedResultsContainer) {
         const wasHidden = !detailedResultsContainer.classList.contains('is-visible');
         detailedResultsContainer.classList.add('is-visible');
+        requestAnimationFrame(updateTableScrollIndicator);
 
         // Desplazamiento suave para visualizar cómodamente las tarjetas y tabla
         setTimeout(() => {
+          updateTableScrollIndicator();
           detailedResultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, wasHidden ? 50 : 0);
       }
     });
   }
 
-  amountSlider.addEventListener('input', updateSimulation);
-  termSlider.addEventListener('input', updateSimulation);
+  if (simTableContainer) {
+    simTableContainer.addEventListener('scroll', updateTableScrollIndicator, { passive: true });
+    window.addEventListener('resize', updateTableScrollIndicator, { passive: true });
+
+    // Arrastre con mouse (drag-to-scroll) sin selección accidental de texto
+    let isDraggingTable = false;
+    let dragStartX = 0;
+    let dragStartScrollLeft = 0;
+
+    simTableContainer.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      if (simTableContainer.scrollWidth <= simTableContainer.clientWidth + 2) return;
+      isDraggingTable = true;
+      dragStartX = e.clientX;
+      dragStartScrollLeft = simTableContainer.scrollLeft;
+      simTableContainer.classList.add('is-dragging');
+    });
+
+    const stopTableDrag = () => {
+      if (!isDraggingTable) return;
+      isDraggingTable = false;
+      simTableContainer.classList.remove('is-dragging');
+    };
+
+    simTableContainer.addEventListener('mousemove', (e) => {
+      if (!isDraggingTable) return;
+      e.preventDefault();
+      const walk = (e.clientX - dragStartX) * 1.25;
+      simTableContainer.scrollLeft = dragStartScrollLeft - walk;
+    });
+
+    simTableContainer.addEventListener('mouseup', stopTableDrag);
+    simTableContainer.addEventListener('mouseleave', stopTableDrag);
+    window.addEventListener('mouseup', stopTableDrag);
+
+    // Clic sobre la pista de la barra indicadora para ir suavemente a esa posición
+    if (tableScrollTrack) {
+      tableScrollTrack.addEventListener('click', (e) => {
+        const rect = tableScrollTrack.getBoundingClientRect();
+        const maxScroll = simTableContainer.scrollWidth - simTableContainer.clientWidth;
+        if (rect.width <= 0 || maxScroll <= 0) return;
+        const clickRatio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        simTableContainer.scrollTo({
+          left: Math.round(clickRatio * maxScroll),
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    // Flechas discretas ← y → (±160px)
+    if (tableScrollLeftBtn) {
+      tableScrollLeftBtn.addEventListener('click', () => {
+        simTableContainer.scrollBy({ left: -160, behavior: 'smooth' });
+      });
+    }
+
+    if (tableScrollRightBtn) {
+      tableScrollRightBtn.addEventListener('click', () => {
+        simTableContainer.scrollBy({ left: 160, behavior: 'smooth' });
+      });
+    }
+  }
+
+  amountSlider.addEventListener('input', () => updateSimulation({ syncAmountInput: true }));
+  termSlider.addEventListener('input', () => updateSimulation({ syncAmountInput: true }));
 
   // Conexión y control visual para el selector de tipo de transacción
   if (transactionTypeSelect) {

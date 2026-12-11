@@ -355,7 +355,7 @@
         </header>
 
         <!-- Cuadrícula de 2 Tarjetas Blancas -->
-        <div class="requisitos-grid">
+        <div class="requisitos-grid" id="requisitosGrid">
           
           <!-- Tarjeta Izquierda: Requisitos mínimos -->
           <article class="requisito-card">
@@ -415,6 +415,16 @@
             </div>
           </article>
 
+        </div>
+
+        <!-- Controles de navegación móvil para el carrusel de Requisitos -->
+        <div class="requisitos-carousel-controls" aria-label="Navegación de tarjetas de requisitos">
+          <button type="button" class="requisitos-carousel-btn" id="requisitosPrevBtn" aria-label="Tarjeta anterior" disabled>
+            &lt;
+          </button>
+          <button type="button" class="requisitos-carousel-btn" id="requisitosNextBtn" aria-label="Siguiente tarjeta">
+            &gt;
+          </button>
         </div>
 
       </div>
@@ -947,6 +957,39 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+
+      // Carrusel horizontal móvil para la sección Requisitos
+      const reqGrid = document.getElementById('requisitosGrid');
+      const reqPrevBtn = document.getElementById('requisitosPrevBtn');
+      const reqNextBtn = document.getElementById('requisitosNextBtn');
+
+      if (reqGrid && reqPrevBtn && reqNextBtn) {
+        const getScrollStep = () => {
+          const card = reqGrid.querySelector('.requisito-card');
+          if (!card) return reqGrid.clientWidth;
+          const styles = window.getComputedStyle(reqGrid);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 16;
+          return card.offsetWidth + gap;
+        };
+
+        const updateCarouselButtons = () => {
+          const maxScroll = reqGrid.scrollWidth - reqGrid.clientWidth;
+          reqPrevBtn.disabled = reqGrid.scrollLeft <= 2;
+          reqNextBtn.disabled = maxScroll <= 2 || reqGrid.scrollLeft >= maxScroll - 2;
+        };
+
+        reqPrevBtn.addEventListener('click', () => {
+          reqGrid.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+        });
+
+        reqNextBtn.addEventListener('click', () => {
+          reqGrid.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+        });
+
+        reqGrid.addEventListener('scroll', updateCarouselButtons, { passive: true });
+        window.addEventListener('resize', updateCarouselButtons, { passive: true });
+        updateCarouselButtons();
+      }
     });
   </script>
   <script src="./js/control_btn_pide_tarjeta.js" defer></script>

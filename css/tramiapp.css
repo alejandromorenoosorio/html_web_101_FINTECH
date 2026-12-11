@@ -1112,3 +1112,32 @@ html {
     padding-right: 12px;
   }
 }
+
+/* ==========================================================================
+   AJUSTES DE ENCUADRE FOTOGRÁFICO Y PROPORCIÓN (<= 990px)
+   ========================================================================== */
+@media (max-width: 990px) {
+  .tramiapp-hero {
+    background-position: center top;
+  }
+
+  .split-media {
+    height: auto;
+    min-height: 380px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .split-media img {
+    object-position: center top;
+  }
+
+  .online-media {
+    height: auto;
+    min-height: 380px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .online-media img {
+    object-position: 75% top;
+  }
+}

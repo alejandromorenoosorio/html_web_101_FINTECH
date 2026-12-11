@@ -656,7 +656,7 @@
         <div class="tramiapp-content-box">
           
           <!-- Logotipo TramiApp Global -->
-          <img src="assets/img/svg/home/lgo_tramiapp_global.svg" alt="TramiApp Global" class="tramiapp-logo" width="190" height="auto" loading="lazy">
+          <img src="assets/img/svg/home/lgo_tramiapp_global.svg" alt="TramiApp Global" class="tramiapp-logo" width="190" loading="lazy">
 
           <!-- Primer párrafo destacado en blanco puro -->
           <p class="tramiapp-lead">Ahora, cualquier comercio puede ser un agente de recaudo para procesar pagos de impuestos, multas de tránsito y servicios públicos.</p>
@@ -914,10 +914,21 @@
               <!-- Campo 2: Slider de Monto -->
               <div class="sim-slider-group sim-slider-amount">
                 <div class="sim-label-row">
-                  <label for="simAmount" class="sim-label">¿Cuánto dinero necesitas?</label>
-                  <span class="sim-value-badge" id="amountDisplay">$ 5.000.000</span>
+                  <label for="amountDisplay" class="sim-label">¿Cuánto dinero necesitas?</label>
+                  <div class="simulador-amount-input-wrap">
+                    <span class="simulador-amount-prefix" aria-hidden="true">$</span>
+                    <input
+                      type="text"
+                      id="amountDisplay"
+                      class="simulador-amount-input"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      value="5.000.000"
+                      aria-label="Monto exacto"
+                    >
+                  </div>
                 </div>
-                <input type="range" id="simAmount" class="sim-range" min="100000" max="20000000" step="1" value="5000000">
+                <input type="range" id="simAmount" class="sim-range" min="100000" max="20000000" step="1" value="5000000" aria-label="Selector deslizante de monto">
                 <div class="sim-range-limits">
                   <span>$ 100.000</span>
                   <span>$ 20.000.000</span>
@@ -1033,23 +1044,41 @@
             <span class="sim-amort-badge" id="amortBadgeText">60 Cuotas proyectadas</span>
           </div>
 
-          <div class="sim-table-container">
-            <table class="sim-amort-table" aria-label="Tabla de Amortización">
-              <thead>
-                <tr>
-                  <th scope="col" style="text-align: center;"># Cuota</th>
-                  <th scope="col">Valor Cuota</th>
-                  <th scope="col">Interés</th>
-                  <th scope="col">Abono Capital</th>
-                  <th scope="col">Cuota Manejo</th>
-                  <th scope="col">Seguro</th>
-                  <th scope="col">Saldo</th>
-                </tr>
-              </thead>
-              <tbody id="amortTableBody">
-                <!-- Filas renderizadas dinámicamente con JavaScript -->
-              </tbody>
-            </table>
+          <div class="sim-table-outer" id="simTableOuter">
+            <div class="sim-table-container" id="simTableContainer">
+              <table class="sim-amort-table" aria-label="Tabla de Amortización">
+                <thead>
+                  <tr>
+                    <th scope="col" style="text-align: center;"># Cuota</th>
+                    <th scope="col">Valor Cuota</th>
+                    <th scope="col">Interés</th>
+                    <th scope="col">Abono Capital</th>
+                    <th scope="col">Cuota Manejo</th>
+                    <th scope="col">Seguro</th>
+                    <th scope="col">Saldo</th>
+                  </tr>
+                </thead>
+                <tbody id="amortTableBody">
+                  <!-- Filas renderizadas dinámicamente con JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Indicador visual de desplazamiento horizontal de la tabla -->
+          <div class="table-scroll-indicator" id="tableScrollIndicator">
+            <div class="table-scroll-track" id="tableScrollTrack" role="presentation">
+              <div class="table-scroll-thumb" id="tableScrollThumb"></div>
+            </div>
+            <div class="table-scroll-controls">
+              <button type="button" class="table-scroll-arrow table-scroll-arrow-prev" id="tableScrollLeftBtn" aria-label="Deslizar tabla a la izquierda">
+                <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="11" height="11" aria-hidden="true">
+              </button>
+              <span class="table-scroll-hint">Desliza la tabla</span>
+              <button type="button" class="table-scroll-arrow table-scroll-arrow-next" id="tableScrollRightBtn" aria-label="Deslizar tabla a la derecha">
+                <img src="./assets/img/svg/icon_chevron_right_white.svg" alt="" width="11" height="11" aria-hidden="true">
+              </button>
+            </div>
           </div>
 
           <!-- Botón Plegable Mostrar Más / Mostrar Menos -->
@@ -1155,7 +1184,7 @@
         <!-- Columna 1 — Marca -->
         <div class="footer-col footer-col-brand">
           <a href="#inicio" class="footer-logo-link" aria-label="101 Fintech Inicio">
-            <img src="assets/img/svg/logo_101fintech_white.svg" alt="101 Fintech" class="footer-brand-logo" width="165" height="auto" loading="lazy">
+            <img src="assets/img/svg/logo_101fintech_white.svg" alt="101 Fintech" class="footer-brand-logo" width="165" loading="lazy">
           </a>
         </div>
 

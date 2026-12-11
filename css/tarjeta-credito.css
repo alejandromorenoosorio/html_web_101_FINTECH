@@ -1182,3 +1182,192 @@ html {
 #contacto-tarjeta .contacto-subtitle {
   color: #334155;
 }
+
+/* ==========================================================================
+   AJUSTES DE ENCUADRE FOTOGRÁFICO Y PROPORCIÓN (<= 990px)
+   ========================================================================== */
+@media (max-width: 990px) {
+  .beneficios-destacado-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-position: center top;
+  }
+
+  .seccion-requisitos {
+    background-position: center top;
+  }
+
+  .seccion-descarga-app {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .descarga-app-media {
+    height: auto;
+    min-height: 380px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .descarga-app-media img {
+    object-position: center top;
+  }
+
+  .descarga-app-content-col {
+    padding: 48px 24px;
+  }
+}
+
+/* Controles del carrusel de Requisitos (ocultos en escritorio > 768px) */
+.requisitos-carousel-controls {
+  display: none;
+}
+
+/* ==========================================================================
+   HERO COMPACTO, SUBMENÚ OCULTO Y CARRUSEL REQUISITOS MÓVIL (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .subnav-tarjeta {
+    display: none;
+  }
+
+  .hero-tarjeta {
+    height: auto;
+    min-height: auto;
+    max-height: none;
+    padding: 36px 20px 48px;
+  }
+
+  .hero-tarjeta-container {
+    height: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .hero-tarjeta-card-wrapper {
+    order: -1;
+    height: auto;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .hero-tarjeta-glow-ambient {
+    width: 260px;
+    height: 180px;
+  }
+
+  .hero-tarjeta-card-img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin: 0 auto;
+    transform: rotate(-8deg);
+  }
+
+  .hero-tarjeta-content {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .hero-tarjeta-title {
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 10px 0;
+  }
+
+  .hero-tarjeta-subtitle {
+    font-size: 15px;
+    line-height: 1.45;
+    max-width: 310px;
+    margin: 0 auto 22px;
+  }
+
+  .hero-tarjeta-cta-wrapper {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .btn-hero-tarjeta {
+    padding: 12px 26px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Carrusel horizontal de tarjetas de Requisitos en móvil */
+  .seccion-requisitos {
+    padding: 64px 0;
+  }
+
+  .requisitos-header {
+    padding: 0 20px;
+    margin-bottom: 36px;
+  }
+
+  .requisitos-title {
+    font-size: 30px;
+  }
+
+  .requisitos-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    max-width: 100%;
+    padding: 4px 20px 12px;
+    scrollbar-width: none;
+  }
+
+  .requisitos-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .requisito-card {
+    flex: 0 0 86%;
+    max-width: 340px;
+    min-height: 360px;
+    padding: 32px 24px 28px;
+    scroll-snap-align: center;
+  }
+
+  .requisitos-carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .requisitos-carousel-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #1CD4B0;
+    color: #081721;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .requisitos-carousel-btn:hover:not(:disabled) {
+    background-color: #14B89A;
+    transform: translateY(-1px);
+  }
+
+  .requisitos-carousel-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
