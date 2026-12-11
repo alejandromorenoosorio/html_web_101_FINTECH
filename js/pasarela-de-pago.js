@@ -43,24 +43,24 @@
     pse: {
       tabId: 'tabPse',
       noteKey: 'paymentGateway.pseNote',
-      note: 'Pagos directos desde cuentas bancarias vía PSE (Sujeto al monto).',
+      note: 'Por transacciones inferiores a $100M',
       agregador: {
         rateValueKey: 'paymentGateway.pseAggRateValue',
-        rateValue: 'Tarifa Base',
+        rateValue: '2,00%',
         rateLabelKey: 'paymentGateway.pseAggRateLabel',
-        rateLabel: 'Por transacción aprobada',
+        rateLabel: 'Comisión',
         descKey: 'paymentGateway.pseAggDesc',
-        desc: 'Recaudo centralizado por PSE. El dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación.',
+        desc: 'Recaudo centralizado. El dinero ingresa a tu cuenta bancaria en los tiempos estándar de compensación.',
         ctaKey: 'paymentGateway.pseAggCta',
         cta: 'Elegir plan Agregador'
       },
       gateway: {
         rateValueKey: 'paymentGateway.pseGwRateValue',
-        rateValue: 'Base + 0,3%',
+        rateValue: '2,65%',
         rateLabelKey: 'paymentGateway.pseGwRateLabel',
-        rateLabel: 'Por transacción aprobada',
+        rateLabel: 'Comisión',
         descKey: 'paymentGateway.pseGwDesc',
-        desc: 'Liquidez inmediata. Recibe el dinero de tus ventas por PSE directamente en tu cuenta.',
+        desc: 'Liquidez inmediata. Los fondos son compensados y abonados al instante en tu cuenta.',
         ctaKey: 'paymentGateway.pseGwCta',
         cta: 'Elegir plan Gateway'
       }
